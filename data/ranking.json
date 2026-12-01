@@ -1,43 +1,43 @@
 {
-  "generatedAt": "2026-11-30T14:45:43+08:00",
+  "generatedAt": "2026-12-01T22:49:06+08:00",
   "cjk": {
     "source": "zh.wikipedia pageviews",
     "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261129",
+    "dataDate": "20261130",
     "missing": [],
     "list": [
       {
         "id": "frieren",
         "wiki": "葬送的芙莉蓮",
-        "views": 937,
-        "day": "20261129",
+        "views": 810,
+        "day": "20261130",
         "found": true,
         "rank": 1,
-        "prevRank": 2
-      },
-      {
-        "id": "attack-on-titan",
-        "wiki": "進擊的巨人",
-        "views": 825,
-        "day": "20261129",
-        "found": true,
-        "rank": 2,
         "prevRank": 1
       },
       {
         "id": "jujutsu-kaisen",
         "wiki": "咒術迴戰",
-        "views": 729,
-        "day": "20261129",
+        "views": 723,
+        "day": "20261130",
+        "found": true,
+        "rank": 2,
+        "prevRank": 3
+      },
+      {
+        "id": "attack-on-titan",
+        "wiki": "進擊的巨人",
+        "views": 677,
+        "day": "20261130",
         "found": true,
         "rank": 3,
-        "prevRank": 5
+        "prevRank": 2
       },
       {
         "id": "one-piece",
         "wiki": "ONE PIECE",
-        "views": 675,
-        "day": "20261129",
+        "views": 586,
+        "day": "20261130",
         "found": true,
         "rank": 4,
         "prevRank": 4
@@ -45,53 +45,53 @@
       {
         "id": "demon-slayer",
         "wiki": "鬼滅之刃",
-        "views": 598,
-        "day": "20261129",
+        "views": 583,
+        "day": "20261130",
         "found": true,
         "rank": 5,
-        "prevRank": 3
+        "prevRank": 5
       },
       {
-        "id": "bleach",
-        "wiki": "BLEACH",
-        "views": 535,
-        "day": "20261129",
+        "id": "spy-family",
+        "wiki": "SPY×FAMILY間諜家家酒",
+        "views": 452,
+        "day": "20261130",
         "found": true,
         "rank": 6,
-        "prevRank": 6
+        "prevRank": 9
       },
       {
         "id": "my-hero-academia",
         "wiki": "我的英雄學院",
-        "views": 497,
-        "day": "20261129",
+        "views": 427,
+        "day": "20261130",
         "found": true,
         "rank": 7,
         "prevRank": 7
       },
       {
-        "id": "chainsaw-man",
-        "wiki": "鏈鋸人",
-        "views": 495,
-        "day": "20261129",
+        "id": "naruto",
+        "wiki": "火影忍者",
+        "views": 415,
+        "day": "20261130",
         "found": true,
         "rank": 8,
         "prevRank": null
       },
       {
-        "id": "spy-family",
-        "wiki": "SPY×FAMILY間諜家家酒",
-        "views": 433,
-        "day": "20261129",
+        "id": "bleach",
+        "wiki": "BLEACH",
+        "views": 410,
+        "day": "20261130",
         "found": true,
         "rank": 9,
-        "prevRank": 9
+        "prevRank": 6
       },
       {
-        "id": "dandadan",
-        "wiki": "膽大黨",
-        "views": 416,
-        "day": "20261129",
+        "id": "haikyu",
+        "wiki": "排球少年！！",
+        "views": 351,
+        "day": "20261130",
         "found": true,
         "rank": 10,
         "prevRank": null
@@ -103,6 +103,45 @@
     "sourceUrl": "https://anilist.co",
     "list": [
       {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 1,
+        "anilistId": 175946,
+        "title": "괴력 난신",
+        "romaji": "Goeryeok Nansin",
+        "trending": 80,
+        "popularity": 21793,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/175946"
+      },
+      {
+        "titleZh": "絕對回歸",
+        "authorZh": "장영훈／박진환",
+        "synopsisZh": "劍無極曾在天魔一族肆虐的亂世中失去所有摯友與家人，自己也慘死於絕世高手華無奇之手。他習得失傳的回歸大法，歷經無數劫難重返過去，誓要親手改寫這場家破人亡的悲劇。",
+        "genreZh": [
+          "戰鬥",
+          "劇情"
+        ],
+        "rank": 2,
+        "anilistId": 180891,
+        "title": "절대회귀",
+        "romaji": "Jeoldaehoegwi",
+        "trending": 62,
+        "popularity": 21103,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/180891"
+      },
+      {
         "titleZh": "裝備至上",
         "authorZh": "박새날／Team Argo",
         "synopsisZh": "申英友白天打零工餬口，晚上靠虛擬實境遊戲紓壓，操控的角色格里德升級緩慢又不起眼。一次完成頂級任務，讓他獲得傳說中的帕格瑪祕笈，就此踏上逆襲成為傳奇職業的道路。",
@@ -110,12 +149,12 @@
           "科幻",
           "競技"
         ],
-        "rank": 1,
+        "rank": 3,
         "anilistId": 117460,
         "title": "템빨",
         "romaji": "Temppal",
         "trending": 60,
-        "popularity": 41880,
+        "popularity": 42137,
         "genres": [
           "Action",
           "Adventure",
@@ -130,19 +169,38 @@
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
-        "rank": 2,
-        "anilistId": 180890,
-        "title": "천하제일인의 소꿉친구",
-        "romaji": "Cheonhajeirinui Sokkupchingu",
-        "trending": 57,
-        "popularity": 17548,
+        "rank": 4,
+        "anilistId": 214029,
+        "title": "세림의 철칙",
+        "romaji": "Se-Rim-ui Cheolchik",
+        "trending": 42,
+        "popularity": 2218,
+        "genres": [
+          "Drama",
+          "Romance"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/214029"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 5,
+        "anilistId": 152128,
+        "title": "소설 속 엑스트라",
+        "romaji": "Soseol Sok Extra",
+        "trending": 38,
+        "popularity": 31531,
         "genres": [
           "Action",
           "Adventure",
+          "Drama",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/180890"
+        "siteUrl": "https://anilist.co/manga/152128"
       },
       {
         "titleZh": "航海王",
@@ -152,12 +210,12 @@
           "冒險",
           "熱血"
         ],
-        "rank": 3,
+        "rank": 6,
         "anilistId": 30013,
         "title": "ONE PIECE",
         "romaji": "ONE PIECE",
-        "trending": 55,
-        "popularity": 238109,
+        "trending": 36,
+        "popularity": 238256,
         "genres": [
           "Action",
           "Adventure",
@@ -168,68 +226,40 @@
         "siteUrl": "https://anilist.co/manga/30013"
       },
       {
-        "titleZh": "神樂鉢",
-        "authorZh": "外薗健",
-        "synopsisZh": "刀匠之子千礦自幼跟著父親學藝，本以為平靜的日子會一直持續。父親遇害那一夜，他接下遺留的妖刀，踏上追討仇敵、奪回失竊名刀的復仇之路。",
-        "genreZh": [
-          "戰鬥",
-          "劇情"
-        ],
-        "rank": 4,
-        "anilistId": 169355,
-        "title": "カグラバチ",
-        "romaji": "Kagurabachi",
-        "trending": 47,
-        "popularity": 73485,
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 7,
+        "anilistId": 151512,
+        "title": "빌어먹을 환생",
+        "romaji": "Bireomeogeul Hwansaeng",
+        "trending": 32,
+        "popularity": 37775,
         "genres": [
           "Action",
-          "Drama",
           "Fantasy"
         ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/169355"
-      },
-      {
-        "titleZh": "魔男伊奇",
-        "authorZh": "西修／宇佐崎しろ",
-        "synopsisZh": "在這個世界，魔法是活生生的生物，只有通過試煉的女性才能駕馭。深山長大的少年伊奇憑獵人身手捕獲了傳說級魔法，成為史上第一位男性魔法使，魔法界就此天翻地覆。",
-        "genreZh": [
-          "奇幻",
-          "冒險"
-        ],
-        "rank": 5,
-        "anilistId": 180752,
-        "title": "魔男のイチ",
-        "romaji": "Madan no Ichi",
-        "trending": 43,
-        "popularity": 31531,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Comedy",
-          "Fantasy"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/180752"
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/151512"
       },
       {
         "titleZh": "",
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
-        "rank": 6,
-        "anilistId": 211413,
-        "title": "아리도록",
-        "romaji": "Aridorok",
-        "trending": 41,
-        "popularity": 4039,
+        "rank": 8,
+        "anilistId": 167834,
+        "title": "2레벨로 회귀한 무신",
+        "romaji": "2 Level Hoegwihan Musin",
+        "trending": 30,
+        "popularity": 21026,
         "genres": [
-          "Comedy",
-          "Drama",
-          "Romance"
+          "Action",
+          "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/211413"
+        "siteUrl": "https://anilist.co/manga/167834"
       },
       {
         "titleZh": "全知讀者視角",
@@ -240,12 +270,12 @@
           "冒險",
           "戰鬥"
         ],
-        "rank": 7,
+        "rank": 9,
         "anilistId": 119257,
         "title": "전지적 독자 시점",
         "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 36,
-        "popularity": 136200,
+        "trending": 29,
+        "popularity": 136330,
         "genres": [
           "Action",
           "Adventure",
@@ -255,67 +285,23 @@
         "siteUrl": "https://anilist.co/manga/119257"
       },
       {
-        "titleZh": "我！天命大反派",
-        "authorZh": "天命反派／繪術動漫",
-        "synopsisZh": "顧長歌穿越玄幻世界，開局便扛下模範主角與氣運之子的滿滿仇恨值，還有貴客待遇與女主青睞。原以為身份實力壓人一等，卻發現自己竟是專門收割主角的系統宿主。",
-        "genreZh": [
-          "奇幻",
-          "戀愛"
-        ],
-        "rank": 8,
-        "anilistId": 142287,
-        "title": "我！天命大反派",
-        "romaji": "Wo! Tian Mìng Da Fanpai",
-        "trending": 34,
-        "popularity": 16486,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Drama",
-          "Fantasy"
-        ],
-        "country": "CN",
-        "siteUrl": "https://anilist.co/manga/142287"
-      },
-      {
-        "titleZh": "歷經萬年回歸的玩家",
-        "authorZh": "맹주경／4PLAYER",
-        "synopsisZh": "男子墜入地獄，僅憑求生本能與吞噬異能，歷經萬年吞盡九重地獄群魔，連七大魔王都向他俯首稱臣。終於重返人間，他卻發現地球早已變成怪物橫行的實境遊戲場，只能從頭再戰。",
-        "genreZh": [
-          "奇幻",
-          "戰鬥"
-        ],
-        "rank": 9,
-        "anilistId": 153284,
-        "title": "만 년 만에 귀환한 플레이어",
-        "romaji": "Man Nyeon Mane Gwihwanhan Player",
-        "trending": 34,
-        "popularity": 33891,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/153284"
-      },
-      {
         "titleZh": "",
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
         "rank": 10,
-        "anilistId": 151512,
-        "title": "빌어먹을 환생",
-        "romaji": "Bireomeogeul Hwansaeng",
-        "trending": 33,
-        "popularity": 37672,
+        "anilistId": 216385,
+        "title": "아카데미 편의점으로 힐링할게요",
+        "romaji": "Academy Pyeonuijeomeuro Healing-halgeyo",
+        "trending": 27,
+        "popularity": 1434,
         "genres": [
-          "Action",
-          "Fantasy"
+          "Comedy",
+          "Fantasy",
+          "Slice of Life"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/151512"
+        "siteUrl": "https://anilist.co/manga/216385"
       }
     ]
   }
