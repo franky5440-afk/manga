@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-08T18:07:51+08:00",
+  "generatedAt": "2026-12-09T18:07:19+08:00",
   "cjk": {
     "source": "zh.wikipedia pageviews",
     "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261207",
+    "dataDate": "20261208",
     "missing": [],
     "list": [
       {
         "id": "attack-on-titan",
         "wiki": "進擊的巨人",
-        "views": 1201,
-        "day": "20261207",
+        "views": 1207,
+        "day": "20261208",
         "found": true,
         "rank": 1,
         "prevRank": 1
@@ -18,80 +18,80 @@
       {
         "id": "frieren",
         "wiki": "葬送的芙莉蓮",
-        "views": 738,
-        "day": "20261207",
+        "views": 855,
+        "day": "20261208",
         "found": true,
         "rank": 2,
-        "prevRank": 3
-      },
-      {
-        "id": "jujutsu-kaisen",
-        "wiki": "咒術迴戰",
-        "views": 698,
-        "day": "20261207",
-        "found": true,
-        "rank": 3,
-        "prevRank": 4
-      },
-      {
-        "id": "one-piece",
-        "wiki": "ONE PIECE",
-        "views": 664,
-        "day": "20261207",
-        "found": true,
-        "rank": 4,
         "prevRank": 2
       },
       {
         "id": "demon-slayer",
         "wiki": "鬼滅之刃",
-        "views": 558,
-        "day": "20261207",
+        "views": 676,
+        "day": "20261208",
         "found": true,
-        "rank": 5,
+        "rank": 3,
         "prevRank": 5
       },
       {
-        "id": "spy-family",
-        "wiki": "SPY×FAMILY間諜家家酒",
-        "views": 455,
-        "day": "20261207",
+        "id": "jujutsu-kaisen",
+        "wiki": "咒術迴戰",
+        "views": 646,
+        "day": "20261208",
+        "found": true,
+        "rank": 4,
+        "prevRank": 3
+      },
+      {
+        "id": "one-piece",
+        "wiki": "ONE PIECE",
+        "views": 554,
+        "day": "20261208",
+        "found": true,
+        "rank": 5,
+        "prevRank": 4
+      },
+      {
+        "id": "dandadan",
+        "wiki": "膽大黨",
+        "views": 450,
+        "day": "20261208",
         "found": true,
         "rank": 6,
-        "prevRank": 8
+        "prevRank": null
       },
       {
         "id": "my-hero-academia",
         "wiki": "我的英雄學院",
-        "views": 441,
-        "day": "20261207",
+        "views": 442,
+        "day": "20261208",
         "found": true,
         "rank": 7,
-        "prevRank": 6
-      },
-      {
-        "id": "chainsaw-man",
-        "wiki": "鏈鋸人",
-        "views": 424,
-        "day": "20261207",
-        "found": true,
-        "rank": 8,
         "prevRank": 7
       },
       {
-        "id": "haikyu",
-        "wiki": "排球少年！！",
-        "views": 368,
-        "day": "20261207",
+        "id": "spy-family",
+        "wiki": "SPY×FAMILY間諜家家酒",
+        "views": 430,
+        "day": "20261208",
         "found": true,
-        "rank": 9,
-        "prevRank": null
+        "rank": 8,
+        "prevRank": 6
       },
       {
         "id": "naruto",
         "wiki": "火影忍者",
-        "views": 363,
-        "day": "20261207",
+        "views": 418,
+        "day": "20261208",
+        "found": true,
+        "rank": 9,
+        "prevRank": 10
+      },
+      {
+        "id": "bleach",
+        "wiki": "BLEACH",
+        "views": 410,
+        "day": "20261208",
         "found": true,
         "rank": 10,
         "prevRank": null
@@ -108,21 +108,60 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 1,
-        "anilistId": 132029,
-        "title": "ダンダダン",
-        "romaji": "Dandadan",
-        "trending": 52,
-        "popularity": 119751,
+        "anilistId": 182066,
+        "title": "회귀한 용병은 다 계획이 있다",
+        "romaji": "Hoegwihan Yongbyeongeun Da Gyehoegi Itda",
+        "trending": 84,
+        "popularity": 27450,
         "genres": [
           "Action",
-          "Comedy",
-          "Drama",
-          "Romance",
-          "Sci-Fi",
-          "Supernatural"
+          "Fantasy"
         ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/132029"
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/182066"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 2,
+        "anilistId": 159930,
+        "title": "무한의 마법사",
+        "romaji": "Muhanui Mabeopsa",
+        "trending": 69,
+        "popularity": 43910,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Drama",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/159930"
+      },
+      {
+        "titleZh": "全知讀者視角",
+        "authorZh": "싱숑／슬리피-C",
+        "synopsisZh": "上班族金獨子，唯一的興趣是閱讀一部連載十年的小說，某天故事內容竟全數化為現實。眾人陷入恐慌之際，只有他知道這個世界最終將走向何種結局，藏著什麼祕密。",
+        "genreZh": [
+          "奇幻",
+          "冒險",
+          "戰鬥"
+        ],
+        "rank": 3,
+        "anilistId": 119257,
+        "title": "전지적 독자 시점",
+        "romaji": "Jeonjijeok Dokja Sijeom",
+        "trending": 58,
+        "popularity": 137287,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/119257"
       },
       {
         "titleZh": "裝備至上",
@@ -132,12 +171,12 @@
           "科幻",
           "競技"
         ],
-        "rank": 2,
+        "rank": 4,
         "anilistId": 117460,
         "title": "템빨",
         "romaji": "Temppal",
-        "trending": 48,
-        "popularity": 42680,
+        "trending": 55,
+        "popularity": 42871,
         "genres": [
           "Action",
           "Adventure",
@@ -152,65 +191,19 @@
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
-        "rank": 3,
-        "anilistId": 183376,
-        "title": "시한부 천재가 살아남는 법",
-        "romaji": "Sihanbu Cheonjaega Saranamneun Beop",
-        "trending": 42,
-        "popularity": 10119,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/183376"
-      },
-      {
-        "titleZh": "全知讀者視角",
-        "authorZh": "싱숑／슬리피-C",
-        "synopsisZh": "上班族金獨子，唯一的興趣是閱讀一部連載十年的小說，某天故事內容竟全數化為現實。眾人陷入恐慌之際，只有他知道這個世界最終將走向何種結局，藏著什麼祕密。",
-        "genreZh": [
-          "奇幻",
-          "冒險",
-          "戰鬥"
-        ],
-        "rank": 4,
-        "anilistId": 119257,
-        "title": "전지적 독자 시점",
-        "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 41,
-        "popularity": 136921,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/119257"
-      },
-      {
-        "titleZh": "航海王",
-        "authorZh": "尾田榮一郎",
-        "synopsisZh": "少年魯夫吃下橡膠果實後踏上大海，立志成為海賊王。他一路收攏各懷夢想的夥伴，駕船闖進被稱為偉大航道的險惡海域，在各方勢力的碰撞中追尋傳說中的大秘寶。",
-        "genreZh": [
-          "冒險",
-          "熱血"
-        ],
         "rank": 5,
-        "anilistId": 30013,
-        "title": "ONE PIECE",
-        "romaji": "ONE PIECE",
-        "trending": 35,
-        "popularity": 238650,
+        "anilistId": 106929,
+        "title": "일렉시드",
+        "romaji": "Eleceed",
+        "trending": 49,
+        "popularity": 48753,
         "genres": [
           "Action",
-          "Adventure",
           "Comedy",
-          "Fantasy"
+          "Supernatural"
         ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/30013"
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/106929"
       },
       {
         "titleZh": "",
@@ -218,19 +211,18 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 6,
-        "anilistId": 152128,
-        "title": "소설 속 엑스트라",
-        "romaji": "Soseol Sok Extra",
-        "trending": 34,
-        "popularity": 31785,
+        "anilistId": 132144,
+        "title": "화산귀환",
+        "romaji": "Hwasangwihwan",
+        "trending": 39,
+        "popularity": 47789,
         "genres": [
           "Action",
           "Adventure",
-          "Drama",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/152128"
+        "siteUrl": "https://anilist.co/manga/132144"
       },
       {
         "titleZh": "",
@@ -238,17 +230,19 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 7,
-        "anilistId": 167834,
-        "title": "2레벨로 회귀한 무신",
-        "romaji": "2 Level Hoegwihan Musin",
-        "trending": 32,
-        "popularity": 21167,
+        "anilistId": 187659,
+        "title": "ゲーム中盤で死ぬ悪役貴族に転生したので、外れスキル【テイム】を駆使して最強を目指してみた",
+        "romaji": "Game Chuuban de Shinu Akuyaku Kizoku ni Tensei Shita node, Hazure Skill [Tame] wo Kushi Shite Saikyou wo Mezashite Mita",
+        "trending": 37,
+        "popularity": 2612,
         "genres": [
           "Action",
+          "Adventure",
+          "Comedy",
           "Fantasy"
         ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/167834"
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/187659"
       },
       {
         "titleZh": "",
@@ -256,39 +250,39 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 8,
-        "anilistId": 185979,
-        "title": "전설급 영웅은 아카데미 우등생",
-        "romaji": "Jeonseolgeup Yeongungeun Academy Udeungsaeng",
-        "trending": 28,
-        "popularity": 12144,
+        "anilistId": 207089,
+        "title": "망나니 1왕자가 되었다",
+        "romaji": "Mangnani 1-wangjaga Doeeotda",
+        "trending": 36,
+        "popularity": 7672,
         "genres": [
           "Action",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/185979"
+        "siteUrl": "https://anilist.co/manga/207089"
       },
       {
-        "titleZh": "神樂鉢",
-        "authorZh": "外薗健",
-        "synopsisZh": "刀匠之子千礦自幼跟著父親學藝，本以為平靜的日子會一直持續。父親遇害那一夜，他接下遺留的妖刀，踏上追討仇敵、奪回失竊名刀的復仇之路。",
+        "titleZh": "藍色監獄",
+        "authorZh": "金城宗幸／ノ村優介",
+        "synopsisZh": "日本足球協會為打造世界頂尖前鋒，籌辦代號藍色監獄的極端選拔計畫，召集三百名高中鋒線球員，關進封閉設施淘汰賽。資質平庸的潔世一，被迫賭上一切爭奪成為最強前鋒的資格。",
         "genreZh": [
-          "戰鬥",
-          "劇情"
+          "運動",
+          "競技"
         ],
         "rank": 9,
-        "anilistId": 169355,
-        "title": "カグラバチ",
-        "romaji": "Kagurabachi",
-        "trending": 26,
-        "popularity": 73958,
+        "anilistId": 106130,
+        "title": "ブルーロック",
+        "romaji": "Blue Lock",
+        "trending": 35,
+        "popularity": 128250,
         "genres": [
           "Action",
           "Drama",
-          "Fantasy"
+          "Sports"
         ],
         "country": "JP",
-        "siteUrl": "https://anilist.co/manga/169355"
+        "siteUrl": "https://anilist.co/manga/106130"
       },
       {
         "titleZh": "",
@@ -296,16 +290,17 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 10,
-        "anilistId": 201695,
-        "title": "절대자도 아빠는 처음이라",
-        "romaji": "Jeoldaejado Appaneun Cheoeumira",
-        "trending": 26,
-        "popularity": 1492,
+        "anilistId": 180422,
+        "title": "百瀬アキラの初恋破綻中。",
+        "romaji": "Momose Akira no Hatsukoi Hatan-chuu.",
+        "trending": 33,
+        "popularity": 17869,
         "genres": [
-          "Fantasy"
+          "Comedy",
+          "Romance"
         ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/201695"
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/180422"
       }
     ]
   }
