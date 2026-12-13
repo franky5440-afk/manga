@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-12T21:57:30+08:00",
+  "generatedAt": "2026-12-13T20:04:30+08:00",
   "cjk": {
     "source": "zh.wikipedia pageviews",
     "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261211",
+    "dataDate": "20261212",
     "missing": [],
     "list": [
       {
         "id": "attack-on-titan",
         "wiki": "進擊的巨人",
-        "views": 1033,
-        "day": "20261211",
+        "views": 1150,
+        "day": "20261212",
         "found": true,
         "rank": 1,
         "prevRank": 1
@@ -18,83 +18,83 @@
       {
         "id": "frieren",
         "wiki": "葬送的芙莉蓮",
-        "views": 736,
-        "day": "20261211",
+        "views": 714,
+        "day": "20261212",
         "found": true,
         "rank": 2,
         "prevRank": 2
       },
       {
-        "id": "demon-slayer",
-        "wiki": "鬼滅之刃",
-        "views": 654,
-        "day": "20261211",
+        "id": "dandadan",
+        "wiki": "膽大黨",
+        "views": 674,
+        "day": "20261212",
         "found": true,
         "rank": 3,
-        "prevRank": 5
+        "prevRank": 7
       },
       {
-        "id": "jujutsu-kaisen",
-        "wiki": "咒術迴戰",
-        "views": 596,
-        "day": "20261211",
+        "id": "demon-slayer",
+        "wiki": "鬼滅之刃",
+        "views": 670,
+        "day": "20261212",
         "found": true,
         "rank": 4,
         "prevRank": 3
       },
       {
-        "id": "one-piece",
-        "wiki": "ONE PIECE",
-        "views": 586,
-        "day": "20261211",
+        "id": "jujutsu-kaisen",
+        "wiki": "咒術迴戰",
+        "views": 651,
+        "day": "20261212",
         "found": true,
         "rank": 5,
         "prevRank": 4
       },
       {
-        "id": "my-hero-academia",
-        "wiki": "我的英雄學院",
-        "views": 439,
-        "day": "20261211",
+        "id": "one-piece",
+        "wiki": "ONE PIECE",
+        "views": 540,
+        "day": "20261212",
         "found": true,
         "rank": 6,
+        "prevRank": 5
+      },
+      {
+        "id": "my-hero-academia",
+        "wiki": "我的英雄學院",
+        "views": 451,
+        "day": "20261212",
+        "found": true,
+        "rank": 7,
         "prevRank": 6
       },
       {
-        "id": "dandadan",
-        "wiki": "膽大黨",
-        "views": 429,
-        "day": "20261211",
-        "found": true,
-        "rank": 7,
-        "prevRank": 10
-      },
-      {
-        "id": "naruto",
-        "wiki": "火影忍者",
-        "views": 390,
-        "day": "20261211",
+        "id": "spy-family",
+        "wiki": "SPY×FAMILY間諜家家酒",
+        "views": 423,
+        "day": "20261212",
         "found": true,
         "rank": 8,
-        "prevRank": 8
-      },
-      {
-        "id": "bleach",
-        "wiki": "BLEACH",
-        "views": 378,
-        "day": "20261211",
-        "found": true,
-        "rank": 9,
-        "prevRank": 7
+        "prevRank": null
       },
       {
         "id": "chainsaw-man",
         "wiki": "鏈鋸人",
-        "views": 372,
-        "day": "20261211",
+        "views": 421,
+        "day": "20261212",
+        "found": true,
+        "rank": 9,
+        "prevRank": 10
+      },
+      {
+        "id": "bleach",
+        "wiki": "BLEACH",
+        "views": 371,
+        "day": "20261212",
         "found": true,
         "rank": 10,
-        "prevRank": null
+        "prevRank": 9
       }
     ]
   },
@@ -111,8 +111,8 @@
         "anilistId": 136220,
         "title": "투신전생기",
         "romaji": "Tusinjeonsaenggi",
-        "trending": 89,
-        "popularity": 43028,
+        "trending": 72,
+        "popularity": 43157,
         "genres": [
           "Action",
           "Fantasy"
@@ -132,8 +132,8 @@
         "anilistId": 117460,
         "title": "템빨",
         "romaji": "Temppal",
-        "trending": 82,
-        "popularity": 43187,
+        "trending": 57,
+        "popularity": 43260,
         "genres": [
           "Action",
           "Adventure",
@@ -144,25 +144,45 @@
         "siteUrl": "https://anilist.co/manga/117460"
       },
       {
-        "titleZh": "魔皇大管家",
-        "authorZh": "夜梟／無二漫畫",
-        "synopsisZh": "曾經威震一方的魔皇卓一凡遭親信背叛，重生後修為歸零，還被心魔纏身。為了重返巔峰，他暫且棲身沒落家族，擔任大小姐的專屬管家暗中佈局。",
+        "titleZh": "劍術名家的小兒子",
+        "authorZh": "황제펭귄／AZI",
+        "synopsisZh": "大陸第一劍術名門的小兒子吉恩，前世是家族眼中的廢材，最後落得被逐出家門的下場。帶著記憶重活一世，靠著甦醒的天賦與神的契約，他決心為自己而戰。",
         "genreZh": [
           "奇幻",
-          "戰鬥"
+          "熱血"
         ],
         "rank": 3,
-        "anilistId": 116353,
-        "title": "魔皇大管家",
-        "romaji": "Mo Huang Da Guanjia",
-        "trending": 50,
-        "popularity": 28954,
+        "anilistId": 149332,
+        "title": "검술명가 막내아들",
+        "romaji": "Geomsulmyeongga Mangnaeadeul",
+        "trending": 54,
+        "popularity": 46667,
         "genres": [
           "Action",
+          "Adventure",
           "Fantasy"
         ],
-        "country": "CN",
-        "siteUrl": "https://anilist.co/manga/116353"
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/149332"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 4,
+        "anilistId": 178379,
+        "title": "마법학교 앞점멸 천재가 되었다",
+        "romaji": "Mabeop Hakgyo Apjeommyeol Cheonjae-ga Doeeotda",
+        "trending": 53,
+        "popularity": 24387,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/178379"
       },
       {
         "titleZh": "全知讀者視角",
@@ -173,12 +193,12 @@
           "冒險",
           "戰鬥"
         ],
-        "rank": 4,
+        "rank": 5,
         "anilistId": 119257,
         "title": "전지적 독자 시점",
         "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 45,
-        "popularity": 137698,
+        "trending": 47,
+        "popularity": 137789,
         "genres": [
           "Action",
           "Adventure",
@@ -188,121 +208,111 @@
         "siteUrl": "https://anilist.co/manga/119257"
       },
       {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 5,
-        "anilistId": 120385,
-        "title": "로그인 무림",
-        "romaji": "Login Murim",
-        "trending": 44,
-        "popularity": 26260,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/120385"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 6,
-        "anilistId": 127666,
-        "title": "異世界に落とされた…浄化は基本！＠COMIC",
-        "romaji": "Isekai ni Otosareta... Jouka wa Kihon! @COMIC",
-        "trending": 43,
-        "popularity": 3913,
-        "genres": [
-          "Adventure",
-          "Fantasy",
-          "Slice of Life"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/127666"
-      },
-      {
-        "titleZh": "魔道轉生記",
-        "authorZh": "codezero／FORCE STUDIO",
-        "synopsisZh": "千河宸原是正道義天盟麾下最強刺客，一朝殞命卻轉生為魔教三皇子徐良。背負仇敵之名重新睜眼，他決心藏起過去身份，在爾虞我詐的魔道世界裡步步為營，闖出屬於自己的一條生路。",
+        "titleZh": "怠尊秘錄",
+        "authorZh": "비가／김꿀빨、레드훅",
+        "synopsisZh": "光輝武尊終結亂世紛爭，威名遠播，被世人尊為聖賢與大英雄，然而不為人知的黑暗過往正逐漸浮出水面。當塵封多年的秘密被揭開，這位曠世英雄的真面目，恐怕會顛覆所有人的想像。",
         "genreZh": [
           "戰鬥",
-          "奇幻"
+          "懸疑"
         ],
-        "rank": 7,
-        "anilistId": 164222,
-        "title": "마도전생기",
-        "romaji": "Madojeonsaenggi",
-        "trending": 43,
-        "popularity": 15839,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/164222"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 8,
-        "anilistId": 187427,
-        "title": "악당은 살고 싶다",
-        "romaji": "Akdangeun Salgo Sipda",
-        "trending": 38,
-        "popularity": 17188,
-        "genres": [
-          "Drama",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/187427"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 9,
-        "anilistId": 135325,
-        "title": "나태 공자, 노력 천재 되다",
-        "romaji": "Natae Gongja, Nolyeog Cheonjae Doeda",
-        "trending": 35,
-        "popularity": 36911,
+        "rank": 6,
+        "anilistId": 195914,
+        "title": "태존비록",
+        "romaji": "Taejonbirok",
+        "trending": 44,
+        "popularity": 8083,
         "genres": [
           "Action",
           "Adventure",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/135325"
+        "siteUrl": "https://anilist.co/manga/195914"
       },
       {
-        "titleZh": "地下城見聞錄",
-        "authorZh": "글럼프／손민우",
-        "synopsisZh": "金鎮宇出生於迷宮最深處，是被怪物撫養長大的地下城之子。他自幼以盜掘古墓維生，歷經無數次生死交關的戰鬥後練出驚人實力，逐步從卑微的盜墓者，蛻變為統治整座迷宮的王者。",
+        "titleZh": "魔皇大管家",
+        "authorZh": "夜梟／無二漫畫",
+        "synopsisZh": "曾經威震一方的魔皇卓一凡遭親信背叛，重生後修為歸零，還被心魔纏身。為了重返巔峰，他暫且棲身沒落家族，擔任大小姐的專屬管家暗中佈局。",
         "genreZh": [
           "奇幻",
-          "冒險"
+          "戰鬥"
         ],
-        "rank": 10,
-        "anilistId": 155485,
-        "title": "던전 견문록",
-        "romaji": "Dungeon Gyeonmullok",
-        "trending": 35,
-        "popularity": 23449,
+        "rank": 7,
+        "anilistId": 116353,
+        "title": "魔皇大管家",
+        "romaji": "Mo Huang Da Guanjia",
+        "trending": 43,
+        "popularity": 28978,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "CN",
+        "siteUrl": "https://anilist.co/manga/116353"
+      },
+      {
+        "titleZh": "魯蛇的登塔攻略法",
+        "authorZh": "꾸찌꾸찌／플랜에이",
+        "synopsisZh": "地球各地憑空出現黑色高塔，能覺醒力量的人類寥寥無幾，膽小怕事的魯蛇上班族奉柱赫，從未奢望自己會是其中之一。某夜啃著泡麵時，系統忽然宣告他已覺醒，被迫踏上意外攻塔路。",
+        "genreZh": [
+          "奇幻",
+          "戰鬥"
+        ],
+        "rank": 8,
+        "anilistId": 203958,
+        "title": "하남자의 탑 공략법",
+        "romaji": "Hanamjaui Tap Gongnyakbeop",
+        "trending": 42,
+        "popularity": 5687,
         "genres": [
           "Action",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/155485"
+        "siteUrl": "https://anilist.co/manga/203958"
+      },
+      {
+        "titleZh": "魔都精兵的奴隸",
+        "authorZh": "高村武義／竹村洋平",
+        "synopsisZh": "與現世相接的異界「魔都」不斷湧出怪物，只有少數女性能取得對抗牠們的力量。一名普通高中生意外被捲入，成為討伐部隊的協力者，在階級森嚴的組織中摸索自己的位置。",
+        "genreZh": [
+          "奇幻",
+          "戰鬥"
+        ],
+        "rank": 9,
+        "anilistId": 106064,
+        "title": "魔都精兵のスレイブ",
+        "romaji": "Mato Seihei no Slave",
+        "trending": 40,
+        "popularity": 56960,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Drama",
+          "Ecchi",
+          "Fantasy",
+          "Romance"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/106064"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 10,
+        "anilistId": 151512,
+        "title": "빌어먹을 환생",
+        "romaji": "Bireomeogeul Hwansaeng",
+        "trending": 39,
+        "popularity": 38698,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/151512"
       }
     ]
   }
