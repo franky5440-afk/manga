@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-14T20:54:47+08:00",
+  "generatedAt": "2026-12-16T02:44:51+08:00",
   "cjk": {
     "source": "zh.wikipedia pageviews",
     "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261213",
+    "dataDate": "20261214",
     "missing": [],
     "list": [
       {
         "id": "attack-on-titan",
         "wiki": "進擊的巨人",
-        "views": 1220,
-        "day": "20261213",
+        "views": 1011,
+        "day": "20261214",
         "found": true,
         "rank": 1,
         "prevRank": 1
@@ -18,44 +18,44 @@
       {
         "id": "frieren",
         "wiki": "葬送的芙莉蓮",
-        "views": 702,
-        "day": "20261213",
+        "views": 681,
+        "day": "20261214",
         "found": true,
         "rank": 2,
         "prevRank": 2
       },
       {
-        "id": "one-piece",
-        "wiki": "ONE PIECE",
-        "views": 663,
-        "day": "20261213",
+        "id": "jujutsu-kaisen",
+        "wiki": "咒術迴戰",
+        "views": 651,
+        "day": "20261214",
         "found": true,
         "rank": 3,
         "prevRank": 6
       },
       {
-        "id": "demon-slayer",
-        "wiki": "鬼滅之刃",
-        "views": 627,
-        "day": "20261213",
+        "id": "one-piece",
+        "wiki": "ONE PIECE",
+        "views": 538,
+        "day": "20261214",
         "found": true,
         "rank": 4,
+        "prevRank": 3
+      },
+      {
+        "id": "demon-slayer",
+        "wiki": "鬼滅之刃",
+        "views": 516,
+        "day": "20261214",
+        "found": true,
+        "rank": 5,
         "prevRank": 4
       },
       {
         "id": "my-hero-academia",
         "wiki": "我的英雄學院",
-        "views": 580,
-        "day": "20261213",
-        "found": true,
-        "rank": 5,
-        "prevRank": 7
-      },
-      {
-        "id": "jujutsu-kaisen",
-        "wiki": "咒術迴戰",
-        "views": 561,
-        "day": "20261213",
+        "views": 447,
+        "day": "20261214",
         "found": true,
         "rank": 6,
         "prevRank": 5
@@ -63,38 +63,38 @@
       {
         "id": "spy-family",
         "wiki": "SPY×FAMILY間諜家家酒",
-        "views": 499,
-        "day": "20261213",
+        "views": 435,
+        "day": "20261214",
         "found": true,
         "rank": 7,
-        "prevRank": 8
+        "prevRank": 7
       },
       {
-        "id": "dandadan",
-        "wiki": "膽大黨",
-        "views": 442,
-        "day": "20261213",
+        "id": "haikyu",
+        "wiki": "排球少年！！",
+        "views": 427,
+        "day": "20261214",
         "found": true,
         "rank": 8,
-        "prevRank": 3
+        "prevRank": 10
       },
       {
         "id": "chainsaw-man",
         "wiki": "鏈鋸人",
-        "views": 414,
-        "day": "20261213",
+        "views": 423,
+        "day": "20261214",
         "found": true,
         "rank": 9,
         "prevRank": 9
       },
       {
-        "id": "haikyu",
-        "wiki": "排球少年！！",
-        "views": 378,
-        "day": "20261213",
+        "id": "dandadan",
+        "wiki": "膽大黨",
+        "views": 409,
+        "day": "20261214",
         "found": true,
         "rank": 10,
-        "prevRank": null
+        "prevRank": 8
       }
     ]
   },
@@ -102,169 +102,6 @@
     "source": "AniList trending",
     "sourceUrl": "https://anilist.co",
     "list": [
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 1,
-        "anilistId": 136220,
-        "title": "투신전생기",
-        "romaji": "Tusinjeonsaenggi",
-        "trending": 63,
-        "popularity": 43257,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/136220"
-      },
-      {
-        "titleZh": "裝備至上",
-        "authorZh": "박새날／Team Argo",
-        "synopsisZh": "申英友白天打零工餬口，晚上靠虛擬實境遊戲紓壓，操控的角色格里德升級緩慢又不起眼。一次完成頂級任務，讓他獲得傳說中的帕格瑪祕笈，就此踏上逆襲成為傳奇職業的道路。",
-        "genreZh": [
-          "科幻",
-          "競技"
-        ],
-        "rank": 2,
-        "anilistId": 117460,
-        "title": "템빨",
-        "romaji": "Temppal",
-        "trending": 59,
-        "popularity": 43421,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Comedy",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/117460"
-      },
-      {
-        "titleZh": "隔壁座位的傢伙用那種眼神看著我",
-        "authorZh": "mmk",
-        "synopsisZh": "池澤與同班同學江口經常相鄰而坐，某天他發現自己留意起她流汗的肌膚與髮香，心底浮現不單純的念頭，沒想到江口竟也用同樣眼神偷偷注視著他，兩人壓抑心意，在放學後逐漸靠近。",
-        "genreZh": [
-          "戀愛",
-          "喜劇"
-        ],
-        "rank": 3,
-        "anilistId": 177096,
-        "title": "となりの席のヤツがそういう目で見てくる",
-        "romaji": "Tonari no Seki no Yatsu ga Souiu Me de Mitekuru",
-        "trending": 59,
-        "popularity": 16759,
-        "genres": [
-          "Comedy",
-          "Ecchi",
-          "Romance"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/177096"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 4,
-        "anilistId": 151460,
-        "title": "절대검감",
-        "romaji": "Jeoldaegeomgam",
-        "trending": 53,
-        "popularity": 18796,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/151460"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 5,
-        "anilistId": 180890,
-        "title": "천하제일인의 소꿉친구",
-        "romaji": "Cheonhajeirinui Sokkupchingu",
-        "trending": 52,
-        "popularity": 18530,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/180890"
-      },
-      {
-        "titleZh": "魔男伊奇",
-        "authorZh": "西修／宇佐崎しろ",
-        "synopsisZh": "在這個世界，魔法是活生生的生物，只有通過試煉的女性才能駕馭。深山長大的少年伊奇憑獵人身手捕獲了傳說級魔法，成為史上第一位男性魔法使，魔法界就此天翻地覆。",
-        "genreZh": [
-          "奇幻",
-          "冒險"
-        ],
-        "rank": 6,
-        "anilistId": 180752,
-        "title": "魔男のイチ",
-        "romaji": "Madan no Ichi",
-        "trending": 38,
-        "popularity": 32211,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Comedy",
-          "Fantasy"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/180752"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 7,
-        "anilistId": 217844,
-        "title": "君の髪が気になるんだ",
-        "romaji": "Kimi no Kami ga Kininarunda",
-        "trending": 38,
-        "popularity": 1603,
-        "genres": [
-          "Comedy",
-          "Romance"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/217844"
-      },
-      {
-        "titleZh": "史詩級領地設計師",
-        "authorZh": "문백경／김현수",
-        "synopsisZh": "金秀浩因父母遭房產詐騙背債自盡，一邊打工一邊苦讀土木工程系。某夜讀完的小說裡，竟附身成負債累累的男爵獨子羅伊德。他決心運用專業知識重新規劃領地，扭轉家族崩壞的命運。",
-        "genreZh": [
-          "奇幻",
-          "劇情"
-        ],
-        "rank": 8,
-        "anilistId": 140407,
-        "title": "역대급 영지 설계사",
-        "romaji": "Yeokdaegeum Yeongji Seolgyesa",
-        "trending": 36,
-        "popularity": 75115,
-        "genres": [
-          "Adventure",
-          "Comedy",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/140407"
-      },
       {
         "titleZh": "全知讀者視角",
         "authorZh": "싱숑／슬리피-C",
@@ -274,12 +111,12 @@
           "冒險",
           "戰鬥"
         ],
-        "rank": 9,
+        "rank": 1,
         "anilistId": 119257,
         "title": "전지적 독자 시점",
         "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 35,
-        "popularity": 137887,
+        "trending": 166,
+        "popularity": 137949,
         "genres": [
           "Action",
           "Adventure",
@@ -293,18 +130,169 @@
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
-        "rank": 10,
-        "anilistId": 185452,
-        "title": "파브르 in 사천당가",
-        "romaji": "Fabre in Sacheondangga",
-        "trending": 33,
-        "popularity": 8176,
+        "rank": 2,
+        "anilistId": 159930,
+        "title": "무한의 마법사",
+        "romaji": "Muhanui Mabeopsa",
+        "trending": 160,
+        "popularity": 44284,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Drama",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/159930"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 3,
+        "anilistId": 106929,
+        "title": "일렉시드",
+        "romaji": "Eleceed",
+        "trending": 133,
+        "popularity": 49028,
+        "genres": [
+          "Action",
+          "Comedy",
+          "Supernatural"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/106929"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 4,
+        "anilistId": 132144,
+        "title": "화산귀환",
+        "romaji": "Hwasangwihwan",
+        "trending": 119,
+        "popularity": 48142,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/132144"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 5,
+        "anilistId": 207089,
+        "title": "망나니 1왕자가 되었다",
+        "romaji": "Mangnani 1-wangjaga Doeeotda",
+        "trending": 103,
+        "popularity": 7932,
         "genres": [
           "Action",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/185452"
+        "siteUrl": "https://anilist.co/manga/207089"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 6,
+        "anilistId": 144957,
+        "title": "멸망 이후의 세계",
+        "romaji": "Myeolmang Ihuui Segye",
+        "trending": 87,
+        "popularity": 47009,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/144957"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 7,
+        "anilistId": 183855,
+        "title": "회귀검가의 서자가 사는 법",
+        "romaji": "Hoegwigeomgaui Seojaga Saneun Beop",
+        "trending": 77,
+        "popularity": 14905,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/183855"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 8,
+        "anilistId": 217902,
+        "title": "회귀자와 맹인 성녀",
+        "romaji": "Hoegwijawa Maengin Seongnyeo",
+        "trending": 67,
+        "popularity": 3274,
+        "genres": [
+          "Action",
+          "Fantasy",
+          "Romance"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/217902"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 9,
+        "anilistId": 182066,
+        "title": "회귀한 용병은 다 계획이 있다",
+        "romaji": "Hoegwihan Yongbyeongeun Da Gyehoegi Itda",
+        "trending": 63,
+        "popularity": 27955,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/182066"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 10,
+        "anilistId": 180788,
+        "title": "となりの黒川さん",
+        "romaji": "Tonari no Kurokawa-san",
+        "trending": 60,
+        "popularity": 8077,
+        "genres": [
+          "Comedy",
+          "Romance"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/180788"
       }
     ]
   }
