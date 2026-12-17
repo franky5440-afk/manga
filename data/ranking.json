@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-16T19:15:14+08:00",
+  "generatedAt": "2026-12-17T12:57:19+08:00",
   "cjk": {
     "source": "zh.wikipedia pageviews",
     "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261215",
+    "dataDate": "20261216",
     "missing": [],
     "list": [
       {
         "id": "attack-on-titan",
         "wiki": "進擊的巨人",
-        "views": 947,
-        "day": "20261215",
+        "views": 951,
+        "day": "20261216",
         "found": true,
         "rank": 1,
         "prevRank": 1
@@ -18,8 +18,8 @@
       {
         "id": "frieren",
         "wiki": "葬送的芙莉蓮",
-        "views": 646,
-        "day": "20261215",
+        "views": 707,
+        "day": "20261216",
         "found": true,
         "rank": 2,
         "prevRank": 2
@@ -27,8 +27,8 @@
       {
         "id": "jujutsu-kaisen",
         "wiki": "咒術迴戰",
-        "views": 536,
-        "day": "20261215",
+        "views": 562,
+        "day": "20261216",
         "found": true,
         "rank": 3,
         "prevRank": 3
@@ -36,65 +36,65 @@
       {
         "id": "demon-slayer",
         "wiki": "鬼滅之刃",
-        "views": 530,
-        "day": "20261215",
+        "views": 549,
+        "day": "20261216",
         "found": true,
         "rank": 4,
-        "prevRank": 5
+        "prevRank": 4
       },
       {
         "id": "one-piece",
         "wiki": "ONE PIECE",
-        "views": 527,
-        "day": "20261215",
+        "views": 518,
+        "day": "20261216",
         "found": true,
         "rank": 5,
-        "prevRank": 4
+        "prevRank": 5
       },
       {
         "id": "haikyu",
         "wiki": "排球少年！！",
-        "views": 463,
-        "day": "20261215",
+        "views": 456,
+        "day": "20261216",
         "found": true,
         "rank": 6,
+        "prevRank": 6
+      },
+      {
+        "id": "my-hero-academia",
+        "wiki": "我的英雄學院",
+        "views": 450,
+        "day": "20261216",
+        "found": true,
+        "rank": 7,
         "prevRank": 8
       },
       {
         "id": "chainsaw-man",
         "wiki": "鏈鋸人",
-        "views": 432,
-        "day": "20261215",
-        "found": true,
-        "rank": 7,
-        "prevRank": 9
-      },
-      {
-        "id": "my-hero-academia",
-        "wiki": "我的英雄學院",
-        "views": 394,
-        "day": "20261215",
+        "views": 434,
+        "day": "20261216",
         "found": true,
         "rank": 8,
-        "prevRank": 6
+        "prevRank": 7
       },
       {
         "id": "spy-family",
         "wiki": "SPY×FAMILY間諜家家酒",
-        "views": 386,
-        "day": "20261215",
+        "views": 394,
+        "day": "20261216",
         "found": true,
         "rank": 9,
-        "prevRank": 7
+        "prevRank": 9
       },
       {
-        "id": "dandadan",
-        "wiki": "膽大黨",
-        "views": 372,
-        "day": "20261215",
+        "id": "kaiju-no8",
+        "wiki": "怪獸8號",
+        "views": 388,
+        "day": "20261216",
         "found": true,
         "rank": 10,
-        "prevRank": 10
+        "prevRank": null
       }
     ]
   },
@@ -103,66 +103,71 @@
     "sourceUrl": "https://anilist.co",
     "list": [
       {
-        "titleZh": "絕對回歸",
-        "authorZh": "장영훈／박진환",
-        "synopsisZh": "劍無極曾在天魔一族肆虐的亂世中失去所有摯友與家人，自己也慘死於絕世高手華無奇之手。他習得失傳的回歸大法，歷經無數劫難重返過去，誓要親手改寫這場家破人亡的悲劇。",
-        "genreZh": [
-          "戰鬥",
-          "劇情"
-        ],
-        "rank": 1,
-        "anilistId": 180891,
-        "title": "절대회귀",
-        "romaji": "Jeoldaehoegwi",
-        "trending": 107,
-        "popularity": 22383,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/180891"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 2,
-        "anilistId": 175946,
-        "title": "괴력 난신",
-        "romaji": "Goeryeok Nansin",
-        "trending": 92,
-        "popularity": 22672,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/175946"
-      },
-      {
-        "titleZh": "全知讀者視角",
-        "authorZh": "싱숑／슬리피-C",
-        "synopsisZh": "上班族金獨子，唯一的興趣是閱讀一部連載十年的小說，某天故事內容竟全數化為現實。眾人陷入恐慌之際，只有他知道這個世界最終將走向何種結局，藏著什麼祕密。",
+        "titleZh": "Pick Me Up!",
+        "authorZh": "헤르모드／와삭바삭",
+        "synopsisZh": "世界排名第五的大師羅奇，破關途中意外昏迷，醒來後竟成了等級一、星級一的菜鳥英雄韓伊斯拉特。為了重返地球，他必須帶領新手夥伴，闖過迷宮整整一百層關卡。",
         "genreZh": [
           "奇幻",
-          "冒險",
-          "戰鬥"
+          "冒險"
         ],
-        "rank": 3,
-        "anilistId": 119257,
-        "title": "전지적 독자 시점",
-        "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 87,
-        "popularity": 138065,
+        "rank": 1,
+        "anilistId": 159441,
+        "title": "픽 미 업!",
+        "romaji": "Pick Me Up!",
+        "trending": 109,
+        "popularity": 48787,
         "genres": [
           "Action",
           "Adventure",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/119257"
+        "siteUrl": "https://anilist.co/manga/159441"
+      },
+      {
+        "titleZh": "星耀劍士",
+        "authorZh": "Q10／juno",
+        "synopsisZh": "布拉德自幼在貧民窟裡掙扎求生，某夜遭黑色雷電擊中，一股神祕存在自此寄宿於他體內。伴隨力量甦醒，他一步步踏上劍術之路，要在群星俯視的大陸闖出自己的傳說。",
+        "genreZh": [
+          "奇幻",
+          "戰鬥"
+        ],
+        "rank": 2,
+        "anilistId": 170400,
+        "title": "별을 품은 소드마스터",
+        "romaji": "Byeoreul Pumeun Swordmaster",
+        "trending": 91,
+        "popularity": 36257,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/170400"
+      },
+      {
+        "titleZh": "奈米魔神",
+        "authorZh": "한중월야／금강불괴",
+        "synopsisZh": "天如運是魔教教主之子，卻被貶為不受重視的第七公子。命懸一線之際，未來子孫送來奈米機器助他逃過一劫，憑藉奈米科技加速修煉，從谷底一路崛起，在魔教掀起全新變革。",
+        "genreZh": [
+          "科幻",
+          "戰鬥"
+        ],
+        "rank": 3,
+        "anilistId": 120980,
+        "title": "나노마신",
+        "romaji": "Nano Machine",
+        "trending": 82,
+        "popularity": 51023,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy",
+          "Sci-Fi"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/120980"
       },
       {
         "titleZh": "",
@@ -170,17 +175,18 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 4,
-        "anilistId": 208208,
-        "title": "양치기 마법사",
-        "romaji": "Yangchigi Mabeopsa",
-        "trending": 87,
-        "popularity": 9286,
+        "anilistId": 183376,
+        "title": "시한부 천재가 살아남는 법",
+        "romaji": "Sihanbu Cheonjaega Saranamneun Beop",
+        "trending": 80,
+        "popularity": 10389,
         "genres": [
           "Action",
+          "Adventure",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/208208"
+        "siteUrl": "https://anilist.co/manga/183376"
       },
       {
         "titleZh": "",
@@ -188,93 +194,39 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 5,
-        "anilistId": 132144,
-        "title": "화산귀환",
-        "romaji": "Hwasangwihwan",
-        "trending": 81,
-        "popularity": 48246,
+        "anilistId": 184502,
+        "title": "사시미 한 자루로 아카데미를 씹어먹음",
+        "romaji": "Sashimi Han Jaruro Academy-reul Ssipeomeokeum",
+        "trending": 71,
+        "popularity": 17843,
         "genres": [
           "Action",
-          "Adventure",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/132144"
+        "siteUrl": "https://anilist.co/manga/184502"
       },
       {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
+        "titleZh": "薰香花朵凜然綻放",
+        "authorZh": "三香見サカ",
+        "synopsisZh": "千鳥高中生紬凜太郎外表兇惡、沉默寡言，常被誤認為難以親近，其實在家中蛋糕店幫忙時展現笨拙卻真誠的溫柔，他與痛恨千鳥的貴族女校學生和栗薰子相遇，兩人的心意逐漸靠近。",
+        "genreZh": [
+          "戀愛",
+          "治癒"
+        ],
         "rank": 6,
-        "anilistId": 159930,
-        "title": "무한의 마법사",
-        "romaji": "Muhanui Mabeopsa",
-        "trending": 81,
-        "popularity": 44376,
+        "anilistId": 140475,
+        "title": "薫る花は凛と咲く",
+        "romaji": "Kaoru Hana wa Rin to Saku",
+        "trending": 61,
+        "popularity": 83632,
         "genres": [
-          "Action",
-          "Adventure",
-          "Drama",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/159930"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 7,
-        "anilistId": 214050,
-        "title": "내가 죽인 드래곤과 결혼했다",
-        "romaji": "Naega Jugin Dragon-gwa Gyeolhonhaetda",
-        "trending": 66,
-        "popularity": 7235,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/214050"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 8,
-        "anilistId": 106929,
-        "title": "일렉시드",
-        "romaji": "Eleceed",
-        "trending": 54,
-        "popularity": 49113,
-        "genres": [
-          "Action",
           "Comedy",
-          "Supernatural"
+          "Drama",
+          "Romance"
         ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/106929"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 9,
-        "anilistId": 211510,
-        "title": "이세계서 유부남된 썰",
-        "romaji": "Isegyeseo Yubunamdoen Sseol",
-        "trending": 54,
-        "popularity": 5449,
-        "genres": [
-          "Fantasy",
-          "Slice of Life"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/211510"
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/140475"
       },
       {
         "titleZh": "裝備至上",
@@ -284,11 +236,11 @@
           "科幻",
           "競技"
         ],
-        "rank": 10,
+        "rank": 7,
         "anilistId": 117460,
         "title": "템빨",
         "romaji": "Temppal",
-        "trending": 50,
+        "trending": 60,
         "popularity": 43674,
         "genres": [
           "Action",
@@ -298,6 +250,68 @@
         ],
         "country": "KR",
         "siteUrl": "https://anilist.co/manga/117460"
+      },
+      {
+        "titleZh": "變成蠻族！遊戲生存戰",
+        "authorZh": "정윤강／한태수",
+        "synopsisZh": "主角一覺醒來，竟附身在獨立遊戲「地下城與巨石」裡的蠻族角色身上，必須在滿是死亡陷阱的地城中殺出血路。沒有存檔，沒有重來，只能靠蠻力與野性一路活下去。",
+        "genreZh": [
+          "奇幻",
+          "戰鬥"
+        ],
+        "rank": 8,
+        "anilistId": 164857,
+        "title": "게임 속 바바리안으로 살아남기",
+        "romaji": "Game Sok Babarian-euro Saranamgi",
+        "trending": 48,
+        "popularity": 23701,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/164857"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 9,
+        "anilistId": 179445,
+        "title": "나 혼자만 레벨업 : 라그나로크",
+        "romaji": "Na Honjaman Level Up: Ragnarok",
+        "trending": 48,
+        "popularity": 35554,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/179445"
+      },
+      {
+        "titleZh": "絕對回歸",
+        "authorZh": "장영훈／박진환",
+        "synopsisZh": "劍無極曾在天魔一族肆虐的亂世中失去所有摯友與家人，自己也慘死於絕世高手華無奇之手。他習得失傳的回歸大法，歷經無數劫難重返過去，誓要親手改寫這場家破人亡的悲劇。",
+        "genreZh": [
+          "戰鬥",
+          "劇情"
+        ],
+        "rank": 10,
+        "anilistId": 180891,
+        "title": "절대회귀",
+        "romaji": "Jeoldaehoegwi",
+        "trending": 48,
+        "popularity": 22383,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/180891"
       }
     ]
   }
