@@ -1,61 +1,61 @@
 {
-  "generatedAt": "2026-12-23T13:06:11+08:00",
+  "generatedAt": "2026-12-24T13:13:12+08:00",
   "cjk": {
     "source": "zh.wikipedia pageviews",
     "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261222",
+    "dataDate": "20261223",
     "missing": [],
     "list": [
       {
-        "id": "attack-on-titan",
-        "wiki": "進擊的巨人",
-        "views": 808,
-        "day": "20261222",
+        "id": "jujutsu-kaisen",
+        "wiki": "咒術迴戰",
+        "views": 866,
+        "day": "20261223",
         "found": true,
         "rank": 1,
-        "prevRank": 2
+        "prevRank": 3
       },
       {
         "id": "demon-slayer",
         "wiki": "鬼滅之刃",
-        "views": 728,
-        "day": "20261222",
+        "views": 774,
+        "day": "20261223",
         "found": true,
         "rank": 2,
-        "prevRank": 5
+        "prevRank": 2
       },
       {
-        "id": "jujutsu-kaisen",
-        "wiki": "咒術迴戰",
-        "views": 708,
-        "day": "20261222",
+        "id": "attack-on-titan",
+        "wiki": "進擊的巨人",
+        "views": 702,
+        "day": "20261223",
         "found": true,
         "rank": 3,
-        "prevRank": 3
+        "prevRank": 1
       },
       {
         "id": "chainsaw-man",
         "wiki": "鏈鋸人",
-        "views": 670,
-        "day": "20261222",
+        "views": 584,
+        "day": "20261223",
         "found": true,
         "rank": 4,
-        "prevRank": 1
+        "prevRank": 4
       },
       {
         "id": "frieren",
         "wiki": "葬送的芙莉蓮",
-        "views": 559,
-        "day": "20261222",
+        "views": 511,
+        "day": "20261223",
         "found": true,
         "rank": 5,
-        "prevRank": 4
+        "prevRank": 5
       },
       {
         "id": "one-piece",
         "wiki": "ONE PIECE",
-        "views": 471,
-        "day": "20261222",
+        "views": 483,
+        "day": "20261223",
         "found": true,
         "rank": 6,
         "prevRank": 6
@@ -63,8 +63,8 @@
       {
         "id": "haikyu",
         "wiki": "排球少年！！",
-        "views": 463,
-        "day": "20261222",
+        "views": 450,
+        "day": "20261223",
         "found": true,
         "rank": 7,
         "prevRank": 7
@@ -72,29 +72,29 @@
       {
         "id": "my-hero-academia",
         "wiki": "我的英雄學院",
-        "views": 449,
-        "day": "20261222",
+        "views": 419,
+        "day": "20261223",
         "found": true,
         "rank": 8,
-        "prevRank": 9
+        "prevRank": 8
       },
       {
-        "id": "dandadan",
-        "wiki": "膽大黨",
-        "views": 392,
-        "day": "20261222",
+        "id": "spy-family",
+        "wiki": "SPY×FAMILY間諜家家酒",
+        "views": 396,
+        "day": "20261223",
         "found": true,
         "rank": 9,
-        "prevRank": 8
+        "prevRank": null
       },
       {
         "id": "naruto",
         "wiki": "火影忍者",
-        "views": 390,
-        "day": "20261222",
+        "views": 353,
+        "day": "20261223",
         "found": true,
         "rank": 10,
-        "prevRank": null
+        "prevRank": 10
       }
     ]
   },
@@ -103,47 +103,163 @@
     "sourceUrl": "https://anilist.co",
     "list": [
       {
-        "titleZh": "星耀劍士",
-        "authorZh": "Q10／juno",
-        "synopsisZh": "布拉德自幼在貧民窟裡掙扎求生，某夜遭黑色雷電擊中，一股神祕存在自此寄宿於他體內。伴隨力量甦醒，他一步步踏上劍術之路，要在群星俯視的大陸闖出自己的傳說。",
+        "titleZh": "Pick Me Up!",
+        "authorZh": "헤르모드／와삭바삭",
+        "synopsisZh": "世界排名第五的大師羅奇，破關途中意外昏迷，醒來後竟成了等級一、星級一的菜鳥英雄韓伊斯拉特。為了重返地球，他必須帶領新手夥伴，闖過迷宮整整一百層關卡。",
         "genreZh": [
           "奇幻",
-          "戰鬥"
+          "冒險"
         ],
         "rank": 1,
-        "anilistId": 170400,
-        "title": "별을 품은 소드마스터",
-        "romaji": "Byeoreul Pumeun Swordmaster",
-        "trending": 156,
-        "popularity": 36587,
+        "anilistId": 159441,
+        "title": "픽 미 업!",
+        "romaji": "Pick Me Up!",
+        "trending": 110,
+        "popularity": 49128,
         "genres": [
           "Action",
           "Adventure",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/170400"
+        "siteUrl": "https://anilist.co/manga/159441"
       },
       {
-        "titleZh": "絕對回歸",
-        "authorZh": "장영훈／박진환",
-        "synopsisZh": "劍無極曾在天魔一族肆虐的亂世中失去所有摯友與家人，自己也慘死於絕世高手華無奇之手。他習得失傳的回歸大法，歷經無數劫難重返過去，誓要親手改寫這場家破人亡的悲劇。",
-        "genreZh": [
-          "戰鬥",
-          "劇情"
-        ],
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
         "rank": 2,
-        "anilistId": 180891,
-        "title": "절대회귀",
-        "romaji": "Jeoldaehoegwi",
-        "trending": 109,
-        "popularity": 22652,
+        "anilistId": 153432,
+        "title": "사신표월",
+        "romaji": "Sasinpyowol",
+        "trending": 62,
+        "popularity": 23786,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Drama",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/153432"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 3,
+        "anilistId": 86399,
+        "title": "転生したらスライムだった件",
+        "romaji": "Tensei Shitara Slime datta Ken",
+        "trending": 54,
+        "popularity": 63754,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Comedy",
+          "Fantasy"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/86399"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 4,
+        "anilistId": 179445,
+        "title": "나 혼자만 레벨업 : 라그나로크",
+        "romaji": "Na Honjaman Level Up: Ragnarok",
+        "trending": 53,
+        "popularity": 35767,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/179445"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 5,
+        "anilistId": 99324,
+        "title": "魔入りました！入間くん",
+        "romaji": "Mairimashita! Iruma-kun",
+        "trending": 53,
+        "popularity": 39614,
+        "genres": [
+          "Comedy",
+          "Fantasy"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/99324"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 6,
+        "anilistId": 143056,
+        "title": "재앙급 영웅님이 귀환하셨다",
+        "romaji": "Jaeanggeup Yeongungnimi Gwihwanhasyeotda",
+        "trending": 50,
+        "popularity": 40818,
         "genres": [
           "Action",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/180891"
+        "siteUrl": "https://anilist.co/manga/143056"
+      },
+      {
+        "titleZh": "裝備至上",
+        "authorZh": "박새날／Team Argo",
+        "synopsisZh": "申英友白天打零工餬口，晚上靠虛擬實境遊戲紓壓，操控的角色格里德升級緩慢又不起眼。一次完成頂級任務，讓他獲得傳說中的帕格瑪祕笈，就此踏上逆襲成為傳奇職業的道路。",
+        "genreZh": [
+          "科幻",
+          "競技"
+        ],
+        "rank": 7,
+        "anilistId": 117460,
+        "title": "템빨",
+        "romaji": "Temppal",
+        "trending": 42,
+        "popularity": 44262,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Comedy",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/117460"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 8,
+        "anilistId": 106929,
+        "title": "일렉시드",
+        "romaji": "Eleceed",
+        "trending": 39,
+        "popularity": 49311,
+        "genres": [
+          "Action",
+          "Comedy",
+          "Supernatural"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/106929"
       },
       {
         "titleZh": "全知讀者視角",
@@ -154,12 +270,12 @@
           "冒險",
           "戰鬥"
         ],
-        "rank": 3,
+        "rank": 9,
         "anilistId": 119257,
         "title": "전지적 독자 시점",
         "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 94,
-        "popularity": 138477,
+        "trending": 36,
+        "popularity": 138577,
         "genres": [
           "Action",
           "Adventure",
@@ -173,132 +289,18 @@
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
-        "rank": 4,
-        "anilistId": 159930,
-        "title": "무한의 마법사",
-        "romaji": "Muhanui Mabeopsa",
-        "trending": 85,
-        "popularity": 44622,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Drama",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/159930"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 5,
-        "anilistId": 214050,
-        "title": "내가 죽인 드래곤과 결혼했다",
-        "romaji": "Naega Jugin Dragon-gwa Gyeolhonhaetda",
-        "trending": 75,
-        "popularity": 7500,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/214050"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 6,
-        "anilistId": 208208,
-        "title": "양치기 마법사",
-        "romaji": "Yangchigi Mabeopsa",
-        "trending": 62,
-        "popularity": 9511,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/208208"
-      },
-      {
-        "titleZh": "序章已過三十年",
-        "authorZh": "맠엘라하／기린그림팀",
-        "synopsisZh": "主角穿越到陌生世界，以為踏入典型的傳統角色扮演故事，便埋頭苦練三十年，成為戰爭英雄準備退休。豈料回頭一看才驚覺，漫長的三十年不過是序章，真正的校園故事才剛要開始。",
-        "genreZh": [
-          "奇幻",
-          "喜劇"
-        ],
-        "rank": 7,
-        "anilistId": 214453,
-        "title": "프롤로그에서 30년이 흘렀다",
-        "romaji": "Prologue-eseo 30-nyeoni Heulleotda",
-        "trending": 59,
-        "popularity": 7160,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/214453"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 8,
-        "anilistId": 216758,
-        "title": "스페이스 마린에게 상태창이 생김",
-        "romaji": "Space Marine-ege Sangtaechangi Saenggim",
-        "trending": 52,
-        "popularity": 2681,
-        "genres": [
-          "Action",
-          "Fantasy",
-          "Sci-Fi"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/216758"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 9,
-        "anilistId": 214315,
-        "title": "멸귀수도전",
-        "romaji": "Myeolgwisudojeon",
-        "trending": 50,
-        "popularity": 4215,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/214315"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
         "rank": 10,
-        "anilistId": 211510,
-        "title": "이세계서 유부남된 썰",
-        "romaji": "Isegyeseo Yubunamdoen Sseol",
-        "trending": 50,
-        "popularity": 5594,
+        "anilistId": 175946,
+        "title": "괴력 난신",
+        "romaji": "Goeryeok Nansin",
+        "trending": 33,
+        "popularity": 22887,
         "genres": [
-          "Fantasy",
-          "Slice of Life"
+          "Action",
+          "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/211510"
+        "siteUrl": "https://anilist.co/manga/175946"
       }
     ]
   }
