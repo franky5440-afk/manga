@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-25T12:57:41+08:00",
+  "generatedAt": "2026-12-26T12:55:53+08:00",
   "cjk": {
     "source": "zh.wikipedia pageviews",
     "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261224",
+    "dataDate": "20261225",
     "missing": [],
     "list": [
       {
         "id": "jujutsu-kaisen",
         "wiki": "咒術迴戰",
-        "views": 1728,
-        "day": "20261224",
+        "views": 1118,
+        "day": "20261225",
         "found": true,
         "rank": 1,
         "prevRank": 1
@@ -18,83 +18,83 @@
       {
         "id": "attack-on-titan",
         "wiki": "進擊的巨人",
-        "views": 759,
-        "day": "20261224",
+        "views": 819,
+        "day": "20261225",
         "found": true,
         "rank": 2,
-        "prevRank": 3
+        "prevRank": 2
       },
       {
         "id": "demon-slayer",
         "wiki": "鬼滅之刃",
-        "views": 715,
-        "day": "20261224",
+        "views": 806,
+        "day": "20261225",
         "found": true,
         "rank": 3,
-        "prevRank": 2
+        "prevRank": 3
       },
       {
         "id": "frieren",
         "wiki": "葬送的芙莉蓮",
-        "views": 612,
-        "day": "20261224",
+        "views": 664,
+        "day": "20261225",
         "found": true,
         "rank": 4,
-        "prevRank": 5
+        "prevRank": 4
       },
       {
         "id": "chainsaw-man",
         "wiki": "鏈鋸人",
-        "views": 558,
-        "day": "20261224",
+        "views": 617,
+        "day": "20261225",
         "found": true,
         "rank": 5,
-        "prevRank": 4
-      },
-      {
-        "id": "one-piece",
-        "wiki": "ONE PIECE",
-        "views": 499,
-        "day": "20261224",
-        "found": true,
-        "rank": 6,
-        "prevRank": 6
-      },
-      {
-        "id": "spy-family",
-        "wiki": "SPY×FAMILY間諜家家酒",
-        "views": 397,
-        "day": "20261224",
-        "found": true,
-        "rank": 7,
-        "prevRank": 9
-      },
-      {
-        "id": "haikyu",
-        "wiki": "排球少年！！",
-        "views": 392,
-        "day": "20261224",
-        "found": true,
-        "rank": 8,
-        "prevRank": 7
+        "prevRank": 5
       },
       {
         "id": "dandadan",
         "wiki": "膽大黨",
-        "views": 373,
-        "day": "20261224",
+        "views": 522,
+        "day": "20261225",
         "found": true,
-        "rank": 9,
-        "prevRank": null
+        "rank": 6,
+        "prevRank": 9
+      },
+      {
+        "id": "one-piece",
+        "wiki": "ONE PIECE",
+        "views": 497,
+        "day": "20261225",
+        "found": true,
+        "rank": 7,
+        "prevRank": 6
+      },
+      {
+        "id": "haikyu",
+        "wiki": "排球少年！！",
+        "views": 475,
+        "day": "20261225",
+        "found": true,
+        "rank": 8,
+        "prevRank": 8
       },
       {
         "id": "my-hero-academia",
         "wiki": "我的英雄學院",
-        "views": 371,
-        "day": "20261224",
+        "views": 430,
+        "day": "20261225",
+        "found": true,
+        "rank": 9,
+        "prevRank": 10
+      },
+      {
+        "id": "naruto",
+        "wiki": "火影忍者",
+        "views": 429,
+        "day": "20261225",
         "found": true,
         "rank": 10,
-        "prevRank": 8
+        "prevRank": null
       }
     ]
   },
@@ -108,36 +108,43 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 1,
-        "anilistId": 201009,
-        "title": "악당들의 후원자가 되었다",
-        "romaji": "Akdangdeurui Huwonjaga Doeeotda",
-        "trending": 82,
-        "popularity": 19501,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/201009"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 2,
-        "anilistId": 128067,
-        "title": "SSS급 죽어야 사는 헌터",
-        "romaji": "SSS-geup Jugeoya Saneun Hunter",
-        "trending": 80,
-        "popularity": 73393,
+        "anilistId": 120385,
+        "title": "로그인 무림",
+        "romaji": "Login Murim",
+        "trending": 79,
+        "popularity": 26583,
         "genres": [
           "Action",
           "Adventure",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/128067"
+        "siteUrl": "https://anilist.co/manga/120385"
+      },
+      {
+        "titleZh": "魔都精兵的奴隸",
+        "authorZh": "高村武義／竹村洋平",
+        "synopsisZh": "與現世相接的異界「魔都」不斷湧出怪物，只有少數女性能取得對抗牠們的力量。一名普通高中生意外被捲入，成為討伐部隊的協力者，在階級森嚴的組織中摸索自己的位置。",
+        "genreZh": [
+          "奇幻",
+          "戰鬥"
+        ],
+        "rank": 2,
+        "anilistId": 106064,
+        "title": "魔都精兵のスレイブ",
+        "romaji": "Mato Seihei no Slave",
+        "trending": 72,
+        "popularity": 57255,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Drama",
+          "Ecchi",
+          "Fantasy",
+          "Romance"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/106064"
       },
       {
         "titleZh": "魔皇大管家",
@@ -151,8 +158,8 @@
         "anilistId": 116353,
         "title": "魔皇大管家",
         "romaji": "Mo Huang Da Guanjia",
-        "trending": 65,
-        "popularity": 29161,
+        "trending": 62,
+        "popularity": 29178,
         "genres": [
           "Action",
           "Fantasy"
@@ -166,17 +173,56 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 4,
-        "anilistId": 214505,
-        "title": "主人公様の妹に愛されているけど、しっかりヤンデレ。",
-        "romaji": "Shujinkou-sama no Imouto ni Aisareteiru kedo, Shikkari Yandere.",
-        "trending": 62,
-        "popularity": 2021,
+        "anilistId": 187427,
+        "title": "악당은 살고 싶다",
+        "romaji": "Akdangeun Salgo Sipda",
+        "trending": 58,
+        "popularity": 17695,
         "genres": [
           "Drama",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/187427"
+      },
+      {
+        "titleZh": "記得一切的天才武士",
+        "authorZh": "적설목／오민、모기향",
+        "synopsisZh": "三流武士陳蘇雲天生武學資質低下，卻擁有過目不忘的記憶。猝然回到三十年前魔教尚未復甦之際，出身寒微宗門與淺薄天賦未變，只能憑記憶裡的血淚教訓，拚死扭轉早已寫定的結局。",
+        "genreZh": [
+          "戰鬥",
+          "奇幻"
+        ],
+        "rank": 5,
+        "anilistId": 211415,
+        "title": "모든걸 기억하는 천재무사",
+        "romaji": "Modeungeol Gieokaneun Cheonjaemusa",
+        "trending": 55,
+        "popularity": 4053,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/211415"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 6,
+        "anilistId": 191203,
+        "title": "おそらくカノジョは俺の兄貴を狙ってる",
+        "romaji": "Osoraku Kanojo wa Ore no Aniki wo Neratteru",
+        "trending": 48,
+        "popularity": 17282,
+        "genres": [
+          "Comedy",
           "Romance"
         ],
         "country": "JP",
-        "siteUrl": "https://anilist.co/manga/214505"
+        "siteUrl": "https://anilist.co/manga/191203"
       },
       {
         "titleZh": "裝備至上",
@@ -186,12 +232,12 @@
           "科幻",
           "競技"
         ],
-        "rank": 5,
+        "rank": 7,
         "anilistId": 117460,
         "title": "템빨",
         "romaji": "Temppal",
-        "trending": 43,
-        "popularity": 44314,
+        "trending": 45,
+        "popularity": 44369,
         "genres": [
           "Action",
           "Adventure",
@@ -202,65 +248,21 @@
         "siteUrl": "https://anilist.co/manga/117460"
       },
       {
-        "titleZh": "Pick Me Up!",
-        "authorZh": "헤르모드／와삭바삭",
-        "synopsisZh": "世界排名第五的大師羅奇，破關途中意外昏迷，醒來後竟成了等級一、星級一的菜鳥英雄韓伊斯拉特。為了重返地球，他必須帶領新手夥伴，闖過迷宮整整一百層關卡。",
-        "genreZh": [
-          "奇幻",
-          "冒險"
-        ],
-        "rank": 6,
-        "anilistId": 159441,
-        "title": "픽 미 업!",
-        "romaji": "Pick Me Up!",
-        "trending": 40,
-        "popularity": 49185,
-        "genres": [
-          "Action",
-          "Adventure",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/159441"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 7,
-        "anilistId": 182852,
-        "title": "闭嘴恶龙我不想再跟你带孩子了",
-        "romaji": "Bizui Elong Wo Bu Xiang Zai Gen Ni Dai Haizi Le",
-        "trending": 39,
-        "popularity": 7846,
-        "genres": [
-          "Action",
-          "Drama",
-          "Ecchi",
-          "Fantasy",
-          "Romance"
-        ],
-        "country": "CN",
-        "siteUrl": "https://anilist.co/manga/182852"
-      },
-      {
         "titleZh": "",
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
         "rank": 8,
-        "anilistId": 203154,
-        "title": "뱀파이어 로드로 사는 법",
-        "romaji": "Vampire Lord-ro Saneun Beop",
-        "trending": 37,
-        "popularity": 5389,
+        "anilistId": 183872,
+        "title": "他校の氷姫を助けたら、お友達から始める事になりました",
+        "romaji": "Takou no Koori-hime wo Tasuketara, Otomodachi kara Hajimeru Koto ni Narimashita",
+        "trending": 36,
+        "popularity": 4148,
         "genres": [
-          "Action",
-          "Fantasy"
+          "Romance"
         ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/203154"
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/183872"
       },
       {
         "titleZh": "",
@@ -268,41 +270,36 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 9,
-        "anilistId": 147149,
-        "title": "スーパーの裏でヤニ吸うふたり",
-        "romaji": "Super no Ura de Yani Suu Futari",
-        "trending": 37,
-        "popularity": 47014,
+        "anilistId": 136220,
+        "title": "투신전생기",
+        "romaji": "Tusinjeonsaenggi",
+        "trending": 32,
+        "popularity": 43779,
         "genres": [
-          "Comedy",
-          "Romance",
-          "Slice of Life"
+          "Action",
+          "Fantasy"
         ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/147149"
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/136220"
       },
       {
-        "titleZh": "全知讀者視角",
-        "authorZh": "싱숑／슬리피-C",
-        "synopsisZh": "上班族金獨子，唯一的興趣是閱讀一部連載十年的小說，某天故事內容竟全數化為現實。眾人陷入恐慌之際，只有他知道這個世界最終將走向何種結局，藏著什麼祕密。",
-        "genreZh": [
-          "奇幻",
-          "冒險",
-          "戰鬥"
-        ],
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
         "rank": 10,
-        "anilistId": 119257,
-        "title": "전지적 독자 시점",
-        "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 33,
-        "popularity": 138652,
+        "anilistId": 128067,
+        "title": "SSS급 죽어야 사는 헌터",
+        "romaji": "SSS-geup Jugeoya Saneun Hunter",
+        "trending": 32,
+        "popularity": 73473,
         "genres": [
           "Action",
           "Adventure",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/119257"
+        "siteUrl": "https://anilist.co/manga/128067"
       }
     ]
   }
