@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-30T13:21:42+08:00",
+  "generatedAt": "2026-12-31T13:24:03+08:00",
   "cjk": {
     "source": "zh.wikipedia pageviews",
     "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261229",
+    "dataDate": "20261230",
     "missing": [],
     "list": [
       {
         "id": "jujutsu-kaisen",
         "wiki": "咒術迴戰",
-        "views": 751,
-        "day": "20261229",
+        "views": 816,
+        "day": "20261230",
         "found": true,
         "rank": 1,
         "prevRank": 1
@@ -18,17 +18,17 @@
       {
         "id": "attack-on-titan",
         "wiki": "進擊的巨人",
-        "views": 663,
-        "day": "20261229",
+        "views": 716,
+        "day": "20261230",
         "found": true,
         "rank": 2,
-        "prevRank": 4
+        "prevRank": 2
       },
       {
         "id": "demon-slayer",
         "wiki": "鬼滅之刃",
-        "views": 649,
-        "day": "20261229",
+        "views": 597,
+        "day": "20261230",
         "found": true,
         "rank": 3,
         "prevRank": 3
@@ -36,44 +36,44 @@
       {
         "id": "frieren",
         "wiki": "葬送的芙莉蓮",
-        "views": 619,
-        "day": "20261229",
+        "views": 595,
+        "day": "20261230",
         "found": true,
         "rank": 4,
-        "prevRank": 5
+        "prevRank": 4
       },
       {
         "id": "chainsaw-man",
         "wiki": "鏈鋸人",
         "views": 575,
-        "day": "20261229",
+        "day": "20261230",
         "found": true,
         "rank": 5,
-        "prevRank": 2
+        "prevRank": 5
       },
       {
         "id": "one-piece",
         "wiki": "ONE PIECE",
-        "views": 487,
-        "day": "20261229",
+        "views": 504,
+        "day": "20261230",
         "found": true,
         "rank": 6,
-        "prevRank": 7
+        "prevRank": 6
       },
       {
-        "id": "my-dress-up-darling",
-        "wiki": "戀上換裝娃娃",
-        "views": 485,
-        "day": "20261229",
+        "id": "my-hero-academia",
+        "wiki": "我的英雄學院",
+        "views": 447,
+        "day": "20261230",
         "found": true,
         "rank": 7,
-        "prevRank": 6
+        "prevRank": 10
       },
       {
         "id": "haikyu",
         "wiki": "排球少年！！",
-        "views": 426,
-        "day": "20261229",
+        "views": 376,
+        "day": "20261230",
         "found": true,
         "rank": 8,
         "prevRank": 8
@@ -81,20 +81,20 @@
       {
         "id": "dandadan",
         "wiki": "膽大黨",
-        "views": 422,
-        "day": "20261229",
+        "views": 357,
+        "day": "20261230",
         "found": true,
         "rank": 9,
-        "prevRank": null
+        "prevRank": 9
       },
       {
-        "id": "my-hero-academia",
-        "wiki": "我的英雄學院",
-        "views": 383,
-        "day": "20261229",
+        "id": "naruto",
+        "wiki": "火影忍者",
+        "views": 335,
+        "day": "20261230",
         "found": true,
         "rank": 10,
-        "prevRank": 9
+        "prevRank": null
       }
     ]
   },
@@ -103,16 +103,154 @@
     "sourceUrl": "https://anilist.co",
     "list": [
       {
+        "titleZh": "Pick Me Up!",
+        "authorZh": "헤르모드／와삭바삭",
+        "synopsisZh": "世界排名第五的大師羅奇，破關途中意外昏迷，醒來後竟成了等級一、星級一的菜鳥英雄韓伊斯拉特。為了重返地球，他必須帶領新手夥伴，闖過迷宮整整一百層關卡。",
+        "genreZh": [
+          "奇幻",
+          "冒險"
+        ],
+        "rank": 1,
+        "anilistId": 159441,
+        "title": "픽 미 업!",
+        "romaji": "Pick Me Up!",
+        "trending": 113,
+        "popularity": 49441,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/159441"
+      },
+      {
+        "titleZh": "薰香花朵凜然綻放",
+        "authorZh": "三香見サカ",
+        "synopsisZh": "千鳥高中生紬凜太郎外表兇惡、沉默寡言，常被誤認為難以親近，其實在家中蛋糕店幫忙時展現笨拙卻真誠的溫柔，他與痛恨千鳥的貴族女校學生和栗薰子相遇，兩人的心意逐漸靠近。",
+        "genreZh": [
+          "戀愛",
+          "治癒"
+        ],
+        "rank": 2,
+        "anilistId": 140475,
+        "title": "薫る花は凛と咲く",
+        "romaji": "Kaoru Hana wa Rin to Saku",
+        "trending": 79,
+        "popularity": 84328,
+        "genres": [
+          "Comedy",
+          "Drama",
+          "Romance"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/140475"
+      },
+      {
         "titleZh": "",
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
-        "rank": 1,
-        "anilistId": 159930,
-        "title": "무한의 마법사",
-        "romaji": "Muhanui Mabeopsa",
-        "trending": 78,
-        "popularity": 44943,
+        "rank": 3,
+        "anilistId": 201773,
+        "title": "灰宮先輩は怖くてかわいい",
+        "romaji": "Haimiya-senpai wa Kowakute Kawaii",
+        "trending": 62,
+        "popularity": 24979,
+        "genres": [
+          "Comedy",
+          "Romance",
+          "Slice of Life"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/201773"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 4,
+        "anilistId": 202718,
+        "title": "방랑기사로 살아가는 법",
+        "romaji": "Bangnanggisaro Saraganeun Beop",
+        "trending": 58,
+        "popularity": 5745,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/202718"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 5,
+        "anilistId": 143056,
+        "title": "재앙급 영웅님이 귀환하셨다",
+        "romaji": "Jaeanggeup Yeongungnimi Gwihwanhasyeotda",
+        "trending": 55,
+        "popularity": 41060,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/143056"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 6,
+        "anilistId": 113501,
+        "title": "帰ってください! 阿久津さん",
+        "romaji": "Kaette Kudasai! Akutsu-san",
+        "trending": 53,
+        "popularity": 35133,
+        "genres": [
+          "Comedy",
+          "Ecchi",
+          "Romance",
+          "Slice of Life"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/113501"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 7,
+        "anilistId": 179445,
+        "title": "나 혼자만 레벨업 : 라그나로크",
+        "romaji": "Na Honjaman Level Up: Ragnarok",
+        "trending": 42,
+        "popularity": 35995,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/179445"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 8,
+        "anilistId": 153432,
+        "title": "사신표월",
+        "romaji": "Sasinpyowol",
+        "trending": 41,
+        "popularity": 24177,
         "genres": [
           "Action",
           "Adventure",
@@ -120,26 +258,25 @@
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/159930"
+        "siteUrl": "https://anilist.co/manga/153432"
       },
       {
         "titleZh": "",
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
-        "rank": 2,
-        "anilistId": 106929,
-        "title": "일렉시드",
-        "romaji": "Eleceed",
-        "trending": 60,
-        "popularity": 49497,
+        "rank": 9,
+        "anilistId": 136204,
+        "title": "천마는 평범하게 살 수 없다",
+        "romaji": "Cheonmaneun Pyeongbeomhage Sal Su Eopda",
+        "trending": 40,
+        "popularity": 22414,
         "genres": [
           "Action",
-          "Comedy",
-          "Supernatural"
+          "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/106929"
+        "siteUrl": "https://anilist.co/manga/136204"
       },
       {
         "titleZh": "全知讀者視角",
@@ -150,12 +287,12 @@
           "冒險",
           "戰鬥"
         ],
-        "rank": 3,
+        "rank": 10,
         "anilistId": 119257,
         "title": "전지적 독자 시점",
         "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 57,
-        "popularity": 139012,
+        "trending": 40,
+        "popularity": 139117,
         "genres": [
           "Action",
           "Adventure",
@@ -163,138 +300,6 @@
         ],
         "country": "KR",
         "siteUrl": "https://anilist.co/manga/119257"
-      },
-      {
-        "titleZh": "絕對回歸",
-        "authorZh": "장영훈／박진환",
-        "synopsisZh": "劍無極曾在天魔一族肆虐的亂世中失去所有摯友與家人，自己也慘死於絕世高手華無奇之手。他習得失傳的回歸大法，歷經無數劫難重返過去，誓要親手改寫這場家破人亡的悲劇。",
-        "genreZh": [
-          "戰鬥",
-          "劇情"
-        ],
-        "rank": 4,
-        "anilistId": 180891,
-        "title": "절대회귀",
-        "romaji": "Jeoldaehoegwi",
-        "trending": 44,
-        "popularity": 23035,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/180891"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 5,
-        "anilistId": 182066,
-        "title": "회귀한 용병은 다 계획이 있다",
-        "romaji": "Hoegwihan Yongbyeongeun Da Gyehoegi Itda",
-        "trending": 42,
-        "popularity": 28607,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/182066"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 6,
-        "anilistId": 218041,
-        "title": "미친 빌런이 정신을 되찾음",
-        "romaji": "Michin Billeoni Jeongsineul Doechajeum",
-        "trending": 39,
-        "popularity": 3882,
-        "genres": [
-          "Supernatural"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/218041"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 7,
-        "anilistId": 165182,
-        "title": "시한부 천재 암흑기사",
-        "romaji": "Sihanbu Cheonjae Amheukgisa",
-        "trending": 36,
-        "popularity": 21250,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/165182"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 8,
-        "anilistId": 132029,
-        "title": "ダンダダン",
-        "romaji": "Dandadan",
-        "trending": 35,
-        "popularity": 120779,
-        "genres": [
-          "Action",
-          "Comedy",
-          "Drama",
-          "Romance",
-          "Sci-Fi",
-          "Supernatural"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/132029"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 9,
-        "anilistId": 207089,
-        "title": "망나니 1왕자가 되었다",
-        "romaji": "Mangnani 1-wangjaga Doeeotda",
-        "trending": 32,
-        "popularity": 8419,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/207089"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 10,
-        "anilistId": 175946,
-        "title": "괴력 난신",
-        "romaji": "Goeryeok Nansin",
-        "trending": 31,
-        "popularity": 23099,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/175946"
       }
     ]
   }
