@@ -215,10 +215,10 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
   /* 手機只有一個拱：招牌、搜尋、榜單依據上下排 */
   .crown { display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .crown-side { justify-content: flex-start; padding: 0 calc(var(--u) * 46); width: 100%; }
-  .crown-side:first-child { padding-top: calc(var(--u) * 20); }
-  .crown h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .sign { width: calc(var(--u) * 170); margin-bottom: 4px; }
-  .rank-note { margin-top: 8px; line-height: 1.45; }
+  .crown-side:first-child { padding-top: calc(var(--u) * 14); }
+  .crown h1 { margin: calc(var(--u) * 8) 0 1px; font-size: clamp(16px, 4.9vw, 24px); white-space: nowrap; }
+  .sign { width: calc(var(--u) * 150); margin-bottom: 3px; }
+  .rank-note { line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

@@ -429,7 +429,7 @@
     }
     var url = chartURL(chart.sourceUrl);
     el.innerHTML = '依' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(chart.source) + '</a>' : esc(chart.source)) +
-      '整理，資料日期 ' + esc(chart.date) + '。同系列的不同集數與版本合併，只取最前面的名次；已排除限制級與未標分級的書。';
+      '整理，資料日期 ' + esc(chart.date) + '。同系列合併，取最前面的名次；不含限制級與未標分級的書。';
   }
 
   // 全球榜：AniList trending 前 10，不限本站書池，所以純展示不可點

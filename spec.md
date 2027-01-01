@@ -152,7 +152,7 @@ function xfnv1a(str) {
 
 ### 11.2 導覽與搜尋
 
-- 每頁導覽列固定四個分頁：每日熱門（`index.html`）／書庫（`library.html`）／必讀經典／有生之年
+- 每頁導覽列固定四個分頁：熱門榜（`index.html`）／書庫（`library.html`）／必讀經典／有生之年
 - 每頁導覽列有搜尋框：`<form class="site-search" action="library.html" role="search">`＋`<input type="search" name="q" id="siteSearch">`，
   送出後到書庫頁帶 `?q=`
 - 搜尋與篩選邏輯集中在 `assets/js/library.js`（純函式、無 DOM，契約見 `tools/test_library.mjs`）：
