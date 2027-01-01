@@ -3,7 +3,7 @@
 import math, zlib
 from mathutils import Matrix, Vector
 import shelf_kit as k
-from themes import THEMES
+from themes import FOIL, FONT, HI, LO, METAL, PALE, SAT
 
 
 def rnd(s, a, b):
@@ -12,6 +12,8 @@ def rnd(s, a, b):
 
 def size_of(b):
     """書的長寬厚由 id 決定，每次算都一樣。"""
+    if b.get("plain"):
+        return b["w"], 1.28, 1.84
     i, n = b["id"], len(b["title"])
     h = rnd(i + "h", 1.64, 1.98)                # 再高就會頂到上一層板
     w = max(rnd(i + "w", .36, .54), .56 if n > 9 else 0)
@@ -37,7 +39,7 @@ def motif(genre, w, h, key):
         b += [k.disc(w * .7, h * .62, w * .13)]
     elif genre in ("戰鬥",):                                   # 斜切
         for i in range(7):
-            u = w * (-.3 + i * .22); t = .035 + .05 * (i % 3)
+            u = w * (-.3 + i * .22); t = .03 + .03 * (i % 3)
             (a if i % 2 else b).append([(u, 0), (u + t, 0), (u + t + h * .42, h), (u + h * .42, h)])
     elif genre == "熱血":                                      # 放射
         for i in range(24):
@@ -92,93 +94,73 @@ def motif(genre, w, h, key):
     return a, b, c
 
 
-def build(b, theme):
-    t = THEMES[theme]
+def luma(hx):
+    r, g, b, _ = k.lin(hx)
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def build(b, kind="spine"):
     w, d, h = size_of(b)
     i, col = b["id"], b["color"]
-    base = k.tone(col, t["sat"], t["lo"], t["hi"])
-    pick = rnd(i + "style", 0, 1)
-    foil, accent = t["foil"], k.tone(col, .55, .55, .95)
-    if theme == "rental":
-        light = pick < .42
-        body = t["alt"][0] if light else base
-        ink = k.tone(col, 1.1, .1, .62) if light else "#ffffff"
-        accent = base if light else k.tone(col, .35, .8, 1)
-        cover = k.mat(body, .32, spec=.5)
-        ink_m, acc_m = k.mat(ink, .45), k.mat(accent, .4)
-    else:
-        light = pick < .2
-        body, ink = (t["alt"][0], t["alt"][1]) if light else (base, foil)
-        accent = k.tone(col, .8, .2, .5) if light else k.tone(col, .5, .5, .85)
-        cover = k.mat(body, .78 if theme == "old" else .5, grain=t["grain"])
-        ink_m = k.mat(ink, .5) if light else k.mat(foil, .38, .35, .16)
-        acc_m = k.mat(accent, .55)
-    page = k.mat("#efe3c6" if theme != "lore" else "#cdb88c", .9, grain="paper")
-    f = t["font"]
-    hard = theme != "rental"
-    bulge = {"old": .05, "lore": .075, "rental": 0}[theme]
-    th = .035 if hard else .012
+    plain = b.get("plain")                                     # 素面書：紙書套，沒有字與花紋
+    light = not plain and rnd(i + "style", 0, 1) < .2
+    hi = HI * (.88 if kind == "face" else 1)                    # 正面受光比書背多，顏色先壓一階
+    base = col if plain else k.tone(col, SAT, LO, hi)
+    while not plain and luma(base) > (.055 if kind == "face" else .088):                     # 黃、綠天生就亮，壓暗一點燙金書名才讀得出來
+        hi -= .02
+        base = k.tone(col, SAT, min(LO, hi), hi)
+    body, ink = PALE if light else (base, FOIL)
+    accent = k.tone(col, .4, .62, .8) if light else k.tone(col, .6, .26, .48)
+    cover = k.mat(body, .85 if plain else .5, grain="paper" if plain else "leather")
+    ink_m = k.mat(ink, .5) if light else k.mat(ink, .38, .35, .16)
+    acc_m = k.mat(accent, .55)
+    page = k.mat("#cdb88c", .9, grain="paper")
+    bulge, th, gap = .03 if plain else .075, .035, .045
     # 書背
-    if hard:
-        N = 18
-        arc = [(w * j / N, -bulge * math.sin(math.pi * j / N)) for j in range(N + 1)]
-        k.prism(arc + [(w, .05), (0, .05)], 0, h, cover, smooth=True)
-        for z in () if theme == "old" else (.1, .9) if light else (.1, .2, .8, .9):          # 皮面書背的橫稜
-            k.prism([(x, y - .018) for x, y in arc] + [(w, .03), (0, .03)], h * z - .022, h * z + .022, cover, smooth=True, bev=.01)
-    else:
-        k.box(0, w, 0, .04, 0, h, cover, .006)
+    N = 18
+    arc = [(w * j / N, -bulge * math.sin(math.pi * j / N)) for j in range(N + 1)]
+    k.prism(arc + [(w, .05), (0, .05)], 0, h, cover, smooth=True)
+    ribs = () if plain else (.1, .9) if light else (.1, .2, .8, .9)
+    for z in ribs:                                             # 皮面書背的橫稜
+        k.prism([(x, y - .018) for x, y in arc] + [(w, .03), (0, .03)], h * z - .022, h * z + .022, cover, smooth=True, bev=.01)
     # 封面、封底、書頁
     for x0 in (0, w - th):
-        k.box(x0, x0 + th, .045 if hard else .03, d, 0, h, cover, .008 if hard else .003)
-    gap = .045 if hard else .006
+        k.box(x0, x0 + th, .045, d, 0, h, cover, .008)
     k.box(th, w - th, .04, d - gap, gap, h - gap, page, 0)
+    if plain:
+        return w, d, h
     # 書背的字與線
     S = SP(w / 2, -bulge - .002)
     half = w / 2
-    if theme == "old":
-        m = [(.055, .012), (.085, .006), (h - .067, .012), (h - .091, .006)]
-        k.flat([k.rect(-half * .86, v, half * .86, v + q) for v, q in m], SP(w / 2, -bulge * .55), ink_m)
-        k.flat(emblem(i, 0, .2, min(.085, half * .5)), S, ink_m)
-        k.vtext(b["title"], f, 0, h - .15, .33, w * .9, S, ink_m, max_size=.29)
-    elif theme == "lore":
-        k.flat([k.rect(-half * .8, h * z + q, half * .8, h * z + q + .008) for z in ((.1, .9) if light else (.1, .2, .8, .9)) for q in (-.045, .037)],
-               SP(w / 2, -bulge * .62), ink_m)
-        k.flat(emblem(i, 0, h * .15 if not light else h * .05, min(.06, half * .4)), S, ink_m)
-        k.flat(emblem(i + "x", 0, h * .85, min(.06, half * .4)) if not light else [], S, ink_m)
-        k.vtext(b["title"], f, 0, h * (.775 if not light else .87), h * (.225 if not light else .13), w * .96, S, ink_m, max_size=.30, two_below=.17, center=True)
-    else:
-        bar = rnd(i + "bar", 0, 1)
-        k.flat([k.rect(-half, h - .13, half, h)] if bar < .6 else [k.rect(-half, 0, half, .42)], S, acc_m, lift=.002)
-        k.flat([k.rect(-half + .03, .08, half - .03, .33)], S, k.mat("#fdfdf8", .5), lift=.004)      # 出租店的編號貼紙
-        k.flat([k.rect(-half + .03, .285, half - .03, .33)], S, k.mat("#d8342c", .5), lift=.005)
-        k.htext("%03d" % b["no"], f, min(.15, w * .36), 0, .135, S, k.mat("#22252b", .6), lift=.006)
-        k.vtext(b["title"], f, 0, h - .18, .4 if bar < .6 else .46, w * .96, S, ink_m, max_size=.31)
+    k.flat([k.rect(-half * .8, h * z + q, half * .8, h * z + q + .008) for z in ribs for q in (-.045, .037)], SP(w / 2, -bulge * .62), ink_m)
+    k.flat(emblem(i, 0, h * (.05 if light else .15), min(.06, half * .4)), S, ink_m)
+    if not light:
+        k.flat(emblem(i + "x", 0, h * .85, min(.06, half * .4)), S, ink_m)
+    k.vtext(b["title"], FONT, 0, h * (.87 if light else .775), h * (.13 if light else .225), w * .96, S, ink_m, max_size=.30, two_below=.17, center=True)
     # 封面（只有 face、pull 看得到）
     C = CV(d)
-    pa, pb, clip = motif((b.get("genre") or [""])[0], d, h, i)
+    pa, pb, _ = motif((b.get("genre") or [""])[0], d, h, i)
     m0 = .07
-    region = (m0, m0, d - m0 - (.06 if hard else 0), h - m0) if theme != "rental" else (0, 0, d, h)
+    region = (m0, m0, d - m0 - .06, h - m0)
     k.flat(pa, C, acc_m, region, .003)
-    k.flat(pb, C, ink_m if hard else k.mat(k.tone(col, .8, .5, 1), .4), region, .005)
-    if hard:
-        k.flat(k.frame(m0, m0, d - m0 - .06, h - m0, .012) + k.frame(m0 + .03, m0 + .03, d - m0 - .09, h - m0 - .03, .006), C, ink_m, lift=.006)
-    nt = k._measure(k._tokens(b["title"]), f)
+    k.flat(pb, C, k.mat("#b3996c" if light else "#82672f", .5), region, .005)        # 花紋比書名籤暗，眼睛才會先看到書名
+    k.flat(k.frame(m0, m0, d - m0 - .06, h - m0, .012) + k.frame(m0 + .03, m0 + .03, d - m0 - .09, h - m0 - .03, .006), C, ink_m, lift=.006)
+    nt = k._measure(k._tokens(b["title"]), FONT)
     two = nt > 7.5
-    lw = .56 if two else .34
+    lw = .48 if two else .28
     lh = min(h - .36, (nt / 2 + .9 if two else nt) * .235 + .16)
-    lu = d - m0 - (.14 if hard else .1) - lw
-    lv1 = h - m0 - .1
-    label = k.mat(t["alt"][0] if not light else base, .7)
-    lab_ink = k.mat((t["alt"][1] or ink if not light else foil) if theme != "rental" else (k.tone(col, 1.1, .1, .6) if not light else "#ffffff"), .6)
+    lu, lv1 = d - m0 - .11 - lw, h - m0 - .1
+    dark = light or two                                        # 長書名的籤很大，用深色籤配金字，整張封面才不會一片白
+    label = k.mat(k.tone(base, 1, 0, .5 if light else .72) if dark else "#f5e6c0", .7)
+    lab_ink = k.mat(FOIL if dark else PALE[1], .6)
     k.flat([k.rect(lu, lv1 - lh, lu + lw, lv1)], C, label, lift=.009)
     k.flat(k.frame(lu + .025, lv1 - lh + .025, lu + lw - .025, lv1 - .025, .008), C, lab_ink, lift=.011)
-    k.vtext(b["title"], f, lu + lw / 2, lv1 - .07, lv1 - lh + .07, lw * .94, C, lab_ink, lift=.013, max_size=.25, two_below=.2 if two else .1, center=True)
-    if theme == "lore":                                        # 主站那本書的黃銅包角
-        brass = k.mat(t["metal"], .32, .9)
-        for u, v, su, sv in ((0, 0, 1, 1), (0, h, 1, -1), (d - .05, 0, -1, 1), (d - .05, h, -1, -1)):
-            tri = [(u, v), (u + su * .24, v), (u + su * .15, v + sv * .15), (u, v + sv * .24)]
-            k.flat([tri if su * sv > 0 else tri[::-1]], C, brass, lift=.014)
-            k.flat([k.disc(u + su * .06, v + sv * .06, .016, 16)], C, k.mat("#e9d9a0", .3, .8), lift=.017)
+    k.vtext(b["title"], FONT, lu + lw / 2, lv1 - .07, lv1 - lh + .07, lw * .94, C, lab_ink, lift=.013, max_size=.25, two_below=.2 if two else .1, center=True)
+    brass = k.mat(METAL, .32, .9)                              # 主站那本書的黃銅包角
+    for u, v, su, sv in ((0, 0, 1, 1), (0, h, 1, -1), (d - .05, 0, -1, 1), (d - .05, h, -1, -1)):
+        tri = [(u, v), (u + su * .24, v), (u + su * .15, v + sv * .15), (u, v + sv * .24)]
+        k.flat([tri if su * sv > 0 else tri[::-1]], C, brass, lift=.014)
+        k.flat([k.disc(u + su * .06, v + sv * .06, .016, 16)], C, k.mat("#e9d9a0", .3, .8), lift=.017)
     return w, d, h
 
 
@@ -195,9 +177,9 @@ def emblem(key, u, v, r):
     return k.ring(u, v, r * .8, r * .95) + k.star(u, v, r * .62, 6, .5)
 
 
-def render(b, theme, kind, path):
+def render(b, kind, path):
     k.begin()
-    w, d, h = build(b, theme)
+    w, d, h = build(b, kind)
     if kind == "spine":
         adv = w
     elif kind == "face":                                       # 轉正面，微微往後靠
