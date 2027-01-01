@@ -72,21 +72,21 @@ await test('index.html：第二排書架結構與「不是排名」說明', () =
 
 const src = read('assets/js/ranking.js') + '\n' + read('assets/js/library.js') + '\n' + read('assets/js/app.js');
 async function renderIndex() {
-  const idsEl = ['dateBadge', 'heroDate', 'shelf', 'shelf2', 'rankList', 'globalList', 'rankNote', 'genreChips'];
-  const els = Object.fromEntries(idsEl.map((id) => [id, { textContent: '', innerHTML: '', children: [], addEventListener: () => {} }]));
+  const idsEl = ['dateBadge', 'heroDate', 'shelf', 'shelf2', 'rankList', 'globalList', 'globalNote', 'rankNote', 'genreChips'];
+  const els = Object.fromEntries(idsEl.map((id) => [id, { textContent: '', innerHTML: '', children: [], style: {}, addEventListener: () => {}, getBoundingClientRect: () => ({ top: 0 }) }]));
   const sandbox = {
     console, URLSearchParams,
     document: {
       body: { getAttribute: () => 'index', setAttribute: () => {} },
       getElementById: (id) => els[id] || null,
       querySelectorAll: () => [],
-      querySelector: () => ({ classList: { toggle: () => {} }, offsetHeight: 0 }),
+      querySelector: () => ({ classList: { toggle: () => {} }, offsetHeight: 0, getBoundingClientRect: () => ({ top: 0 }) }),
       title: ''
     },
     location: { search: '', pathname: '/index.html' },
     history: { replaceState: () => {} },
     window: { addEventListener: () => {}, scrollY: 0, matchMedia: () => ({ matches: true }) },
-    fetch: (url) => Promise.resolve({ json: () => Promise.resolve(JSON.parse(read(url))) })
+    fetch: (url) => Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(read(url))) })
   };
   vm.createContext(sandbox);
   vm.runInContext(src, sandbox);
@@ -95,7 +95,7 @@ async function renderIndex() {
 }
 const hrefIds = (html) => [...html.matchAll(/href="manga\.html\?id=([^"&]+)/g)].map((m) => m[1]);
 
-await test('index render：第一排維持熱門前 10 名、有名次', async () => {
+await test('index render：第一排 10 本（榜上站內有的＋書池補滿），榜上的有名次', async () => {
   const els = await renderIndex();
   ok((els.shelf.innerHTML.match(/class="book-card"/g) || []).length === 10, '第一排書卡數量不是 10');
   ok(els.shelf.innerHTML.includes('class="rank"'), '第一排應顯示名次');
@@ -107,8 +107,8 @@ await test('index render：第二排 10 本、與第一排不重複、順序等�
   ok(row2.length === 10, '第二排書卡數量=' + row2.length);
   ok(row2.every((id) => !row1.includes(id)), '第二排混入第一排的書');
   const live = JSON.parse(read('data/ranking.json'));
-  const seed = live.cjk.dataDate.slice(0, 4) + '-' + live.cjk.dataDate.slice(4, 6) + '-' + live.cjk.dataDate.slice(6, 8);
-  ok(same(row2, expected(pool, row1, seed, 10)), '第二排順序不等於 dailyPicks(manga, 前10名, ' + seed + ', 10)：' + row2.join(','));
+  const seed = live.tw.dataDate.slice(0, 4) + '-' + live.tw.dataDate.slice(4, 6) + '-' + live.tw.dataDate.slice(6, 8);
+  ok(same(row2, expected(pool, row1, seed, 10)), '第二排順序不等於 dailyPicks(manga, 第一排, ' + seed + ', 10)：' + row2.join(','));
   ok(!els.shelf2.innerHTML.includes('class="rank"'), '第二排不可顯示名次');
   ok((els.shelf2.innerHTML.match(/data-genre="/g) || []).length === 10, '第二排每本要帶 data-genre，類型篩選才作用得到');
 });

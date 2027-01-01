@@ -1,99 +1,98 @@
 {
-  "generatedAt": "2026-12-31T13:24:03+08:00",
-  "cjk": {
-    "source": "zh.wikipedia pageviews",
-    "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-    "dataDate": "20261230",
-    "missing": [],
+  "generatedAt": "2027-01-01T11:15:33+08:00",
+  "tw": {
+    "source": "金石堂漫畫月排行",
+    "sourceUrl": "https://www.kingstone.com.tw/bestseller/best/book/rank/m/category/hhhh/",
+    "dataDate": "20270101",
     "list": [
       {
-        "id": "jujutsu-kaisen",
-        "wiki": "咒術迴戰",
-        "views": 816,
-        "day": "20261230",
-        "found": true,
         "rank": 1,
-        "prevRank": 1
+        "title": "獵人",
+        "chartRank": 1,
+        "url": "https://www.kingstone.com.tw/basic/2019462318682/",
+        "bookId": "hunter-x-hunter",
+        "src": "classics",
+        "prevRank": null
       },
       {
-        "id": "attack-on-titan",
-        "wiki": "進擊的巨人",
-        "views": 716,
-        "day": "20261230",
-        "found": true,
         "rank": 2,
-        "prevRank": 2
+        "title": "晚安深海",
+        "chartRank": 3,
+        "url": "https://www.kingstone.com.tw/basic/2019462359562/",
+        "bookId": null,
+        "src": null,
+        "prevRank": null
       },
       {
-        "id": "demon-slayer",
-        "wiki": "鬼滅之刃",
-        "views": 597,
-        "day": "20261230",
-        "found": true,
         "rank": 3,
-        "prevRank": 3
+        "title": "佐佐木與宮野",
+        "chartRank": 4,
+        "url": "https://www.kingstone.com.tw/basic/2019462348573/",
+        "bookId": null,
+        "src": null,
+        "prevRank": null
       },
       {
-        "id": "frieren",
-        "wiki": "葬送的芙莉蓮",
-        "views": 595,
-        "day": "20261230",
-        "found": true,
         "rank": 4,
-        "prevRank": 4
+        "title": "薰香花朵凛然綻放",
+        "chartRank": 5,
+        "url": "https://www.kingstone.com.tw/basic/2019462328049/",
+        "bookId": null,
+        "src": null,
+        "prevRank": null
       },
       {
-        "id": "chainsaw-man",
-        "wiki": "鏈鋸人",
-        "views": 575,
-        "day": "20261230",
-        "found": true,
         "rank": 5,
-        "prevRank": 5
+        "title": "名偵探柯南",
+        "chartRank": 6,
+        "url": "https://www.kingstone.com.tw/basic/2019462371830/",
+        "bookId": "detective-conan",
+        "src": "classics",
+        "prevRank": null
       },
       {
-        "id": "one-piece",
-        "wiki": "ONE PIECE",
-        "views": 504,
-        "day": "20261230",
-        "found": true,
         "rank": 6,
-        "prevRank": 6
+        "title": "膽大黨",
+        "chartRank": 10,
+        "url": "https://www.kingstone.com.tw/basic/2019462331162/",
+        "bookId": "dandadan",
+        "src": "manga",
+        "prevRank": null
       },
       {
-        "id": "my-hero-academia",
-        "wiki": "我的英雄學院",
-        "views": 447,
-        "day": "20261230",
-        "found": true,
         "rank": 7,
-        "prevRank": 10
+        "title": "我在意的對象並不是男人",
+        "chartRank": 14,
+        "url": "https://www.kingstone.com.tw/basic/2019462304487/",
+        "bookId": null,
+        "src": null,
+        "prevRank": null
       },
       {
-        "id": "haikyu",
-        "wiki": "排球少年！！",
-        "views": 376,
-        "day": "20261230",
-        "found": true,
         "rank": 8,
-        "prevRank": 8
+        "title": "鏈鋸人",
+        "chartRank": 20,
+        "url": "https://www.kingstone.com.tw/basic/2019462351986/",
+        "bookId": "chainsaw-man",
+        "src": "manga",
+        "prevRank": null
       },
       {
-        "id": "dandadan",
-        "wiki": "膽大黨",
-        "views": 357,
-        "day": "20261230",
-        "found": true,
         "rank": 9,
-        "prevRank": 9
+        "title": "劍獅Koxinga",
+        "chartRank": 25,
+        "url": "https://www.kingstone.com.tw/basic/2019462358510/",
+        "bookId": null,
+        "src": null,
+        "prevRank": null
       },
       {
-        "id": "naruto",
-        "wiki": "火影忍者",
-        "views": 335,
-        "day": "20261230",
-        "found": true,
         "rank": 10,
+        "title": "去參加聯誼，卻發現完全沒有女生在場",
+        "chartRank": 27,
+        "url": "https://www.kingstone.com.tw/basic/2019462363187/",
+        "bookId": null,
+        "src": null,
         "prevRank": null
       }
     ]
@@ -101,7 +100,102 @@
   "global": {
     "source": "AniList trending",
     "sourceUrl": "https://anilist.co",
+    "fetchedAt": "2027-01-01",
     "list": [
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 1,
+        "anilistId": 128067,
+        "title": "SSS급 죽어야 사는 헌터",
+        "romaji": "SSS-geup Jugeoya Saneun Hunter",
+        "trending": 107,
+        "popularity": 73854,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/128067"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 2,
+        "anilistId": 201009,
+        "title": "악당들의 후원자가 되었다",
+        "romaji": "Akdangdeurui Huwonjaga Doeeotda",
+        "trending": 77,
+        "popularity": 19907,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/201009"
+      },
+      {
+        "titleZh": "魔皇大管家",
+        "authorZh": "夜梟／無二漫畫",
+        "synopsisZh": "曾經威震一方的魔皇卓一凡遭親信背叛，重生後修為歸零，還被心魔纏身。為了重返巔峰，他暫且棲身沒落家族，擔任大小姐的專屬管家暗中佈局。",
+        "genreZh": [
+          "奇幻",
+          "戰鬥"
+        ],
+        "rank": 3,
+        "anilistId": 116353,
+        "title": "魔皇大管家",
+        "romaji": "Mo Huang Da Guanjia",
+        "trending": 74,
+        "popularity": 29288,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "CN",
+        "siteUrl": "https://anilist.co/manga/116353"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 4,
+        "anilistId": 203154,
+        "title": "뱀파이어 로드로 사는 법",
+        "romaji": "Vampire Lord-ro Saneun Beop",
+        "trending": 62,
+        "popularity": 5980,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/203154"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 5,
+        "anilistId": 138380,
+        "title": "オタクに優しいギャルはいない!?",
+        "romaji": "Otaku ni Yasashii Gal wa Inai!?",
+        "trending": 47,
+        "popularity": 14840,
+        "genres": [
+          "Comedy",
+          "Romance"
+        ],
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/138380"
+      },
       {
         "titleZh": "Pick Me Up!",
         "authorZh": "헤르모드／와삭바삭",
@@ -110,12 +204,12 @@
           "奇幻",
           "冒險"
         ],
-        "rank": 1,
+        "rank": 6,
         "anilistId": 159441,
         "title": "픽 미 업!",
         "romaji": "Pick Me Up!",
-        "trending": 113,
-        "popularity": 49441,
+        "trending": 34,
+        "popularity": 49528,
         "genres": [
           "Action",
           "Adventure",
@@ -125,120 +219,23 @@
         "siteUrl": "https://anilist.co/manga/159441"
       },
       {
-        "titleZh": "薰香花朵凜然綻放",
-        "authorZh": "三香見サカ",
-        "synopsisZh": "千鳥高中生紬凜太郎外表兇惡、沉默寡言，常被誤認為難以親近，其實在家中蛋糕店幫忙時展現笨拙卻真誠的溫柔，他與痛恨千鳥的貴族女校學生和栗薰子相遇，兩人的心意逐漸靠近。",
-        "genreZh": [
-          "戀愛",
-          "治癒"
-        ],
-        "rank": 2,
-        "anilistId": 140475,
-        "title": "薫る花は凛と咲く",
-        "romaji": "Kaoru Hana wa Rin to Saku",
-        "trending": 79,
-        "popularity": 84328,
-        "genres": [
-          "Comedy",
-          "Drama",
-          "Romance"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/140475"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 3,
-        "anilistId": 201773,
-        "title": "灰宮先輩は怖くてかわいい",
-        "romaji": "Haimiya-senpai wa Kowakute Kawaii",
-        "trending": 62,
-        "popularity": 24979,
-        "genres": [
-          "Comedy",
-          "Romance",
-          "Slice of Life"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/201773"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 4,
-        "anilistId": 202718,
-        "title": "방랑기사로 살아가는 법",
-        "romaji": "Bangnanggisaro Saraganeun Beop",
-        "trending": 58,
-        "popularity": 5745,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/202718"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 5,
-        "anilistId": 143056,
-        "title": "재앙급 영웅님이 귀환하셨다",
-        "romaji": "Jaeanggeup Yeongungnimi Gwihwanhasyeotda",
-        "trending": 55,
-        "popularity": 41060,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/143056"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 6,
-        "anilistId": 113501,
-        "title": "帰ってください! 阿久津さん",
-        "romaji": "Kaette Kudasai! Akutsu-san",
-        "trending": 53,
-        "popularity": 35133,
-        "genres": [
-          "Comedy",
-          "Ecchi",
-          "Romance",
-          "Slice of Life"
-        ],
-        "country": "JP",
-        "siteUrl": "https://anilist.co/manga/113501"
-      },
-      {
         "titleZh": "",
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
         "rank": 7,
-        "anilistId": 179445,
-        "title": "나 혼자만 레벨업 : 라그나로크",
-        "romaji": "Na Honjaman Level Up: Ragnarok",
-        "trending": 42,
-        "popularity": 35995,
+        "anilistId": 180166,
+        "title": "천재 궁수의 스트리밍",
+        "romaji": "Cheonjae Gungsuui Streaming",
+        "trending": 33,
+        "popularity": 7987,
         "genres": [
           "Action",
           "Adventure",
-          "Fantasy"
+          "Sports"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/179445"
+        "siteUrl": "https://anilist.co/manga/180166"
       },
       {
         "titleZh": "",
@@ -246,60 +243,61 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 8,
-        "anilistId": 153432,
-        "title": "사신표월",
-        "romaji": "Sasinpyowol",
-        "trending": 41,
-        "popularity": 24177,
+        "anilistId": 160693,
+        "title": "천화서고 대공자",
+        "romaji": "Cheonhwaseogo Daegongja",
+        "trending": 32,
+        "popularity": 9999,
         "genres": [
           "Action",
           "Adventure",
-          "Drama",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/153432"
+        "siteUrl": "https://anilist.co/manga/160693"
+      },
+      {
+        "titleZh": "裝備至上",
+        "authorZh": "박새날／Team Argo",
+        "synopsisZh": "申英友白天打零工餬口，晚上靠虛擬實境遊戲紓壓，操控的角色格里德升級緩慢又不起眼。一次完成頂級任務，讓他獲得傳說中的帕格瑪祕笈，就此踏上逆襲成為傳奇職業的道路。",
+        "genreZh": [
+          "科幻",
+          "競技"
+        ],
+        "rank": 9,
+        "anilistId": 117460,
+        "title": "템빨",
+        "romaji": "Temppal",
+        "trending": 28,
+        "popularity": 44727,
+        "genres": [
+          "Action",
+          "Adventure",
+          "Comedy",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/117460"
       },
       {
         "titleZh": "",
         "authorZh": "",
         "synopsisZh": "",
         "genreZh": [],
-        "rank": 9,
-        "anilistId": 136204,
-        "title": "천마는 평범하게 살 수 없다",
-        "romaji": "Cheonmaneun Pyeongbeomhage Sal Su Eopda",
-        "trending": 40,
-        "popularity": 22414,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/136204"
-      },
-      {
-        "titleZh": "全知讀者視角",
-        "authorZh": "싱숑／슬리피-C",
-        "synopsisZh": "上班族金獨子，唯一的興趣是閱讀一部連載十年的小說，某天故事內容竟全數化為現實。眾人陷入恐慌之際，只有他知道這個世界最終將走向何種結局，藏著什麼祕密。",
-        "genreZh": [
-          "奇幻",
-          "冒險",
-          "戰鬥"
-        ],
         "rank": 10,
-        "anilistId": 119257,
-        "title": "전지적 독자 시점",
-        "romaji": "Jeonjijeok Dokja Sijeom",
-        "trending": 40,
-        "popularity": 139117,
+        "anilistId": 161120,
+        "title": "時森さんが無防備です!!",
+        "romaji": "Tokimori-san ga Muboubi desu!!",
+        "trending": 26,
+        "popularity": 6986,
         "genres": [
-          "Action",
-          "Adventure",
-          "Fantasy"
+          "Comedy",
+          "Ecchi",
+          "Romance",
+          "Slice of Life"
         ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/119257"
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/161120"
       }
     ]
   }

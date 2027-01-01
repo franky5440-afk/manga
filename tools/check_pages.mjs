@@ -1,5 +1,5 @@
 // check_pages.mjs — 無瀏覽器渲染冒烟測試（僅本機執行）：
-/// 用 node:vm 載入 ranking.js / app.js，stub 最小 DOM + fetch，檢查各頁 render。
+/// 用 node:vm 載入 ranking.js / library.js / app.js，stub 最小 DOM + fetch，檢查各頁 render。
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -7,14 +7,15 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const rankingSrc = fs.readFileSync(path.join(root, 'assets/js/ranking.js'), 'utf8');
+const librarySrc = fs.readFileSync(path.join(root, 'assets/js/library.js'), 'utf8');
 const appSrc = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function makeEls() {
   const els = {};
-  const ids = ['dateBadge', 'heroDate', 'shelf', 'rankList', 'fixedList', 'detail',
+  const ids = ['dateBadge', 'heroDate', 'shelf', 'shelf2', 'rankNote', 'genreChips', 'globalList', 'globalNote', 'rankList', 'fixedList', 'detail',
     'chList', 'chapter', 'chNav', 'crumbTitle', 'crumbCh', 'crumbHome', 'crumbBook'];
-  for (const id of ids) els[id] = { textContent: '', innerHTML: '', href: '' };
+  for (const id of ids) els[id] = { textContent: '', innerHTML: '', href: '', style: {}, addEventListener: () => {}, getBoundingClientRect: () => ({ top: 0 }) };
   return els;
 }
 
@@ -27,18 +28,18 @@ async function runCase(name, page, search, check) {
       body: { getAttribute: () => page, setAttribute: () => {} },
       getElementById: (id) => els[id] || null,
       querySelectorAll: () => [],
-      querySelector: () => ({ classList: { toggle: () => {} }, offsetHeight: 0 }),
+      querySelector: () => ({ classList: { toggle: () => {} }, offsetHeight: 0, getBoundingClientRect: () => ({ top: 0 }) }),
       title: '',
     },
     location: { search, pathname: '/' + page + '.html' },
     window: { addEventListener: () => {}, scrollY: 0, matchMedia: () => ({ matches: true }) },
     fetch: (url) => {
       const p = path.join(root, url);
-      return Promise.resolve({ json: () => Promise.resolve(JSON.parse(fs.readFileSync(p, 'utf8'))) });
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(fs.readFileSync(p, 'utf8'))) });
     },
   };
   vm.createContext(sandbox);
-  vm.runInContext(rankingSrc + '\n' + appSrc, sandbox);
+  vm.runInContext(rankingSrc + '\n' + librarySrc + '\n' + appSrc, sandbox);
   await sleep(50);
   check(els);
   console.log('PASS', name);

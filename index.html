@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>台灣熱門漫畫 Top 10｜每日排行</title>
-<meta name="description" content="台灣熱門漫畫每日 Top 10 榜單，每天自動換序，點一本書看章節劇情摘要。">
+<title>台灣熱門漫畫 Top 10｜金石堂漫畫月排行</title>
+<meta name="description" content="依金石堂漫畫月排行整理的台灣熱門漫畫前 10 部，同系列合併、不含限制級；本站收錄的書可以看章節劇情摘要。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2386b89a'/%3E%3Crect x='9' y='7' width='14' height='18' rx='2' fill='%2319191c'/%3E%3Crect x='9' y='7' width='3' height='18' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -30,11 +30,11 @@
 
 <section class="hero">
   <div class="hero-head">
-    <h1>今天大家在看什麼漫畫</h1>
-    <p class="lede"><span id="heroDate">今日</span> 的順序，每天換一次。點一本書看章節劇情摘要。</p>
+    <h1>台灣書店最近熱賣的漫畫</h1>
+    <p class="lede">依金石堂漫畫月排行整理，資料日期 <span id="heroDate">讀取中</span>。點一本書看章節劇情摘要。</p>
   </div>
   <div class="shelf-viewport" id="shelfViewport">
-    <ol class="shelf" id="shelf" aria-label="今日漫畫書架"></ol>
+    <ol class="shelf" id="shelf" aria-label="熱門漫畫書架"></ol>
   </div>
   <div class="plank" aria-hidden="true"></div>
   <h2 class="picks-title">書庫精選</h2>
@@ -48,14 +48,14 @@
 
 <main>
   <section class="rank-section">
-    <h2>華文圈熱門</h2>
+    <h2>金石堂漫畫月排行</h2>
     <p class="rank-note" id="rankNote"></p>
     <ol class="rank-list" id="rankList"></ol>
   </section>
 
   <section class="rank-section global-section">
     <h2>全球熱門</h2>
-    <p class="rank-note">AniList 即時 trending 前 10，涵蓋日本、韓國、中國等各地作品，不限本站收錄範圍，因此僅供對照、不提供劇情頁。</p>
+    <p class="rank-note" id="globalNote"></p>
     <ol class="global-list" id="globalList"></ol>
   </section>
 </main>

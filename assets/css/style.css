@@ -291,6 +291,7 @@ section h2 { font-size: 22px; letter-spacing: -.01em; margin: 48px 0 16px; }
 .ch-list a:hover { transform: translateX(3px); background: var(--surface-2); }
 .ch-num { flex: 0 0 auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ch-title { font-weight: 600; }
+.ch-gap { grid-column: 1 / -1; text-align: center; font-size: 13px; color: var(--muted); }
 
 /* 章節：閱讀版面 */
 .book-label { color: var(--muted); font-size: 14px; margin: 28px 0 0; }

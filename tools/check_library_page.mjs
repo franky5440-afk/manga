@@ -44,7 +44,7 @@ await test('library.html 書庫專用元件齊全', () => {
 for (const p of PAGES) {
   await test(p + '：依序載入 ranking.js → library.js → app.js', () => {
     const html = read(p);
-    const order = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+    const order = [...html.matchAll(/<script src="([^"?]+)(?:\?v=[0-9a-f]+)?"><\/script>/g)].map((m) => m[1]);
     ok(JSON.stringify(order) === JSON.stringify(['assets/js/ranking.js', 'assets/js/library.js', 'assets/js/app.js']), '實際順序 ' + JSON.stringify(order));
   });
 }
@@ -70,7 +70,7 @@ async function render(page, search) {
     location: { search, pathname: '/' + page + '.html' },
     history: { replaceState: () => {} },
     window: { addEventListener: () => {}, scrollY: 0, matchMedia: () => ({ matches: true }) },
-    fetch: (url) => Promise.resolve({ json: () => Promise.resolve(JSON.parse(read(url))) })
+    fetch: (url) => Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(read(url))) })
   };
   vm.createContext(sandbox);
   vm.runInContext(src, sandbox);
@@ -119,10 +119,10 @@ await test('library：類型按鈕由 genreCounts 產生，第一顆是「全部
   ok(btns[0][1] === '全部' && btns[0][2] === 'true', '第一顆應為「全部」且 aria-pressed="true"');
   ok(btns.slice(1).every((b) => b[2] === 'false'), '其他按鈕預設不按下');
 });
-await test('library：完結狀態切換有三顆（全部／已完結／連載中），預設全部', async () => {
+await test('library：完結狀態切換有三顆（全部／已完結／未完結），預設全部', async () => {
   const html = (await render('library', '')).libStatus.innerHTML;
   const btns = [...html.matchAll(/<button[^>]*data-s="([^"]*)"[^>]*aria-pressed="(true|false)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2], m[3]]);
-  ok(JSON.stringify(btns) === JSON.stringify([['all', 'true', '全部'], ['ended', 'false', '已完結'], ['ongoing', 'false', '連載中']]), '實際 ' + JSON.stringify(btns));
+  ok(JSON.stringify(btns) === JSON.stringify([['all', 'true', '全部'], ['ended', 'false', '已完結'], ['ongoing', 'false', '未完結']]), '實際 ' + JSON.stringify(btns));
 });
 
 await test('library：右上角 badge 顯示「書庫 N 本」（不是熱度榜日期）', async () => {
@@ -152,10 +152,10 @@ await test('essentials：固定收藏＋書池完結書，共 ' + ESS + ' 本，
   ok(cards(els.fixedList.innerHTML) === ESS, 'book-card 數量=' + cards(els.fixedList.innerHTML));
   ok(els.dateBadge.textContent.includes(ESS + ' 本'), 'badge=' + JSON.stringify(els.dateBadge.textContent));
 });
-await test('essentials：合併進來的書池書連到 manga.html（不帶 src）、標完結與全話數', async () => {
+await test('essentials：合併進來的書池書連到 manga.html（不帶 src、帶 from=essentials）、標完結與全話數', async () => {
   const html = (await render('essentials', '')).fixedList.innerHTML;
   const b = cardOf(html, 'bleach');
-  ok(/href="manga\.html\?id=bleach"/.test(b), 'bleach 連結應不帶 src：' + b.slice(0, 160));
+  ok(/href="manga\.html\?id=bleach&(?:amp;)?from=essentials"/.test(b), 'bleach 連結應只帶 from=essentials、不帶 src：' + b.slice(0, 160));
   ok(b.includes('完結') && b.includes('全 686 話'), 'bleach 卡應含完結與全 686 話');
   ok(!/href="manga\.html\?id=one-piece/.test(html), '連載中的航海王不可出現在必讀經典');
   const fma = cardOf(html, 'fullmetal-alchemist');

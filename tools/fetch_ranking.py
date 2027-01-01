@@ -1,28 +1,34 @@
-"""產生 data/ranking.json：華文圈榜（中文維基每日瀏覽量）+ 全球榜（AniList trending）。
+"""產生 data/ranking.json：主榜（金石堂漫畫月排行）+ 全球榜（AniList trending）。
 
-兩個榜的來源都是官方公開 API，不爬蟲、不需金鑰，符合 AGENTS.md §7。
+金石堂只讀公開榜單頁與商品頁的分級欄，不存圖片與文案，規則見 AGENTS.md §7。
 只用標準庫，GitHub Actions 不必安裝任何套件。
 
 用法：
   python3 tools/fetch_ranking.py            # 產生 data/ranking.json
   python3 tools/fetch_ranking.py --dry-run  # 只印結果不寫檔
 """
+import html
 import json
 import pathlib
+import re
 import sys
 import time
-import urllib.error
-import urllib.parse
+import unicodedata
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANGA = ROOT / "data" / "manga.json"
+CLASSICS = ROOT / "data" / "classics.json"
+ESSENTIALS = ROOT / "data" / "essentials.json"
 OUT = ROOT / "data" / "ranking.json"
 ZH = ROOT / "data" / "global_zh.json"
 
 TOP_N = 10
-# Wikimedia 要求可辨識的 UA，用預設值會被擋
+SITE = "https://www.kingstone.com.tw"
+# 路徑順序不可調換：寫成 rank/hhhh/category/m 之類會拿到別的榜
+CHART_URL = SITE + "/bestseller/best/book/rank/m/category/hhhh/"
+# 帶可辨識的 UA，不偽裝成瀏覽器（AGENTS.md §7）
 UA = "manga-rank/1.0 (https://github.com/franky5440-afk/manga)"
 TZ8 = timezone(timedelta(hours=8))
 
@@ -33,107 +39,112 @@ def fetch(url, data=None, headers=None):
         return json.loads(r.read().decode("utf-8"))
 
 
-def _query_titles(titles):
-    """一批標題丟給 MediaWiki 解重定向，回傳 {送出的標題: 正式條目名 or None}。"""
-    out = {}
-    for i in range(0, len(titles), 50):
-        batch = titles[i:i + 50]
-        url = ("https://zh.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles="
-               + urllib.parse.quote("|".join(batch)))
-        q = fetch(url).get("query", {})
-        # normalized/redirects 記錄「原標題 → 實際標題」的每一跳，串起來才對得回原書名
-        hop = {}
-        for key in ("normalized", "redirects"):
-            for r in q.get(key, []):
-                hop[r["from"]] = r["to"]
-        missing = {p.get("title") for p in q.get("pages", {}).values() if "missing" in p}
-        for t in batch:
-            cur = t
-            for _ in range(5):
-                if cur not in hop:
-                    break
-                cur = hop[cur]
-            out[t] = None if cur in missing else cur
-        time.sleep(0.2)
-    return out
+def fetch_html(url):
+    """抓金石堂網頁。對方偶爾會卡住很久，所以失敗時等一下再試一次。"""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8")
+        except OSError:
+            if attempt:
+                raise
+            time.sleep(5)
 
 
-def resolve_wiki_titles(titles):
-    """把書名解成中文維基的正式條目名（航海王 → ONE PIECE）。
-
-    MediaWiki 的 redirects=1 會自己處理重定向，不必手工維護對照表。
-    本站書名習慣加空格（「怪獸 8 號」），維基條目多半沒有（「怪獸8號」），
-    所以第一輪查不到的再用去空格版重試一次。
-    """
-    resolved = _query_titles(titles)
-    retry = {t: t.replace(" ", "").replace("　", "")
-             for t, v in resolved.items() if v is None}
-    retry = {t: alt for t, alt in retry.items() if alt != t}
-    if retry:
-        second = _query_titles(sorted(set(retry.values())))
-        for orig, alt in retry.items():
-            if second.get(alt):
-                resolved[orig] = second[alt]
-    return resolved
-
-
-def fetch_pageviews(article, start, end):
-    """回傳 [(YYYYMMDD, views)]；查無條目回空list，不讓單一失敗拖垮整批。"""
-    url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
-           "zh.wikipedia/all-access/user/"
-           + urllib.parse.quote(article, safe="") + f"/daily/{start}/{end}")
-    try:
-        d = fetch(url)
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return []
-        raise
-    return [(x["timestamp"][:8], x["views"]) for x in d.get("items", [])]
-
-
-def build_cjk(books, prev_rank):
-    """華文圈榜：取每本書最新一天有資料的瀏覽量排序。
-
-    Wikimedia 的資料會延遲 1~2 天，所以往回抓 8 天再取最新可用的那天，
-    而不是直接假設「昨天」一定有資料。
-    """
-    today = datetime.now(TZ8).date()
-    end = today - timedelta(days=1)
-    start = end - timedelta(days=7)
-    fmt = "%Y%m%d"
-
-    titles = [b["title"] for b in books]
-    wiki = resolve_wiki_titles(titles)
-
+def parse_chart(page):
+    """從榜單頁讀出 [{rank, productId, title}]，只取這三項，不留圖片與文案。"""
     rows = []
-    for b in books:
-        article = b.get("wiki") or wiki.get(b["title"]) or b["title"]
-        series = fetch_pageviews(article, start.strftime(fmt), end.strftime(fmt))
-        views, day = (series[-1][1], series[-1][0]) if series else (0, None)
+    for block in page.split('<li class="modProList')[1:]:
+        rank = re.search(r'class="modProRank[^"]*">.*?<span>\s*(\d+)\s*</span>', block, re.S)
+        name = re.search(r'class="modProName">\s*<a href="/basic/(\d+)/[^"]*">(.*?)</a>', block, re.S)
+        if rank and name:
+            rows.append({
+                "rank": int(rank.group(1)),
+                "productId": name.group(1),
+                "title": html.unescape(name.group(2)).strip(),
+            })
+    return rows
+
+
+def series_name(title):
+    """商品名 → 作品名：「獵人 (首刷限定版) 39」→「獵人」。
+
+    「完全版」「愛藏版」是另一套書，保留在名字裡；只有首刷、特裝這類同一集的不同包裝才去掉。
+    """
+    s = title.strip()
+    s = re.sub(r"\s*[（(【][^（）()【】]*(?:首刷|特裝|特別版|限定|附錄|親簽|書盒|套書)[^（）()【】]*[)）】]", " ", s)
+    s = re.sub(r"(?<=.)(?:首刷|特裝|特別|限定)[^\s（）()]*版.*$", "", s)
+    s = re.sub(r"\s+無修正.*$", "", s).strip()
+    single = re.sub(r"\s*(?:[（(]\s*全\s*[)）]|[-－]\s*全)$", "", s)
+    if single != s:
+        return single.strip() or title  # 單本完結的書沒有集數，後面的數字是書名的一部分
+    s = re.sub(r"\s*(?:[（(]\s*完\s*[)）]|(?<=[\d)）])完)$", "", s)
+    # 集數只去一次、且前面要有空白或符號，「骷髏13」這種書名本身的數字才不會被吃掉
+    num = r"\d+(?:\s*[~～\-－]\s*\d+)?"
+    s = re.sub(rf"(?:\s*[（(]\s*{num}\s*完?\s*[)）]|(?:\s+|\s*[-－]){num}|\s+[上中下])$", "", s)
+    return s.strip() or title
+
+
+def is_restricted(page):
+    """商品頁的分級欄：限制級 True、其他已知分級 False、沒標或看不懂 None。"""
+    m = re.search(r">\s*分級\s*</li>\s*<li[^>]*>\s*([^<]*)", page)
+    if not m:
+        return None
+    if "限制" in m.group(1):
+        return True
+    return False if re.search("普通|保護|輔導", m.group(1)) else None
+
+
+def title_key(title):
+    """比對書名用：統一全半形與大小寫，去掉空白與標點（怪獸 8 號 ＝ 怪獸8號）。"""
+    return "".join(c for c in unicodedata.normalize("NFKC", title).lower() if c.isalnum())
+
+
+def load_site_books():
+    """{比對用書名: (bookId, src)}；書名和別名 aliases 都算。"""
+    found = {}
+    for src, path in (("manga", MANGA), ("classics", CLASSICS), ("essentials", ESSENTIALS)):
+        for b in json.loads(path.read_text(encoding="utf-8")):
+            for t in [b["title"], *b.get("aliases", [])]:
+                found.setdefault(title_key(t), (b["id"], src))
+    return found
+
+
+def build_tw(old):
+    """主榜：金石堂漫畫月排行，同系列合併、排除限制級與沒標分級的，取前 10 部。"""
+    books = load_site_books()
+    today = datetime.now(TZ8).strftime("%Y%m%d")
+    # 同一天重抓時上一份就是今天的榜，拿它比會全部變成持平，所以沿用它當時比出來的名次
+    field = "prevRank" if old.get("dataDate") == today else "rank"
+    prev = {title_key(r["title"]): r.get(field) for r in old.get("list", [])}
+
+    rows, seen = [], set()
+    for item in parse_chart(fetch_html(CHART_URL)):
+        name = series_name(item["title"])
+        key = title_key(name)
+        if key in seen:
+            continue
+        url = f"{SITE}/basic/{item['productId']}/"
+        time.sleep(1)
+        if is_restricted(fetch_html(url)) is not False:
+            continue
+        seen.add(key)
+        book_id, src = books.get(key, (None, None))
         rows.append({
-            "id": b["id"],
-            "wiki": article,
-            "views": views,
-            "day": day,
-            "found": bool(series),
+            "rank": len(rows) + 1,
+            "title": name,
+            "chartRank": item["rank"],
+            "url": url,
+            "bookId": book_id,
+            "src": src,
+            "prevRank": prev.get(key),
         })
-        time.sleep(0.2)
-
-    # 同分用書名排序，確保同一份資料每次跑出來的順序一致
-    title_of = {b["id"]: b["title"] for b in books}
-    rows.sort(key=lambda r: (-r["views"], title_of[r["id"]]))
-    for i, r in enumerate(rows):
-        r["rank"] = i + 1
-        r["prevRank"] = prev_rank.get(r["id"])
-
-    days = [r["day"] for r in rows if r["day"]]
-    return {
-        "source": "zh.wikipedia pageviews",
-        "sourceUrl": "https://wikimedia.org/api/rest_v1/",
-        "dataDate": max(days) if days else None,
-        "missing": [r["id"] for r in rows if not r["found"]],
-        "list": rows[:TOP_N],
-    }
+        if len(rows) == TOP_N:
+            break
+    if len(rows) < TOP_N:
+        raise ValueError(f"只讀到 {len(rows)} 部，湊不滿 {TOP_N} 部（網頁可能改版）")
+    return {"source": "金石堂漫畫月排行", "sourceUrl": CHART_URL, "dataDate": today, "list": rows}
 
 
 def load_zh_data():
@@ -202,44 +213,43 @@ def build_global():
     return {
         "source": "AniList trending",
         "sourceUrl": "https://anilist.co",
+        "fetchedAt": datetime.now(TZ8).strftime("%Y-%m-%d"),
         "list": rows,
     }
 
 
 def main():
     dry = "--dry-run" in sys.argv
-    books = json.loads(MANGA.read_text(encoding="utf-8"))
 
-    # 升降箭頭要跟「上一次產出的榜」比，所以先把舊名次讀出來
-    prev_rank = {}
     old = {}
     if OUT.exists():
         try:
             old = json.loads(OUT.read_text(encoding="utf-8"))
-            prev_rank = {r["id"]: r["rank"] for r in old.get("cjk", {}).get("list", [])}
-        except (json.JSONDecodeError, KeyError):
+        except json.JSONDecodeError:
             pass
 
-    # 任一來源掛掉就沿用上一份，不要讓半份資料覆蓋掉整個檔
+    # 任一來源掛掉就沿用上一份（含舊日期），不要讓半份資料覆蓋掉整個檔
     try:
-        cjk = build_cjk(books, prev_rank)
+        tw = build_tw(old.get("tw") or {})
     except Exception as e:
-        print(f"[warn] 華文圈榜抓取失敗，沿用舊資料：{e}", file=sys.stderr)
-        cjk = old.get("cjk")
-        if cjk is None:
+        print(f"::warning::金石堂排行抓取失敗，沿用舊資料：{e}", file=sys.stderr)
+        tw = old.get("tw")
+        if tw is None:
             raise
 
     try:
         glob = build_global()
     except Exception as e:
-        print(f"[warn] 全球榜抓取失敗，沿用舊資料：{e}", file=sys.stderr)
+        print(f"::warning::全球榜抓取失敗，沿用舊資料：{e}", file=sys.stderr)
         glob = old.get("global")
         if glob is None:
             raise
+        # 舊檔沒有 fetchedAt；generatedAt 這次會更新，不先記下來日期就會變成假的
+        glob.setdefault("fetchedAt", old.get("generatedAt", "")[:10])
 
     out = {
         "generatedAt": datetime.now(TZ8).isoformat(timespec="seconds"),
-        "cjk": cjk,
+        "tw": tw,
         "global": glob,
     }
 
@@ -257,10 +267,7 @@ def main():
 
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"已寫入 {OUT.relative_to(ROOT)}")
-    print(f"  華文圈榜（{cjk.get('dataDate')}）：" +
-          "、".join(f"{r['rank']}.{r['id']}({r['views']})" for r in cjk["list"][:5]) + " …")
-    if cjk.get("missing"):
-        print(f"  ⚠ 維基查無條目：{cjk['missing']}")
+    print(f"  金石堂（{tw['dataDate']}）：" + "、".join(f"{r['rank']}.{r['title']}" for r in tw["list"]))
     print("  全球榜：" + "、".join(f"{r['rank']}.{r.get('titleZh') or r['title']}" for r in glob["list"][:5]) + " …")
     todo = [r["title"] for r in glob["list"] if not r.get("synopsisZh")]
     if todo:

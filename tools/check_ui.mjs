@@ -65,25 +65,38 @@ for (const p of EXISTING) {
 
 // ── render（沿用 check_pages.mjs 的 stub）───────────────────
 const rankingSrc = read('assets/js/ranking.js');
+const librarySrc = read('assets/js/library.js');
 const appSrc = read('assets/js/app.js');
+// 固定的假榜：BLEACH、航海王當天有沒有上金石堂榜不該影響這支檢查
+const FAKE_RANKING = {
+  generatedAt: '2027-01-01T08:00:00+08:00',
+  tw: {
+    source: '金石堂漫畫月排行', sourceUrl: 'https://www.kingstone.com.tw/', dataDate: '20270101',
+    list: ['bleach', 'one-piece', null, null, null, null, null, null, null, null].map((id, i) => ({
+      rank: i + 1, title: id || '站外漫畫' + i, chartRank: i + 1, url: 'https://www.kingstone.com.tw/basic/' + (i + 1) + '/',
+      bookId: id, src: id && 'manga', prevRank: null
+    }))
+  },
+  global: { fetchedAt: '2027-01-01', list: [] }
+};
 async function render(page, search) {
-  const ids = ['dateBadge', 'heroDate', 'shelf', 'rankList', 'fixedList', 'detail', 'chList', 'chapter', 'chNav', 'crumbTitle', 'crumbCh', 'crumbHome', 'crumbBook'];
-  const els = Object.fromEntries(ids.map((id) => [id, { textContent: '', innerHTML: '', href: '' }]));
+  const ids = ['dateBadge', 'heroDate', 'shelf', 'shelf2', 'rankNote', 'genreChips', 'globalList', 'globalNote', 'rankList', 'fixedList', 'detail', 'chList', 'chapter', 'chNav', 'crumbTitle', 'crumbCh', 'crumbHome', 'crumbBook'];
+  const els = Object.fromEntries(ids.map((id) => [id, { textContent: '', innerHTML: '', href: '', style: {}, addEventListener: () => {}, getBoundingClientRect: () => ({ top: 0 }) }]));
   const sandbox = {
     console, URLSearchParams,
     document: {
       body: { getAttribute: () => page, setAttribute: () => {} },
       getElementById: (id) => els[id] || null,
       querySelectorAll: () => [],
-      querySelector: () => ({ classList: { toggle: () => {} }, offsetHeight: 0 }),
+      querySelector: () => ({ classList: { toggle: () => {} }, offsetHeight: 0, getBoundingClientRect: () => ({ top: 0 }) }),
       title: ''
     },
     location: { search, pathname: '/' + page + '.html' },
     window: { addEventListener: () => {}, scrollY: 0, matchMedia: () => ({ matches: true }) },
-    fetch: (url) => Promise.resolve({ json: () => Promise.resolve(JSON.parse(read(url))) })
+    fetch: (url) => Promise.resolve({ ok: true, json: () => Promise.resolve(url === 'data/ranking.json' ? FAKE_RANKING : JSON.parse(read(url))) })
   };
   vm.createContext(sandbox);
-  vm.runInContext(rankingSrc + '\n' + appSrc, sandbox);
+  vm.runInContext(rankingSrc + '\n' + librarySrc + '\n' + appSrc, sandbox);
   await sleep(50);
   return els;
 }
@@ -99,7 +112,7 @@ await test('index：書架 10 張正面書卡，含書名／作者／類型', as
   for (const c of ['bc-title', 'bc-author', 'bc-genre', 'bc-num', 'bc-status']) {
     ok((els.shelf.innerHTML.match(new RegExp('class="' + c + '[ "]', 'g')) || []).length === 10, c + ' 不是每張卡都有');
   }
-  ok((els.rankList.innerHTML.match(/<li/g) || []).length === 10, '華文圈榜仍須 10 本');
+  ok((els.rankList.innerHTML.match(/<li/g) || []).length === 10, '金石堂榜仍須 10 部');
 });
 await test('index：書卡依 ended 顯示完結／連載中與話數', async () => {
   const els = await render('index', '');
