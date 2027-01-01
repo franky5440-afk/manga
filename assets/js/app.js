@@ -247,7 +247,7 @@
       chipsEl.innerHTML = genres.map(function (g) {
         return '<button type="button" class="chip" data-g="' + esc(g) + '" aria-pressed="' + (g === state.genre) + '">' + esc(g) + '</button>';
       }).join('');
-      var opts = [['all', '全部'], ['ended', '已完結'], ['ongoing', '連載中']];
+      var opts = [['all', '全部'], ['ended', '已完結'], ['ongoing', '未完結']];
       statusEl.innerHTML = opts.map(function (o) {
         return '<button type="button" class="chip" data-s="' + o[0] + '" aria-pressed="' + (o[0] === state.status) + '">' + o[1] + '</button>';
       }).join('');
@@ -268,11 +268,15 @@
       }
     }
     function syncURL() {
-      history.replaceState(null, '', state.q ? 'library.html?q=' + encodeURIComponent(state.q) : 'library.html');
+      clearTimeout(urlTimer);
+      urlTimer = setTimeout(function () {
+        try {
+          history.replaceState(null, '', state.q ? 'library.html?q=' + encodeURIComponent(state.q) : 'library.html');
+        } catch (e) { /* 搜尋結果已經畫好，不受影響 */ }
+      }, 300);
     }
     searchEl.addEventListener('input', function () {
       state.q = searchEl.value;
-      syncURL();
       paintList();
     });
     // 事件委派：重畫後按鈕換過一輪，監聽器留在容器上才不會掉
@@ -296,6 +300,8 @@
 
   // 詳情頁（src=classics 時讀固定收藏，顯示固定名次，不顯示今日分數）
   function renderManga(data, sets, res) {
+    // 網址只是方便分享與重整：Safari 限制短時間內的寫入次數、超過會丟例外，所以停筆才寫，失敗就算了
+    var urlTimer = 0;
     var key = srcKey();
     var cfg = key ? FIXED[key] : null;
     var dataset = cfg ? sets[key] : data;
@@ -303,6 +309,7 @@
     var detail = document.getElementById('detail');
     var chList = document.getElementById('chList');
     var home = document.getElementById('crumbHome');
+      syncURL();
     var suffix = cfg ? '&src=' + key : '';
     if (home) { home.href = cfg ? cfg.home : 'index.html'; home.textContent = cfg ? cfg.text : '首頁'; }
     // 站內分頁亮起目前所在的分頁
