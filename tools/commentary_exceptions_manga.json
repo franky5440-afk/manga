@@ -1,10 +1,7 @@
 {
   "jujutsu-kaisen#4": {
-    "kind": "needs-research",
-    "words": [
-      "人氣"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 183 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "frieren#1": {
     "kind": "rewritten",
@@ -19,18 +16,12 @@
     "reason": "2027-01-01 依來源查證後重寫"
   },
   "oshi-no-ko#2": {
-    "kind": "needs-research",
-    "words": [
-      "人氣"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 148 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "oshi-no-ko#3": {
-    "kind": "needs-research",
-    "words": [
-      "本作"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 169 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "dandadan#3": {
     "kind": "needs-research",
@@ -76,11 +67,8 @@
     "reason": "逐句保留事實並刪除評論子句後為 195 字，低於 200 字；需核對原文補足。"
   },
   "chainsaw-man#3": {
-    "kind": "needs-research",
-    "words": [
-      "本作"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 185 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "chainsaw-man#228": {
     "kind": "needs-research",
@@ -139,11 +127,8 @@
     "reason": "逐句保留事實並刪除評論子句後為 166 字，低於 200 字；需核對原文補足。"
   },
   "quintessential-quintuplets#4": {
-    "kind": "in-story",
-    "words": [
-      "氣氛"
-    ],
-    "reason": "四葉在林間學校活動中努力炒熱現場，是角色當下的行動描述。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "kaguya-sama#5": {
     "kind": "needs-research",
@@ -249,5 +234,201 @@
   "frieren#147": {
     "kind": "rewritten",
     "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#267": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#268": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#269": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#270": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "jujutsu-kaisen#271": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#136": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#137": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#138": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#139": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "spy-family#140": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "oshi-no-ko#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "oshi-no-ko#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "oshi-no-ko#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "oshi-no-ko#162": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "oshi-no-ko#163": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "oshi-no-ko#164": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "oshi-no-ko#165": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "oshi-no-ko#166": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "bleach#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "bleach#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "bleach#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "bleach#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "chainsaw-man#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "chainsaw-man#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "chainsaw-man#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "quintessential-quintuplets#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "quintessential-quintuplets#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "quintessential-quintuplets#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "saiki-k#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "saiki-k#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "summer-time-rendering#2": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：找不到原作漫畫逐話內容：fandom（summer-time-rendering）第2至5話章節頁的 Summary 為空白；搜尋到的日文感想與英文維基都是動畫"
+  },
+  "summer-time-rendering#3": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：找不到原作漫畫逐話內容：fandom（summer-time-rendering）第2至5話章節頁的 Summary 為空白；搜尋到的日文感想與英文維基都是動畫"
+  },
+  "summer-time-rendering#4": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：找不到原作漫畫逐話內容：fandom（summer-time-rendering）第2至5話章節頁的 Summary 為空白；搜尋到的日文感想與英文維基都是動畫"
+  },
+  "summer-time-rendering#5": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：找不到原作漫畫逐話內容：fandom（summer-time-rendering）第2至5話章節頁的 Summary 為空白；搜尋到的日文感想與英文維基都是動畫"
+  },
+  "my-dress-up-darling#4": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：只有一個能用的逐話來源（mydressupdarling fandom 章節頁），日文維基沒有逐話內容，其他搜到的是動畫集數摘要或整卷感想，湊不到第二個獨立來源"
+  },
+  "my-dress-up-darling#5": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：只有一個能用的逐話來源（mydressupdarling fandom 章節頁），日文維基沒有逐話內容，其他搜到的是動畫集數摘要或整卷感想，湊不到第二個獨立來源"
+  },
+  "initial-d#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "initial-d#4": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：只有 initiald fandom 一個逐話來源；日、英、中維基只有整段劇情概要，沒有這一話的事件，其他搜到的是動畫集數介紹。"
+  },
+  "initial-d#5": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：只有 initiald fandom 一個逐話來源；日、英、中維基只有整段劇情概要，沒有這一話的事件，其他搜到的是動畫集數介紹。"
+  },
+  "eyeshield21#4": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：第4話的逐話事件只有 fandom 單一詳細來源；ja wikipedia、mangapedia 與部落格只概述恋ヶ浜戰或整卷，無法交叉確認本話內容"
   }
 }
