@@ -2,7 +2,7 @@
 """資料整理包的契約測試：manga.json 加 ended、classics.json 標籤歸位。
 
 執行：python3 tools/test_data_status.py
-比對基準是 git HEAD 的版本，確保「除了指定欄位，其他一個字都沒動」。
+比對基準是下面 BASE 指定的 commit，確保「除了指定欄位，其他一個字都沒動」。
 """
 import json
 import subprocess
@@ -79,9 +79,17 @@ wrong = [(b['id'], b.get('ended')) for b in manga
 check('manga.json ended 值與查證清單一致（連載中 9 本、完結 30 本）', not wrong, wrong)
 check('manga.json ended 為 true 的正好 30 本',
       sum(1 for b in manga if b.get('ended') is True) == 30)
-changed = [b['id'] for b, b0 in zip(manga, manga0)
-           if {k: v for k, v in b.items() if k != 'ended'} != {k: v for k, v in b0.items() if k != 'ended'}]
-check('manga.json 除了 ended 之外沒有任何欄位被改', not changed, changed)
+
+
+def fixed_part(b):
+    """不准動的欄位：ended 另外檢查；每一話的 title、plot 會重寫（由劇情驗收把關），話號與話數照舊要一樣。"""
+    out = {k: v for k, v in b.items() if k != 'ended'}
+    out['chapters'] = [{k: v for k, v in c.items() if k not in ('title', 'plot')} for c in b['chapters']]
+    return out
+
+
+changed = [b['id'] for b, b0 in zip(manga, manga0) if fixed_part(b) != fixed_part(b0)]
+check('manga.json 除了 ended 與每話的標題、劇情之外沒有任何欄位被改', not changed, changed)
 check('manga.json 存檔格式維持 indent=2／不轉義中文／結尾換行', fmt_ok('data/manga.json'))
 
 # ── classics.json ──────────────────────────────────────────
