@@ -19,7 +19,7 @@ def catalog():
 
 
 k.reset()
-themes.lights(k, what == "case")
+themes.lights(k, what)
 if what == "case":
     for name, bay, head, rows in (("desk", 7.2, 1.5, 3), ("phone", 4.76, 2.5, 3)):
         k.begin()
@@ -36,6 +36,7 @@ elif what == "props":
         mf[n] = dict(k.shoot(f"{out}/{n}.png"), adv=adv * 100); k.clear()
     for n, f in (("sign", case.sign), ("tab", lambda: case.plate(1.06, .36)), ("rank", lambda: case.plate(.62, .26))):
         k.begin(); f(); mf[n] = k.shoot(f"{out}/{n}.png", pad=.01); k.clear()
+    themes.lights(k, "books")
     for c, hx in themes.PAPER.items():                         # 素面書，窄的放一行字、寬的放兩行
         for s, w in (("n", .46), ("w", .62)):
             b = dict(id=f"blank-{c}{s}", color=hx, plain=True, w=w)

@@ -20,7 +20,6 @@ def size_of(b):
     return w, rnd(i + "d", 1.22, 1.34) * h / 1.86, h
 
 
-SP = lambda x, y=0: Matrix(((1, 0, 0, x), (0, 0, -1, y), (0, 1, 0, 0), (0, 0, 0, 1)))      # 書背平面
 CV = lambda d: Matrix(((0, 0, -1, 0), (-1, 0, 0, d), (0, 1, 0, 0), (0, 0, 0, 1)))           # 封面平面
 
 
@@ -106,37 +105,53 @@ def build(b, kind="spine"):
     light = not plain and rnd(i + "style", 0, 1) < .2
     hi = HI * (.88 if kind == "face" else 1)                    # 正面受光比書背多，顏色先壓一階
     base = col if plain else k.tone(col, SAT, LO, hi)
-    while not plain and luma(base) > (.055 if kind == "face" else .088):                     # 黃、綠天生就亮，壓暗一點燙金書名才讀得出來
+    while not plain and luma(base) > (.055 if kind == "face" else .074):                     # 黃、綠天生就亮，壓暗一點燙金書名才讀得出來
         hi -= .02
         base = k.tone(col, SAT, min(LO, hi), hi)
     body, ink = PALE if light else (base, FOIL)
     accent = k.tone(col, .4, .62, .8) if light else k.tone(col, .6, .26, .48)
-    cover = k.mat(body, .85 if plain else .5, grain="paper" if plain else "leather")
+    cover = k.mat(body, .85 if plain else .42, grain="paper" if plain else "leather")
     ink_m = k.mat(ink, .5) if light else k.mat(ink, .38, .35, .16)
     acc_m = k.mat(accent, .55)
     page = k.mat("#cdb88c", .9, grain="paper")
-    bulge, th, gap = .03 if plain else .075, .035, .045
-    # 書背
-    N = 18
-    arc = [(w * j / N, -bulge * math.sin(math.pi * j / N)) for j in range(N + 1)]
-    k.prism(arc + [(w, .05), (0, .05)], 0, h, cover, smooth=True)
+    # 書背是一段圓弧：兩端接在封面板後面，中間往前凸 sag
+    th, e, top = .028, .044, h - .03                            # 封面板厚、凹槽到書背的距離、書背頂端
+    c = w / 2 - e
+    sag = c * (.42 if plain else .74)
+    R = (c * c + sag * sag) / (2 * sag)
+    th0, cy = math.asin(min(1, c / R)), R - sag
+    N = 40
+    A = [th0 * (2 * j / N - 1) for j in range(N + 1)]
+    arc = lambda z, off=lambda t: 0: [(w / 2 + (R + off(t)) * math.sin(t), cy - (R + off(t)) * math.cos(t), z) for t in A]
+    edge = lambda q: lambda t: -.035 * (1 - math.sin(q * math.pi / 12))                                # 上下兩端收圓
+    k.sheet([arc(.03 * (1 - math.cos(q * math.pi / 12)), edge(q)) for q in range(7)]
+            + [arc(top - .03 * (1 - math.cos(q * math.pi / 12)), edge(q)) for q in range(6, -1, -1)], cover)
+    k.sheet([arc(top, edge(0)), arc(top - .05, lambda t: -.06)], cover)
     ribs = () if plain else (.1, .9) if light else (.1, .2, .8, .9)
-    for z in ribs:                                             # 皮面書背的橫稜
-        k.prism([(x, y - .018) for x, y in arc] + [(w, .03), (0, .03)], h * z - .022, h * z + .022, cover, smooth=True, bev=.01)
-    # 封面、封底、書頁
+    rr = .034
+    for z in ribs:                                             # 橫稜：半圓的凸條，往兩側收進凹槽
+        k.sheet([arc(h * z - rr * math.cos(q * math.pi / 10), lambda t: -.002 + rr * math.sin(q * math.pi / 10) * (1 - .8 * abs(t / th0) ** 4)) for q in range(11)], cover)
+    # 封面、封底、凹槽底、書頁、堵頭布
+    deep = .6 if kind == "spine" else d                         # 書背朝外時後半本看不到，做短一點，書頂才不會露出一大截
     for x0 in (0, w - th):
-        k.box(x0, x0 + th, .045, d, 0, h, cover, .008)
-    k.box(th, w - th, .04, d - gap, gap, h - gap, page, 0)
+        k.box(x0, x0 + th, .0, deep, 0, h, cover, .01)
+    k.box(th * .5, w - th * .5, .05, .09, .01, h - .05, cover, 0)
+    k.box(th, w - th, .06, deep - .045, .045, h - .035, page, 0)
+    if not plain:
+        for j in range(12):
+            a0, a1 = (th0 * .9 * (2 * q / 12 - 1) for q in (j, j + 1))
+            r = R - .05
+            k.tube([(w / 2 + r * math.sin(t), cy - r * math.cos(t), top + .004) for t in (a0, (a0 + a1) / 2, a1)], .016, k.mat("#e6d3a4" if j % 2 else "#8c2f2a", .7))
     if plain:
         return w, d, h
-    # 書背的字與線
-    S = SP(w / 2, -bulge - .002)
-    half = w / 2
-    k.flat([k.rect(-half * .8, h * z + q, half * .8, h * z + q + .008) for z in ribs for q in (-.045, .037)], SP(w / 2, -bulge * .62), ink_m)
-    k.flat(emblem(i, 0, h * (.05 if light else .15), min(.06, half * .4)), S, ink_m)
+    # 書背的字與線：先排在平面上，再沿弧面彎
+    at, flat, half = k.mark(), Matrix(), R * th0
+    k.flat([k.rect(-half * .96, h * z + q - .0045, half * .96, h * z + q + .0045) for z in ribs for q in (-rr - .016, rr + .016)], flat, ink_m, lift=.002)
+    k.flat(emblem(i, 0, h * (.05 if light else .15), min(.042, c * .4)), flat, ink_m, lift=.002)
     if not light:
-        k.flat(emblem(i + "x", 0, h * .85, min(.06, half * .4)), S, ink_m)
-    k.vtext(b["title"], FONT, 0, h * (.87 if light else .775), h * (.13 if light else .225), w * .96, S, ink_m, max_size=.30, two_below=.17, center=True)
+        k.flat(emblem(i + "x", 0, h * .85, min(.042, c * .4)), flat, ink_m, lift=.002)
+    k.vtext(b["title"], FONT, 0, h * (.865 if light else .765), h * (.135 if light else .235), half * 1.62, flat, ink_m, lift=.002, max_size=.30, two_below=.17, center=True)
+    k.bend(at, R, w / 2, cy)
     # 封面（只有 face、pull 看得到）
     C = CV(d)
     pa, pb, _ = motif((b.get("genre") or [""])[0], d, h, i)
@@ -156,11 +171,11 @@ def build(b, kind="spine"):
     k.flat([k.rect(lu, lv1 - lh, lu + lw, lv1)], C, label, lift=.009)
     k.flat(k.frame(lu + .025, lv1 - lh + .025, lu + lw - .025, lv1 - .025, .008), C, lab_ink, lift=.011)
     k.vtext(b["title"], FONT, lu + lw / 2, lv1 - .07, lv1 - lh + .07, lw * .94, C, lab_ink, lift=.013, max_size=.25, two_below=.2 if two else .1, center=True)
-    brass = k.mat(METAL, .32, .9)                              # 主站那本書的黃銅包角
+    brass = k.mat(k.tone(METAL, 1, 0, .8), .5, .35)                              # 主站那本書的黃銅包角
     for u, v, su, sv in ((0, 0, 1, 1), (0, h, 1, -1), (d - .05, 0, -1, 1), (d - .05, h, -1, -1)):
         tri = [(u, v), (u + su * .24, v), (u + su * .15, v + sv * .15), (u, v + sv * .24)]
         k.flat([tri if su * sv > 0 else tri[::-1]], C, brass, lift=.014)
-        k.flat([k.disc(u + su * .06, v + sv * .06, .016, 16)], C, k.mat("#e9d9a0", .3, .8), lift=.017)
+        k.flat([k.disc(u + su * .06, v + sv * .06, .016, 16)], C, k.mat("#d9c48a", .5, .3), lift=.017)
     return w, d, h
 
 
@@ -180,15 +195,17 @@ def emblem(key, u, v, r):
 def render(b, kind, path):
     k.begin()
     w, d, h = build(b, kind)
-    if kind == "spine":
+    if kind == "spine":                                        # 前後差一點點，像真的有人拿過；書腳都在層板上
+        k.place(Matrix.Translation((0, .1 + rnd(b["id"] + "y", 0, .09), 0)))
         adv = w
     elif kind == "face":                                       # 轉正面，微微往後靠
         k.place(Matrix.Translation((d, 0, 0)) @ Matrix.Rotation(math.pi / 2, 4, "Z"))
         k.place(Matrix.Rotation(-math.radians(5), 4, "X"))
-        adv = d + .05
+        adv = d + (w / 2 - .044) * .74 + .02                   # 圓背往右凸出去的部分也要佔位子，才不會被隔壁蓋住
     else:                                                      # 抽出來：往前拉再轉開
         k.place(Matrix.Translation((d * math.sin(math.radians(40)), -.9, .06)) @ Matrix.Rotation(math.radians(40), 4, "Z"))
         adv = w
+    k.expose(-.35 if kind == "pull" else 0)                    # 抽出來時封面正對主光，壓一點才跟架上同一個亮度
     r = k.shoot(path)
     k.clear()
     return dict(r, adv=round(adv * 100, 2), tall=round(h * 100, 2))

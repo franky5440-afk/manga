@@ -65,6 +65,15 @@ def world(color, strength):
     bg.inputs[1].default_value = strength
 
 
+def expose(ev):
+    bpy.context.scene.view_settings.exposure = ev
+
+
+def unlight():
+    for o in [o for o in bpy.context.scene.objects if o.type == "LIGHT"]:
+        bpy.data.objects.remove(o)
+
+
 def area(loc, target, size, power, color="#ffffff"):
     l = bpy.data.lights.new("a", "AREA")
     l.size, l.energy, l.color = size, power, lin(color)[:3]
@@ -116,8 +125,8 @@ def mat(hx, rough=.6, metal=0.0, emit=0.0, grain=None, spec=.3):
     if grain:
         tc = nt.nodes.new("ShaderNodeTexCoord")
         if grain == "leather":
-            t = nt.nodes.new("ShaderNodeTexVoronoi"); t.inputs["Scale"].default_value = 26
-            _bump(nt, b, t.outputs["Distance"], .35, .012)
+            t = nt.nodes.new("ShaderNodeTexVoronoi"); t.inputs["Scale"].default_value = 34
+            _bump(nt, b, t.outputs["Distance"], .2, .01)
         else:
             t = nt.nodes.new("ShaderNodeTexNoise")
             t.inputs["Scale"].default_value = 60 if grain == "cloth" else 30
@@ -393,6 +402,47 @@ def vtext(s, path, u, v_top, v_bot, maxw, M, m, lift=.004, max_size=.30, two_bel
                 _text(t, f, size * k, M @ T, m, "LEFT")
                 v -= (L + (.12 if kind == "run" else 0)) * size
     return size
+
+
+# ---------- 弧面 ----------
+def mark():
+    return len(_group)
+
+
+def bend(start, R, cx, cy, cuts=28):
+    """把 mark() 之後加的平面圖樣與字（座標 u、v、離面高度）包到直立圓柱面上，u 是沿弧面走的距離。"""
+    import bmesh
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    for n in range(start, len(_group)):
+        o = _group[n]
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        me.transform(o.matrix_world)
+        bm = bmesh.new(); bm.from_mesh(me)
+        us = [v.co.x for v in bm.verts]
+        for i in range(1, cuts):                              # 先切成細直條，彎的時候才貼得住
+            u = R * math.pi * (i / cuts - .5)
+            if min(us) < u < max(us):
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(u, 0, 0), plane_no=(1, 0, 0))
+        for v in bm.verts:
+            u, h, l = v.co
+            v.co = (cx + (R + l) * math.sin(u / R), cy - (R + l) * math.cos(u / R), h)
+        bm.to_mesh(me); bm.free()
+        for p in me.polygons:
+            p.use_smooth = True
+        d = o.data
+        new = bpy.data.objects.new("w", me)
+        bpy.context.scene.collection.objects.link(new)
+        bpy.data.objects.remove(o)
+        (bpy.data.meshes if isinstance(d, bpy.types.Mesh) else bpy.data.curves).remove(d)
+        _group[n] = new
+
+
+def sheet(rows, m):
+    """一排一排的點連成一張平滑的面。"""
+    n = len(rows[0])
+    f = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(len(rows) - 1) for j in range(n - 1)]
+    return mesh([p for r in rows for p in r], f, m, True)
 
 
 # ---------- 輸出 ----------

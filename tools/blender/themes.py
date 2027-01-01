@@ -11,8 +11,15 @@ SAT, LO, HI = .72, .23, .48                   # 書皮顏色：彩度倍率、�
 PAPER = {"a": "#c6a673", "b": "#9fb0ad", "c": "#aeb08a"}
 
 
-def lights(k, case):
-    """case=True 是空書櫃，False 是書與擺設（層板下的陰影由網頁再疊一層，不算進書裡）。"""
+def lights(k, what):
+    """what：case 空書櫃、props 擺設、books 書（層板下的陰影由網頁再疊一層，不算進書裡）。"""
+    k.unlight()
+    if what == "books":                       # 主光在左前方，圓的書背才有亮帶、右側才會暗下去
+        k.world("#cfd3dc", .17)
+        k.area((-9, -7, 4), (0, 0, .9), 3, 2700, "#fff0dc")
+        k.area((2, -12, 2), (0, 0, .9), 4, 260, "#ffd9b0")
+        return
+    case = what == "case"
     k.world("#cfd3dc", .62 if case else .6)
     if case:                                  # 斜上方的燈會讓下一層整片黑，書櫃改從正前方補
         k.area((2, -9, -3), (2, 0, -3), 8, 520, "#d8c6b0")

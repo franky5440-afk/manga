@@ -100,9 +100,14 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
 .case-foot { height: calc(var(--u) * 26); background: linear-gradient(#5b3a22, #2e1b0e); border-top: 2px solid #a67f47; }
 
 /* ---------- 書 ---------- */
-.book { position: absolute; z-index: 2; display: block; text-decoration: none; color: var(--paper-ink); -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
-.bk { position: absolute; inset: 0; transition: transform .22s ease-out; }
-.bk img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(calc(var(--u) * 2) calc(var(--u) * 1.5) calc(var(--u) * 2) rgba(0, 0, 0, .45)); }
+.book { position: absolute; display: block; text-decoration: none; color: var(--paper-ink); -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+/* 影子墊在所有書的下面，才不會蓋到隔壁的書名：書後面比書暗，書腳貼著層板 */
+.book::after {
+  content: ""; position: absolute; z-index: 1; inset: 12% calc(var(--u) * 4) calc(var(--u) * 4); pointer-events: none; background: #0c0502;
+  box-shadow: 0 0 calc(var(--u) * 9) calc(var(--u) * 3) rgba(12, 5, 1, .5), 0 calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 2) rgba(8, 3, 0, .8);
+}
+.bk { position: absolute; z-index: 2; inset: 0; transition: transform .22s ease-out; }
+.bk img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 calc(var(--u) * 1.5) rgba(0, 0, 0, .7)); }
 .bk img[data-src] { visibility: hidden; }
 .bk .pull { z-index: 1; inset: auto; max-width: none; opacity: 0; pointer-events: none; transform: translateY(6%); transition: opacity .16s, transform .22s ease-out; filter: drop-shadow(calc(var(--u) * 9) calc(var(--u) * 12) calc(var(--u) * 12) rgba(0, 0, 0, .55)); }
 .book.on { z-index: 8; }
@@ -222,4 +227,12 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* 最窄的手機：說明會排成三行，招牌縮小、讓出空間 */
+@media (max-width: 350px) {
+  .sign { width: calc(var(--u) * 122); margin-bottom: 0; }
+  .crown-side:first-child { padding-top: calc(var(--u) * 10); }
+  .crown h1 { margin-top: 3px; }
+  .site-search input { height: 36px; }
 }
