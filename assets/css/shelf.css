@@ -322,6 +322,11 @@ main > .site-search input { height: 36px; }
   .crown h1 { margin: calc(var(--u) * 8) 0 1px; font-size: clamp(16px, 4.9vw, 24px); white-space: nowrap; }
   .sign { width: calc(var(--u) * 150); margin-bottom: 3px; }
   .rank-note { line-height: 1.4; }
+  /* 手機的榜分兩層：有升降牌時第二層加高，書與擺設靠上邊框整層往下推，讓出上一層垂下來的牌子 */
+  #rankList:has(.hang) .shelf-row + .shelf-row {
+    --drop: max(18px, var(--u) * 18); box-sizing: content-box; border-top: var(--drop) solid transparent; background-origin: border-box;
+  }
+  #rankList:has(.hang) .shelf-row + .shelf-row::before { top: calc(var(--drop) * -1); }
   .crown-side.title { padding: 0 calc(var(--u) * 84) calc(var(--u) * 8); }
   .crumb { padding: 0 16px; }
   #detail { --u: calc(100vw / 476); background-image: url("../shelf/phone-row2.webp"); background-position: calc(var(--u) * -10.5) 0; background-size: calc(var(--u) * 476) calc(var(--u) * 243); }
