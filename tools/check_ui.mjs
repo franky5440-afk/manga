@@ -1,14 +1,7 @@
-// check_ui.mjs — 2026-09 改版（胡桃木書房配色）的介面契約測試，本機執行：node tools/check_ui.mjs
-// 靜態檢查 HTML／CSS，並沿用 check_pages.mjs 的 node:vm 手法跑 app.js 看 render 結果。
+// check_ui.mjs — 秘卷書閣版的介面契約測試，本機執行：node tools/check_ui.mjs
+// 靜態檢查 HTML／CSS，並用 render_page.mjs 跑 app.js 看 render 結果。
 // 外觀好不好看不在這裡驗（review 端截圖），這裡只釘「結構與規則」。
-import fs from 'node:fs';
-import path from 'node:path';
-import vm from 'node:vm';
-import { fileURLToPath } from 'node:url';
-
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+import { read, render as renderPage, booksIn } from './render_page.mjs';
 
 let failed = 0;
 async function test(name, fn) {
@@ -18,37 +11,35 @@ async function test(name, fn) {
 function ok(cond, msg) { if (!cond) throw new Error(msg); }
 
 const PAGES = ['index.html', 'library.html', 'essentials.html', 'timeless.html', 'manga.html', 'chapter.html'];
-const EXISTING = PAGES.filter((p) => p !== 'library.html');   // library.html 是第二階段才新增
 
 // ── CSS ───────────────────────────────────────────────────
-const css = read('assets/css/style.css');
-await test('style.css 定義胡桃木書房色票', () => {
-  const tokens = {
-    '--ground': '#1b1411', '--surface': '#2a2019', '--ink': '#f0e4cc', '--muted': '#ad9a7e',
-    '--line': '#3d2f25', '--accent': '#86b89a', '--plank-top': '#7a5130', '--plank': '#4a2f1b'
-  };
-  for (const [k, v] of Object.entries(tokens)) {
-    ok(new RegExp(k + '\\s*:\\s*' + v + '\\s*;', 'i').test(css), '缺少 ' + k + ': ' + v);
-  }
-});
-await test('style.css 固定深色：不跟系統切換、宣告 color-scheme: dark', () => {
-  ok(!/prefers-color-scheme/.test(css), '仍有 prefers-color-scheme 區塊');
+const css = read('assets/css/shelf.css');
+await test('shelf.css 固定深色：不跟系統切換、宣告 color-scheme: dark', () => {
+  ok(!/prefers-color-scheme/.test(css), '有 prefers-color-scheme 區塊');
   ok(/color-scheme\s*:\s*dark\s*;/.test(css), '缺少 color-scheme: dark');
 });
-await test('style.css 標題字體只用系統楷體堆疊，不載入外部字體', () => {
-  const m = css.match(/--display\s*:\s*([^;]+);/);
-  ok(m, '缺少 --display 字體變數');
-  for (const f of ['Kaiti TC', 'DFKai-SB']) ok(m[1].includes(f), '--display 缺少 ' + f);
-  ok(/serif\s*$/.test(m[1].trim()), '--display 最後要退回 serif');
-  ok(!/@import|@font-face|url\(\s*['"]?https?:/i.test(css), 'style.css 不可載入外部資源或自訂字型');
+await test('shelf.css 不載入外部資源，字體只用 repo 裡的檔', () => {
+  ok(!/@import|url\(\s*['"]?(https?:|\/\/)/i.test(css), '有外部資源');
+  for (const [, u] of css.matchAll(/url\("([^"]+)"\)/g)) read('assets/css/' + u);   // 檔案不在就會丟例外
+});
+// 內文在紙上要好讀：明暗對比 7:1 以上（標了次要色的小字 4.5:1）
+await test('紙上的字對比夠：內文 ≥ 7、次要與紅字 ≥ 4.5', () => {
+  const token = (n) => css.match(new RegExp(n + ':\\s*(#[0-9a-f]{6});'))[1];
+  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  for (const paper of ['--paper', '--paper-2']) for (const [ink, min] of [['--paper-ink', 7], ['--paper-muted', 4.5], ['--red', 4.5]]) {
+    const r = ratio(token(ink), token(paper));
+    ok(r >= min, ink + ' 在 ' + paper + ' 上只有 ' + r.toFixed(2));
+  }
 });
 
 // ── HTML 殼 ───────────────────────────────────────────────
-for (const p of EXISTING) {
-  await test(p + '：導覽列、搜尋框、深色宣告', () => {
+for (const p of PAGES) {
+  await test(p + '：導覽列、搜尋框、深色宣告、只用 shelf.css', () => {
     const html = read(p);
     ok(html.includes('<meta name="color-scheme" content="dark">'), '缺少 color-scheme meta');
     ok(!/fonts\.googleapis|fonts\.gstatic/.test(html), '不可引用 Google Fonts');
+    ok(JSON.stringify([...html.matchAll(/rel="stylesheet" href="([^"?]+)/g)].map((m) => m[1])) === '["assets/css/shelf.css"]', '樣式檔應只有 shelf.css');
     const nav = (html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/) || [])[0];
     ok(nav, '找不到 <nav class="site-nav">');
     const links = [...nav.matchAll(/<a href="([^"]+)" data-nav="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2], m[3].trim()]);
@@ -57,16 +48,13 @@ for (const p of EXISTING) {
     const form = (html.match(/<form class="site-search"[^>]*>[\s\S]*?<\/form>/) || [])[0];
     ok(form, '找不到 <form class="site-search">');
     ok(/action="library\.html"/.test(form) && /role="search"/.test(form), '搜尋表單要 action="library.html" role="search"');
-    ok(/<input[^>]*type="search"[^>]*>/.test(form) && /name="q"/.test(form) && /id="siteSearch"/.test(form), '搜尋框要 type="search" name="q" id="siteSearch"');
-    ok(/<label[^>]*for="siteSearch"/.test(form) || /aria-label="[^"]+"/.test(form), '搜尋框要有 label 或 aria-label');
+    ok(/<input[^>]*type="search"[^>]*>/.test(form) && /name="q"/.test(form) && /id="(siteSearch|libSearch)"/.test(form), '搜尋框要 type="search" name="q" id="siteSearch"（書庫是 libSearch）');
+    ok(/<label[^>]*for="(siteSearch|libSearch)"/.test(form), '搜尋框要有 label 或 aria-label');
     ok(!/Top 10/.test(html.match(/<a class="brand"[\s\S]*?<\/a>/)?.[0] || ''), '品牌字不再帶「Top 10」');
   });
 }
 
-// ── render（沿用 check_pages.mjs 的 stub）───────────────────
-const rankingSrc = read('assets/js/ranking.js');
-const librarySrc = read('assets/js/library.js');
-const appSrc = read('assets/js/app.js');
+// ── render ───────────────────────────────────────────────
 // 固定的假榜：BLEACH、航海王當天有沒有上金石堂榜不該影響這支檢查
 const FAKE_RANKING = {
   generatedAt: '2027-01-01T08:00:00+08:00',
@@ -79,63 +67,40 @@ const FAKE_RANKING = {
   },
   global: { fetchedAt: '2027-01-01', list: [] }
 };
-async function render(page, search) {
-  const ids = ['dateBadge', 'heroDate', 'shelf', 'shelf2', 'rankNote', 'genreChips', 'globalList', 'globalNote', 'rankList', 'fixedList', 'detail', 'chList', 'chapter', 'chNav', 'crumbTitle', 'crumbCh', 'crumbHome', 'crumbBook'];
-  const els = Object.fromEntries(ids.map((id) => [id, { textContent: '', innerHTML: '', href: '', style: {}, addEventListener: () => {}, getBoundingClientRect: () => ({ top: 0 }) }]));
-  const sandbox = {
-    console, URLSearchParams,
-    document: {
-      body: { getAttribute: () => page, setAttribute: () => {} },
-      getElementById: (id) => els[id] || null,
-      querySelectorAll: () => [],
-      querySelector: () => ({ classList: { toggle: () => {} }, offsetHeight: 0, getBoundingClientRect: () => ({ top: 0 }) }),
-      title: ''
-    },
-    location: { search, pathname: '/' + page + '.html' },
-    window: { addEventListener: () => {}, scrollY: 0, matchMedia: () => ({ matches: true }) },
-    fetch: (url) => Promise.resolve({ ok: true, json: () => Promise.resolve(url === 'data/ranking.json' ? FAKE_RANKING : JSON.parse(read(url))) })
-  };
-  vm.createContext(sandbox);
-  vm.runInContext(rankingSrc + '\n' + librarySrc + '\n' + appSrc, sandbox);
-  await sleep(50);
-  return els;
-}
-// 以 <li 切段，找出含某書連結的那一段
-function cardOf(html, id) {
-  return html.split('<li').find((s) => s.includes('id=' + id + '"') || s.includes('id=' + id + '&')) || '';
-}
-const cardCount = (html) => (html.match(/class="book-card"/g) || []).length;
+const render = (page, search) => renderPage(page, search, { patch: (d, url) => (url === 'data/ranking.json' ? FAKE_RANKING : d) });
+const shelf = async (page, box) => booksIn((await render(page, ''))[box].innerHTML);
 
-await test('index：書架 10 張正面書卡，含書名／作者／類型', async () => {
-  const els = await render('index', '');
-  ok(cardCount(els.shelf.innerHTML) === 10, 'book-card 數量=' + cardCount(els.shelf.innerHTML));
-  for (const c of ['bc-title', 'bc-author', 'bc-genre', 'bc-num', 'bc-status']) {
-    ok((els.shelf.innerHTML.match(new RegExp('class="' + c + '[ "]', 'g')) || []).length === 10, c + ' 不是每張卡都有');
+await test('index：榜單 10 本書，標籤依 ended 寫完結／連載中', async () => {
+  const books = await shelf('index', 'rankList');
+  ok(books.length === 10, '書數=' + books.length);
+  ok(books[0].status === '完結' && books[1].status === '連載中', 'BLEACH、航海王的狀態是 ' + books[0].status + '、' + books[1].status);
+});
+await test('timeless：18 本都標未完結、帶 src=classics，標籤以書名開頭並寫「有生之年第 N 名」', async () => {
+  const books = await shelf('timeless', 'fixedList');
+  const data = JSON.parse(read('data/classics.json')).sort((a, b) => a.fixedRank - b.fixedRank);
+  ok(books.length === 18, '書數=' + books.length);
+  books.forEach((b, i) => ok(b.id === data[i].id && b.status === '未完結' && b.href.includes('src=classics') &&
+    b.label.startsWith(data[i].title) && b.label.endsWith('有生之年第 ' + (i + 1) + ' 名'), b.html));
+});
+await test('essentials：固定收藏寫「必讀經典第 N 名」，併進來的完結書不編名次', async () => {
+  const books = await shelf('essentials', 'fixedList');
+  const n = JSON.parse(read('data/essentials.json')).length;
+  books.forEach((b, i) => {
+    ok(b.status === '完結', b.id + ' 應標完結');
+    ok(i < n ? b.label.endsWith('必讀經典第 ' + (i + 1) + ' 名') : !/第 \d+ 名/.test(b.label), b.label);
+  });
+});
+await test('資料裡的文字放進網頁前一律跳脫', async () => {
+  const evil = '"><img src=x onerror=alert(1)>';
+  const patch = (d, url) => {
+    if (url === 'data/ranking.json') return d;
+    d.forEach((b) => { ['title', 'author', 'synopsis', 'status'].forEach((k) => { if (b[k]) b[k] = evil; }); b.genre = [evil]; b.chapters.forEach((c) => { c.title = c.plot = evil; }); });
+    return d;
+  };
+  for (const [page, q] of [['index', ''], ['library', ''], ['library', '?q=' + encodeURIComponent(evil + 'zz')], ['essentials', ''], ['timeless', ''], ['manga', '?id=berserk&src=classics'], ['manga', '?id=one-piece'],
+    ['chapter', '?id=one-piece&ch=1'], ['chapter', '?id=one-piece&ch=500']]) {
+    for (const [id, el] of Object.entries(await renderPage(page, q, { patch }))) ok(!el.innerHTML.includes('<img src=x'), page + q + ' 的 #' + id + ' 沒有跳脫');
   }
-  ok((els.rankList.innerHTML.match(/<li/g) || []).length === 10, '金石堂榜仍須 10 部');
-});
-await test('index：書卡依 ended 顯示完結／連載中與話數', async () => {
-  const els = await render('index', '');
-  const bleach = cardOf(els.shelf.innerHTML, 'bleach');
-  ok(bleach.includes('完結') && bleach.includes('全 686 話'), 'BLEACH 卡應含「完結」「全 686 話」：' + bleach.slice(0, 200));
-  const op = cardOf(els.shelf.innerHTML, 'one-piece');
-  ok(op.includes('連載中') && op.includes('最新 1180 話'), '航海王卡應含「連載中」「最新 1180 話」：' + op.slice(0, 200));
-});
-await test('timeless：18 張書卡、標示未完結、連結帶 src=classics', async () => {
-  const els = await render('timeless', '');
-  ok(cardCount(els.fixedList.innerHTML) === 18, 'book-card 數量=' + cardCount(els.fixedList.innerHTML));
-  ok(els.fixedList.innerHTML.includes('未完結'), '缺少「未完結」');
-  ok(els.fixedList.innerHTML.includes('src=classics'), '缺少 src=classics');
-});
-await test('essentials：書卡標示完結與全話數', async () => {
-  const els = await render('essentials', '');
-  const fma = cardOf(els.fixedList.innerHTML, 'fullmetal-alchemist');
-  ok(fma.includes('class="book-card"') && fma.includes('完結') && fma.includes('全 108 話'), '鋼之鍊金術師卡應含「完結」「全 108 話」：' + fma.slice(0, 200));
-});
-await test('書卡文字一律經過 esc()：app.js 裡組 book-card 的地方不可直接拼 m.title / m.author', () => {
-  const block = appSrc.match(/function cardHTML[\s\S]*?\n  }\n/);
-  ok(block, 'app.js 要有 function cardHTML(...) 集中產生書卡（首頁與固定收藏共用）');
-  ok(!/\+\s*m\.(title|author|synopsis)\b/.test(block[0]), 'cardHTML 內有未經 esc() 的欄位');
 });
 
 console.log(failed ? `\n${failed} FAIL` : '\nALL PASS');
