@@ -7,7 +7,7 @@
 <title>書庫｜全部漫畫搜尋與篩選</title>
 <meta name="description" content="書庫收錄本站全部漫畫，可搜尋書名、作者，按類型與完結狀態篩選。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2386b89a'/%3E%3Crect x='9' y='7' width='14' height='18' rx='2' fill='%2319191c'/%3E%3Crect x='9' y='7' width='3' height='18' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=bfd7f431">
+<link rel="stylesheet" href="assets/css/shelf.css?v=ac42e5f5">
 </head>
 <body data-page="library">
 <header class="site-header">
@@ -19,29 +19,34 @@
     <a href="timeless.html" data-nav="timeless">有生之年</a>
     <a href="index.html#globalList" data-nav="global">全球榜</a>
   </nav>
-  <form class="site-search" action="library.html" role="search">
-    <label class="visually-hidden" for="siteSearch">搜尋漫畫</label>
-    <input type="search" name="q" id="siteSearch" placeholder="搜尋書名、作者…" aria-label="搜尋漫畫">
-  </form>
   <span class="date-badge" id="dateBadge">載入中…</span>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>書庫</h1>
-    <p class="lede">每日書池、必讀經典、有生之年一次攤開。搜尋書名、作者，或按類型與完結狀態篩選。</p>
-  </section>
-
-  <section class="rank-section">
-    <h2>全部書籍</h2>
-    <label class="visually-hidden" for="libSearch">搜尋書庫</label>
-    <input type="search" id="libSearch" placeholder="搜尋書名、作者…" aria-label="搜尋書庫">
-    <div class="chips" id="libChips" role="group" aria-label="類型篩選"></div>
-    <div class="chips" id="libStatus" role="group" aria-label="完結狀態篩選"></div>
-    <p class="rank-note" id="libCount" aria-live="polite"></p>
-    <ol class="book-wall" id="libList"></ol>
-  </section>
+  <div class="bookcase">
+    <div class="crown">
+      <div class="crown-side title">
+        <h1>書庫</h1>
+        <p class="rank-note">全站的書都在這一櫃，可以搜尋，也可以按類型與完結狀態找。</p>
+      </div>
+      <div class="crown-side">
+        <form class="site-search" action="library.html" role="search">
+          <label class="visually-hidden" for="libSearch">搜尋書庫</label>
+          <input type="search" name="q" id="libSearch" placeholder="搜尋書名、作者…">
+        </form>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <div class="chips" id="libStatus" role="group" aria-label="完結狀態篩選"></div>
+      <p class="lib-count" id="libCount" aria-live="polite"></p>
+      <div class="chips" id="libChips" role="group" aria-label="類型篩選"></div>
+    </div>
+    <div id="libList"></div>
+    <div class="case-foot" aria-hidden="true"></div>
+  </div>
 </main>
+
+<div id="bookCard"></div>
 
 <footer class="site-footer">
   <p>資料為介紹用途，劇情為摘要文字。本頁為劇情介紹，非漫畫原文，支持正版。</p>
@@ -50,7 +55,7 @@
 <script src="assets/js/ranking.js?v=19c36817"></script>
 <script src="assets/js/library.js?v=f5726b8f"></script>
 <script src="assets/js/shelf-data.js?v=03614467"></script>
-<script src="assets/js/shelf.js?v=7118cf91"></script>
-<script src="assets/js/app.js?v=b184b29d"></script>
+<script src="assets/js/shelf.js?v=b4f784b0"></script>
+<script src="assets/js/app.js?v=b8fa5749"></script>
 </body>
 </html>

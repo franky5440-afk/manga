@@ -7,7 +7,7 @@
 <title>必讀經典｜有完整結局的名作精選</title>
 <meta name="description" content="精選有完整結局的熱門漫畫，每本收錄開場 5 話與結局前 5 話大綱，一次補完經典。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2386b89a'/%3E%3Crect x='9' y='7' width='14' height='18' rx='2' fill='%2319191c'/%3E%3Crect x='9' y='7' width='3' height='18' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=bfd7f431">
+<link rel="stylesheet" href="assets/css/shelf.css?v=ac42e5f5">
 </head>
 <body data-page="essentials">
 <header class="site-header">
@@ -19,24 +19,29 @@
     <a href="timeless.html" data-nav="timeless">有生之年</a>
     <a href="index.html#globalList" data-nav="global">全球榜</a>
   </nav>
-  <form class="site-search" action="library.html" role="search">
-    <label class="visually-hidden" for="siteSearch">搜尋漫畫</label>
-    <input type="search" name="q" id="siteSearch" placeholder="搜尋書名、作者…" aria-label="搜尋漫畫">
-  </form>
   <span class="date-badge" id="dateBadge">載入中…</span>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>必讀經典</h1>
-    <p class="lede">已經畫下句點的名作。每本收錄開場 5 話與結局前 5 話，看得到起點也看得到終點。</p>
-  </section>
-
-  <section class="rank-section">
-    <h2>全部作品</h2>
-    <ol class="book-wall" id="fixedList"></ol>
-  </section>
+  <div class="bookcase">
+    <div class="crown">
+      <div class="crown-side title">
+        <h1>必讀經典</h1>
+        <p class="rank-note">已經畫下句點的名作。每本收錄開場 5 話與結局前 5 話，看得到起點也看得到終點。</p>
+      </div>
+      <div class="crown-side">
+        <form class="site-search" action="library.html" role="search">
+          <label class="visually-hidden" for="siteSearch">搜尋漫畫</label>
+          <input type="search" name="q" id="siteSearch" placeholder="搜尋書名、作者…">
+        </form>
+      </div>
+    </div>
+    <div id="fixedList"></div>
+    <div class="case-foot" aria-hidden="true"></div>
+  </div>
 </main>
+
+<div id="bookCard"></div>
 
 <footer class="site-footer">
   <p>資料為介紹用途，劇情為摘要文字。本頁順序固定，不隨排行變動。本頁為劇情介紹，非漫畫原文，支持正版。</p>
@@ -45,7 +50,7 @@
 <script src="assets/js/ranking.js?v=19c36817"></script>
 <script src="assets/js/library.js?v=f5726b8f"></script>
 <script src="assets/js/shelf-data.js?v=03614467"></script>
-<script src="assets/js/shelf.js?v=7118cf91"></script>
-<script src="assets/js/app.js?v=b184b29d"></script>
+<script src="assets/js/shelf.js?v=b4f784b0"></script>
+<script src="assets/js/app.js?v=b8fa5749"></script>
 </body>
 </html>

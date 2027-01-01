@@ -133,3 +133,29 @@ function shelfHome(sections, fit, art, props, seed) {
   for (var r = 0; r < flat.length; r += fit.bays) rows.push(flat.slice(r, r + fit.bays));
   return rows;
 }
+
+// 書庫、必讀經典、有生之年：整份書單依序排滿一面書櫃，一本都不能少。
+// minRows＝至少排幾層：書少的頁面攤開一點，多幾本露出封面。
+// shelfBay 放不下會停，所以每一格從上一格停下的地方接著排；排到最後還有剩就多給一層重來。
+// 回傳 [[{ offset, items, props }…]…]，offset＝這一格第一本在書單裡的位置
+function shelfWall(books, fit, art, props, seed, minRows) {
+  var width = shelfInner(fit.kind);
+  var need = Math.max(1, Math.ceil(books.length / shelfPerBay(width)), (minRows || 0) * fit.bays);
+  // 超過一層就把每層都排滿；一層以內靠左排緊，右邊空著的格子只放擺設
+  var used = need > fit.bays ? Math.ceil(need / fit.bays) * fit.bays : need;
+  for (;; used = Math.ceil((used + 1) / fit.bays) * fit.bays) {
+    var flat = [], from = 0;
+    for (var b = 0; b < used; b++) {
+      var bay = shelfBay(books.slice(from, from + Math.ceil((books.length - from) / (used - b))), {
+        width: width, art: art, seed: seed, props: flat.length % 2 ? props.slice().reverse() : props
+      });
+      flat.push({ offset: from, items: bay.items, props: bay.props });
+      from += bay.count;
+    }
+    if (from >= books.length) break;
+  }
+  while (flat.length % fit.bays) flat.push({ offset: from, items: [], props: shelfBay([], { width: width, art: art, seed: seed, props: props }).props });
+  var rows = [];
+  for (var r = 0; r < flat.length; r += fit.bays) rows.push(flat.slice(r, r + fit.bays));
+  return rows;
+}

@@ -1,4 +1,4 @@
-// app.js — 各頁 render + 3D 書本封面（名次只用 ranking.js 讀到的榜）
+// app.js — 各頁 render＋書櫃的畫面與操作（名次只用 ranking.js 讀到的榜，位置只用 shelf.js 算好的）
 (function () {
   var page = document.body.getAttribute('data-page');
 
@@ -10,35 +10,9 @@
   function qs(name) {
     return new URLSearchParams(location.search).get(name);
   }
-  // 書本物件：封面圖載入失敗就拿掉 img，露出直排書名的佔位封面
-  function coverHTML(m, size) {
-    var color = m.color || '#3b4a6b';
-    var img = m.cover
-      ? '<img src="' + esc(m.cover) + '" alt="' + esc(m.title) + '封面" loading="lazy" onerror="this.parentNode.classList.add(\'no-img\');this.remove()">' +
-        '<span class="cover-band"><b>' + esc(m.title) + '</b><small>' + esc(m.author) + '</small></span>'
-      : '';
-    return '<span class="book-obj ' + size + '" data-title="' + esc(m.title) + '" style="--c:' + color + '">' +
-      '<span class="book-face' + (m.cover ? '' : ' no-img') + '">' + img +
-      '<span class="cover-ph" aria-hidden="true"><b>' + esc(m.title) + '</b><small>' + esc(m.author) + '</small></span>' +
-      '</span></span>';
-  }
-  // 正面書卡：首頁書架與兩個固定收藏共用。狀態依來源決定——
-  // 書池看 m.ended（完結／連載中）、必讀經典一律完結、有生之年一律未完結；
-  // 話數取該書最大話號，完結寫「全 N 話」其餘寫「最新 N 話」
-  function cardHTML(m, href, mode) {
-    var status = mode === 'essentials' ? '完結' : (mode === 'classics' ? '未完結' : (m.ended === true ? '完結' : '連載中'));
-    var nums = m.chapters.map(function (c) { return c.num; });
-    var max = Math.max.apply(null, nums);
-    var count = status === '完結' ? '全 ' + max + ' 話' : '最新 ' + max + ' 話';
-    var genre = (m.genre || []).map(esc).join('・');
-    return '<a class="book-card" href="' + esc(href) + '" style="--c:' + esc(m.color || '#3b4a6b') + '">' +
-      '<span class="bc-top"><span class="bc-status' + (status === '完結' ? ' end' : '') + '">' + esc(status) + '</span>' +
-      '<span class="bc-num">' + esc(count) + '</span></span>' +
-      '<span class="bc-title">' + esc(m.title) + '</span>' +
-      '<span class="bc-foot"><span class="bc-author">' + esc(m.author) + '</span><span class="bc-genre">' + genre + '</span></span></a>';
-  }
-  function errBox(msg) {
-    return '<div class="error"><p>' + esc(msg) + '</p><p><a class="btn" href="index.html">回到首頁</a></p></div>';
+  // 出錯或找不到時的紙條。action 是已經組好的按鈕 HTML，不給就是回首頁
+  function errBox(msg, action) {
+    return '<div class="error"><p>' + esc(msg) + '</p><p>' + (action || '<a class="btn" href="index.html">回到首頁</a>') + '</p></div>';
   }
 
   // 兩個固定收藏分頁（有生之年／必讀經典）共用同一套詳情與章節邏輯，
@@ -92,10 +66,14 @@
   function showLoadError() {
     MAIN_BOX[page].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.innerHTML = errBox('資料載入失敗，請稍後重新整理。');
+      if (el) el.innerHTML = onShelf(errBox('資料載入失敗，請稍後重新整理。', '<a class="btn" href="">重新整理</a>'));
     });
+    document.body.setAttribute('data-state', 'error');
     ['dateBadge', 'crumbTitle', 'crumbBook'].forEach(function (id) { setText(id, '載入失敗'); });
   }
+
+  // 資料還沒到就先量好書櫃大小，頁首才不會先撐高再縮回去
+  if (document.querySelector('.bookcase')) fitCase();
 
   Promise.all([loadJSON('data/manga.json'), loadJSON(FIXED.classics.file), loadJSON('data/ranking.json'), loadJSON(FIXED.essentials.file)]).then(function (res) {
     var sets = { manga: res[0], classics: res[1], essentials: res[3] };
@@ -115,7 +93,7 @@
 
     if (page === 'index') renderIndex(chart, sets);
     else if (page === 'essentials') renderFixed(essentialsList(sets.essentials, sets.manga), 'essentials');
-    else if (page === 'timeless') renderFixed(sets.classics, 'classics');
+    else if (page === 'timeless') renderFixed(books.filter(function (b) { return b.src === 'classics'; }), 'classics');
     else if (page === 'library') renderLibrary(books);
     else if (page === 'manga') renderManga(sets, chart);
     else if (page === 'chapter') renderChapter(sets);
@@ -145,6 +123,7 @@
   var sizes = {};
   Object.keys(ART.books).forEach(function (k) { sizes[k] = ART.books[k]; });
   Object.keys(ART.props).forEach(function (k) { if (k.indexOf('blank-') === 0) sizes[k] = { spine: ART.props[k] }; });
+  var loaded = {};          // 載過的書圖；搜尋時整櫃重畫，載過的直接出現、不閃一下
   var cards = [];           // 說明卡的內容，a.book 的 data-k 指到這裡
 
   function artURL(name) { return 'assets/shelf/' + name + '.webp?v=' + ART.v; }
@@ -178,11 +157,11 @@
       (it.rot ? ';transform-origin:' + px(size.ax) + ' ' + px(size.ay) + ';transform:rotate(' + it.rot + 'deg)' : '');
     var src = drawn ? artURL('books/' + it.id + '-' + it.kind) : plain ? artURL(it.id) : plainURL(info.id, size.adv > 52);
     cards.push(info);
-    return '<a class="book ' + it.kind + (drawn ? '' : ' plain') + '" data-k="' + (cards.length - 1) + '"' +
+    return '<a class="book ' + it.kind + (drawn ? '' : ' plain') + (loaded[src] ? ' ok' : '') + '" data-k="' + (cards.length - 1) + '"' +
       (info.id ? ' data-id="' + esc(info.id) + '"' : '') + (info.status ? ' data-status="' + esc(info.status) + '"' : '') +
       (info.href ? ' href="' + esc(info.href) + '"' : '') + (info.external ? ' target="_blank" rel="noopener"' : '') +
       ' data-x="' + Math.round(x) + '" aria-label="' + esc(info.label) + '" style="' + style + '">' +
-      '<span class="bk"><img alt="" data-src="' + esc(src) + '"><span class="bt" aria-hidden="true">' + esc(info.title) + '</span></span></a>';
+      '<span class="bk"><img alt="" ' + (loaded[src] ? 'src' : 'data-src') + '="' + esc(src) + '"><span class="bt" aria-hidden="true">' + esc(info.title) + '</span></span></a>';
   }
   function propHTML(p, x) {
     var a = ART.props[p.name];
@@ -280,25 +259,53 @@
       (hasPrev ? '<span class="hang" style="left:' + px(x + w / 2) + ';top:' + px(SHELF.floor + 23) + '">' + diffHTML(r.diff) + '</span>' : '') + '</li>';
   }
 
-  // 書櫃放進頁面：量寬度、定放大倍率，格數變了才重排
+  // 量寬度、定放大倍率。瀏覽器拍整頁或縮到最小時會短暫變成 1 px，不要為它重排
+  var fit;
+  function fitCase() {
+    var root = document.documentElement;
+    if (root.clientWidth < 200) return;
+    fit = shelfFit(root.clientWidth);
+    root.style.setProperty('--u', fit.unit + 'px');
+    root.setAttribute('data-case', fit.kind);
+  }
+  // 書櫃放進頁面：換寬度時格數變了才重排。回傳的函式給搜尋、篩選用，書單變了就重畫
   function mountCase(paint) {
-    var root = document.documentElement, shape = '';
-    function fitAll() {
-      if (root.clientWidth < 200) return;      // 瀏覽器拍整頁或縮到最小時會短暫變成 1 px，不要為它重排
-      var fit = shelfFit(root.clientWidth);
-      root.style.setProperty('--u', fit.unit + 'px');
-      root.setAttribute('data-case', fit.kind);
-      if (shape === fit.kind + fit.bays) return;
-      shape = fit.kind + fit.bays;
+    var shape = '';
+    function draw() {
+      if (!fit) return;
       closeCard();
       paint(fit);
       watchImages();
+    }
+    function fitAll() {
+      fitCase();
+      if (!fit || shape === fit.kind + fit.bays) return;
+      shape = fit.kind + fit.bays;
+      draw();
     }
     fitAll();
     // 排完書可能多出直向捲軸、寬度變窄，再量一次
     fitAll();
     window.addEventListener('resize', function () { closeCard(); fitAll(); });
+    return draw;
   }
+
+  // 一整面書櫃的 HTML（書庫、必讀經典、有生之年）。infos＝每本書的說明卡內容，順序就是排書的順序
+  function wallHTML(infos, name, seed, minRows) {
+    cards = [];
+    var bayW = SHELF[fit.kind].bay, inset = SHELF[fit.kind].post / 2 + 3;
+    return shelfWall(infos, fit, sizes, PROPS, seed, minRows).map(function (row, n) {
+      var lis = '', props = '';
+      row.forEach(function (bay, b) {
+        var left = b * bayW + inset;
+        lis += bay.items.map(function (it) { return '<li>' + bookHTML(infos[bay.offset + it.index], it, left + it.x) + '</li>'; }).join('');
+        props += bay.props.map(function (p) { return propHTML(p, left); }).join('');
+      });
+      return '<div class="shelf-row r' + (n ? 2 + n % 2 : 1) + '"><ol start="' + (row[0].offset + 1) + '" aria-label="' + esc(name) + '，第 ' + (n + 1) + ' 層">' + lis + '</ol>' + props + '</div>';
+    }).join('');
+  }
+  // 空的一層書架，中間放一張紙條（載入失敗、找不到）
+  function onShelf(html) { return '<div class="shelf-note">' + html + '</div>'; }
 
   // 圖等那一層快捲到了才載
   var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
@@ -309,6 +316,7 @@
     });
   }, { rootMargin: '250px 0px' }) : null;
   function watchImages() {
+    if (seen) seen.disconnect();     // 重畫前的那些層已經不在頁面上了
     Array.prototype.forEach.call(document.querySelectorAll('.shelf-row'), function (row) {
       if (seen) seen.observe(row); else loadImages(row);
     });
@@ -317,7 +325,7 @@
     Array.prototype.forEach.call(row.querySelectorAll('img[data-src]'), function (img) {
       var a = img.closest('a.book');
       // 缺圖：換成素面書加文字書名；連素面書都沒有就只剩底色，書還是在
-      if (a) img.onload = function () { a.classList.add('ok'); };
+      if (a) img.onload = function () { a.classList.add('ok'); if (!a.classList.contains('plain')) loaded[img.getAttribute('src')] = true; };
       if (a) img.onerror = function () {
         if (a.classList.contains('plain')) { a.classList.add('bare'); img.remove(); return; }
         a.classList.add('plain');
@@ -478,17 +486,21 @@
     if (location.hash === '#globalList') list.scrollIntoView({ behavior: 'instant' });
   }
 
-  // 固定收藏分頁：不看排行，按 fixedRank 排成一面書牆。
-  // 必讀經典頁多併入書池的完結書（接在固定收藏後面，連結不帶 src、不顯示名次）
+  // 固定收藏分頁：不看排行，照固定名次排成一面書櫃，名次寫在說明卡與 aria-label，不掛名次牌。
+  // 必讀經典多併入書池的完結書：接在後面、沒有名次，連結帶 from 才回得來
   function renderFixed(books, key) {
-    document.getElementById('fixedList').innerHTML = books.slice().sort(function (a, b) {
+    var name = FIXED[key].text;
+    var infos = books.slice().sort(function (a, b) {
       return (a.fixedRank || 9999) - (b.fixedRank || 9999);
-    }).map(function (m, i) {
-      var inPool = m.src === 'manga';
-      var href = inPool ? bookHref(m) + '&from=essentials' : 'manga.html?id=' + m.id + '&src=' + key;
-      return '<li style="--i:' + i + '"><span class="fixed-rank">' + (inPool ? '' : '<span class="rank">' + m.fixedRank + '</span>') + '</span>' +
-        cardHTML(m, href, key) + '</li>';
-    }).join('');
+    }).map(function (m) {
+      if (m.src !== 'manga') return bookInfo(m, [name + '第 ' + m.fixedRank + ' 名']);
+      var info = bookInfo(m);
+      info.href += '&from=essentials';
+      return info;
+    });
+    mountCase(function () {
+      document.getElementById('fixedList').innerHTML = wallHTML(infos, name, todaySeed(), 2);
+    });
   }
 
   // 書庫頁：三檔合併，搜尋 → 類型／完結篩選。合併與排序全交給 library.js，這裡只做 DOM 與事件
@@ -501,34 +513,36 @@
     var state = { q: qs('q') || '', genre: '全部', status: /^(ended|ongoing)$/.test(qs('status')) ? qs('status') : 'all' };
     if (searchEl) searchEl.value = state.q;
 
-    // 狀態依來源：書池看 ended、必讀經典一律完結、有生之年一律未完結
-    function libMode(b) {
-      return b.src === 'essentials' ? 'essentials' : (b.src === 'classics' ? 'classics' : 'pool');
+    function chip(attr, value, text) { return '<button type="button" class="chip" ' + attr + '="' + esc(value) + '">' + esc(text) + '</button>'; }
+    chipsEl.innerHTML = ['全部'].concat(genreCounts(all).map(function (c) { return c.genre; })).map(function (g) { return chip('data-g', g, g === '全部' ? '全部類型' : g); }).join('');
+    statusEl.innerHTML = [['all', '全部'], ['ended', '已完結'], ['ongoing', '未完結']].map(function (o) { return chip('data-s', o[0], o[1]); }).join('');
+    // 只改按下的狀態，不重畫按鈕，鍵盤焦點才不會掉
+    function markChips() {
+      [[chipsEl, 'data-g', state.genre], [statusEl, 'data-s', state.status]].forEach(function (c) {
+        Array.prototype.forEach.call(c[0].querySelectorAll('button'), function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute(c[1]) === c[2]));
+        });
+      });
     }
-    function renderControls() {
-      var genres = ['全部'].concat(genreCounts(all).map(function (c) { return c.genre; }));
-      chipsEl.innerHTML = genres.map(function (g) {
-        return '<button type="button" class="chip" data-g="' + esc(g) + '" aria-pressed="' + (g === state.genre) + '">' + esc(g) + '</button>';
-      }).join('');
-      var opts = [['all', '全部'], ['ended', '已完結'], ['ongoing', '未完結']];
-      statusEl.innerHTML = opts.map(function (o) {
-        return '<button type="button" class="chip" data-s="' + o[0] + '" aria-pressed="' + (o[0] === state.status) + '">' + o[1] + '</button>';
-      }).join('');
+
+    var hit = [], shown = null, draw = null;
+    function paintWall() {
+      if (hit.length) {
+        listEl.innerHTML = wallHTML(hit.map(function (b) { return bookInfo(b); }), '書庫', todaySeed());
+        return;
+      }
+      listEl.innerHTML = onShelf(errBox('找不到' + (state.q ? '與「' + state.q + '」相關的書' : '符合條件的書') + '，換個關鍵字，或把類型與完結條件放寬試試。',
+        '<button type="button" class="btn" id="libClear">看全部 ' + all.length + ' 本</button>'));
     }
     function paintList() {
-      var hit = filterBooks(searchBooks(all, state.q), { genre: state.genre, status: state.status });
-      if (hit.length) {
-        countEl.textContent = '共 ' + hit.length + ' 本';
-        listEl.innerHTML = hit.map(function (b, i) {
-          return '<li style="--i:' + i + '">' + cardHTML(b, bookHref(b), libMode(b)) + '</li>';
-        }).join('');
-      } else {
-        // textContent 不經 HTML 解析所以安全；進 innerHTML 的查詢字串一定要 esc()
-        countEl.textContent = state.q ? '找不到與「' + state.q + '」相關的書' : '找不到符合條件的書';
-        listEl.innerHTML = '<li><div class="error"><p>找不到' +
-          (state.q ? '與「' + esc(state.q) + '」相關的書' : '符合條件的書') +
-          '，換個關鍵字或篩選條件試試。</p></div></li>';
-      }
+      hit = filterBooks(searchBooks(all, state.q), { genre: state.genre, status: state.status });
+      countEl.textContent = hit.length ? '共 ' + hit.length + ' 本' : '找不到符合的書';
+      markChips();
+      // 多打一個字但結果一樣時不重畫；找不到時紙條上有關鍵字，一定要重畫
+      var key = hit.map(function (b) { return b.id; }).join();
+      if (key && key === shown) return;
+      shown = key;
+      if (draw) draw(); else draw = mountCase(paintWall);
     }
     // 網址只是方便分享與重整：Safari 限制短時間內的寫入次數、超過會丟例外，所以停筆才寫，失敗就算了
     var urlTimer = 0;
@@ -540,27 +554,36 @@
         } catch (e) { /* 搜尋結果已經畫好，不受影響 */ }
       }, 300);
     }
-    searchEl.addEventListener('input', function () {
+    function search() {
       state.q = searchEl.value;
       paintList();
       syncURL();
-    });
-    // 事件委派：重畫後按鈕換過一輪，監聽器留在容器上才不會掉
+    }
+    // 注音、拼音還沒選字時先不搜，不然書架會一直閃「找不到」
+    searchEl.addEventListener('input', function (e) { if (!e.isComposing) search(); });
+    searchEl.addEventListener('compositionend', search);
+    // 邊打邊找，按 Enter 不必重新載入頁面
+    searchEl.form.addEventListener('submit', function (e) { e.preventDefault(); });
     chipsEl.addEventListener('click', function (e) {
       var btn = e.target.closest('button');
       if (!btn) return;
       state.genre = btn.getAttribute('data-g');
-      renderControls();
       paintList();
     });
     statusEl.addEventListener('click', function (e) {
       var btn = e.target.closest('button');
       if (!btn) return;
       state.status = btn.getAttribute('data-s');
-      renderControls();
       paintList();
     });
-    renderControls();
+    listEl.addEventListener('click', function (e) {
+      if (!e.target.closest('#libClear')) return;
+      state.genre = '全部';
+      state.status = 'all';
+      searchEl.value = '';
+      search();
+      statusEl.querySelector('button').focus({ preventScroll: true });
+    });
     paintList();
   }
 
@@ -578,8 +601,9 @@
     markNav(from.nav);
     if (!m) {
       document.getElementById('crumbTitle').textContent = '找不到';
-      detail.innerHTML = errBox('找不到這本漫畫，回到首頁看看今日榜單吧。');
+      detail.innerHTML = onShelf(errBox('找不到這本漫畫，到書庫找找看吧。', '<a class="btn" href="library.html">去書庫找書</a>'));
       chList.innerHTML = '';
+      document.body.setAttribute('data-state', 'error');
       return;
     }
     document.title = m.title + '｜' + (cfg ? cfg.text : '台漫榜');
@@ -591,21 +615,47 @@
       rankLine = chart ? '未進入金石堂漫畫月排行前 ' + chart.list.length + ' 部（' + chart.date + '）' : '榜單暫時讀不到';
     }
     document.getElementById('crumbTitle').textContent = m.title;
-    detail.innerHTML = '<div class="detail-top">' + coverHTML(m, 'big') +
-      '<div><h1>' + esc(m.title) + '</h1>' +
+    detail.innerHTML = stageHTML(m) +
+      '<div class="book-sheet"><h1>' + esc(m.title) + '</h1>' +
       '<p class="meta">' + esc(m.author) + ' · ' + m.genre.map(esc).join(' / ') + '</p>' +
-      '<p class="meta rankline">' + esc(rankLine) + '</p>' +
+      '<p class="meta rankline">' + esc(rankLine).replace(/\d{4}-\d\d-\d\d/g, '<span class="nowrap">$&</span>') + '</p>' +
       '<p class="synopsis">' + esc(m.synopsis) + '</p>' +
       (m.status ? '<p class="synopsis status"><b>作品現況</b>' + esc(m.status) + '</p>' : '') +
-      '</div></div>';
+      '</div>';
+    bindStage(m);
     var chs = m.chapters.slice().sort(function (a, b) { return a.num - b.num; });
     chList.innerHTML = chs.map(function (c, i) {
       var prev = i ? chs[i - 1].num : c.num - 1;
       var gap = c.num - prev > 1
-        ? '<li class="ch-gap">中間第 ' + (prev + 1) + ' 到 ' + (c.num - 1) + ' 話未收錄</li>' : '';
+        ? '<li class="ch-gap">中間第 ' + (prev + 1) + (c.num - prev > 2 ? ' 到 ' + (c.num - 1) : '') + ' 話未收錄</li>' : '';
       return gap + '<li><a href="chapter.html?id=' + esc(m.id) + '&ch=' + c.num + from.suffix + '">' +
-        '<span class="ch-num">第 ' + c.num + ' 話</span><span class="ch-title">' + esc(c.title) + '</span></a></li>';
+        '<span class="ch-num">第 ' + c.num + ' 話</span><span class="ch-title">' + esc(c.title) + '</span>' +
+        (c.plot ? '' : '<span class="ch-todo">劇情查證中</span>') + '</a></li>';
     }).join('');
+  }
+
+  // 詳情頁的場景：沙漏、立著的書、燭台站在同一層書架上。位置是格 px，放大倍率由 CSS 的 #detail 決定
+  function stageHTML(m) {
+    var pull = ART.books[m.id] && ART.books[m.id].pull;
+    var wide = pull ? Math.max(0, pull[0] - 125) / 2 : 0;      // 厚的書往兩邊讓開，不壓到燭台
+    function prop(name, x) {
+      var a = ART.props[name];
+      return '<img class="prop-img" alt="" src="' + esc(artURL(name)) + '" style="' + box(x - a[2], SHELF.floor - 4 - a[3], a[0], a[1]) + '">';
+    }
+    return '<div class="stage" aria-hidden="true">' + prop('hourglass', -wide) + prop('candle', 206 + wide) +
+      (pull ? '<img class="stand" alt="" src="' + esc(artURL('books/' + m.id + '-pull')) + '" style="' + box(78 - wide, SHELF.floor - 2 - pull[3], pull[0], pull[1]) + '">' : plainStand(m)) + '</div>';
+  }
+  // 還沒算圖或圖讀不到：素面書加文字書名
+  function plainStand(m) {
+    var a = ART.props['blank-aw'];
+    return '<span class="stand plain" style="' + box(108, SHELF.floor - 2 - a[3], a[0], a[1]) + ';--fs:' + px(titleSize(m.title, a[4], a[5])) + '">' +
+      '<img alt="" src="' + esc(plainURL(m.id, true)) + '"><span class="bt">' + esc(m.title) + '</span></span>';
+  }
+  function bindStage(m) {
+    var img = document.querySelector('img.stand');
+    if (!img) return;
+    function swap() { img.outerHTML = plainStand(m); }
+    if (img.complete && !img.naturalWidth) swap(); else img.onerror = swap;
   }
 
   // 章節頁（帶 src 時讀固定收藏，連結帶回來源）
@@ -621,40 +671,40 @@
     var nav = document.getElementById('chNav');
     var ch = parseInt(qs('ch'), 10);
     if (!m || !ch) {
-      box.innerHTML = errBox('找不到這一話，回到首頁或章節列表吧。');
-      nav.innerHTML = '<a class="btn" href="index.html">回到首頁</a>';
+      box.innerHTML = onShelf(errBox('找不到這一話，到書庫找找看吧。', '<a class="btn" href="library.html">去書庫找書</a>'));
+      ['crumbBook', 'crumbCh'].forEach(function (id) { setText(id, '找不到'); });
+      document.body.setAttribute('data-state', 'error');
       return;
     }
-    var c = m.chapters.find(function (x) { return x.num === ch; });
-    if (!c) {
-      document.getElementById('crumbBook').textContent = m.title;
-      document.getElementById('crumbBook').href = 'manga.html?id=' + encodeURIComponent(m.id) + suffix;
-      box.innerHTML = errBox('沒有第 ' + ch + ' 話。');
-      nav.innerHTML = '<a class="btn" href="manga.html?id=' + esc(m.id) + suffix + '">回章節列表</a>';
-      return;
-    }
-    document.title = '第 ' + c.num + ' 話 ' + c.title + '｜' + m.title;
     var cb = document.getElementById('crumbBook');
     cb.textContent = m.title;
     cb.href = 'manga.html?id=' + encodeURIComponent(m.id) + suffix;
-    document.getElementById('crumbCh').textContent = '第 ' + c.num + ' 話';
-    box.innerHTML = '<p class="book-label">' + esc(m.title) + '</p>' +
-      '<h1><span class="ch-num">第 ' + c.num + ' 話</span>' + esc(c.title) + '</h1>' +
-      '<p class="plot">' + esc(c.plot || '這一話的劇情還在查證，先不提供摘要。') + '</p>' +
-      '<p class="disclaimer">本頁為劇情介紹，非漫畫原文，支持正版。</p>';
+    document.getElementById('crumbCh').textContent = '第 ' + ch + ' 話';
     var nums = m.chapters.map(function (x) { return x.num; }).sort(function (a, b) { return a - b; });
-    var i = nums.indexOf(ch);
-    var prev = i > 0 ? nums[i - 1] : null;
-    var next = i < nums.length - 1 ? nums[i + 1] : null;
+    var before = nums.filter(function (n) { return n < ch; });
+    var prev = before.length ? before[before.length - 1] : null;
+    var next = nums.filter(function (n) { return n > ch; })[0] || null;
     // 收錄的話號中間有斷，寫「下一話」會讓人以為是接著的劇情
     function step(num, word) {
       if (num === null) return '<span class="btn off">' + word + '</span>';
       var text = Math.abs(num - ch) === 1 ? word : '跳到第 ' + num + ' 話';
       return '<a class="btn" href="chapter.html?id=' + esc(m.id) + '&ch=' + num + suffix + '">' + text + '</a>';
     }
-    nav.innerHTML = step(prev, '上一話') +
-      '<a class="btn ghost" href="manga.html?id=' + esc(m.id) + suffix + '">章節列表</a>' +
-      step(next, '下一話');
+    var toBook = 'href="manga.html?id=' + esc(m.id) + suffix + '">';
+    var c = m.chapters.find(function (x) { return x.num === ch; });
+    nav.innerHTML = step(prev, '上一話') + (c ? '<a class="btn ghost" ' + toBook + '章節列表</a>' : '') + step(next, '下一話');
+    if (!c) {
+      document.title = '第 ' + ch + ' 話未收錄｜' + m.title;
+      box.innerHTML = onShelf(errBox('《' + m.title + '》的第 ' + ch + ' 話本站沒有收錄。', '<a class="btn" ' + toBook + '看收錄了哪幾話</a>'));
+      document.body.setAttribute('data-state', 'error');
+      return;
+    }
+    document.title = '第 ' + c.num + ' 話 ' + c.title + '｜' + m.title;
+    if (!c.plot) box.className = 'no-plot';
+    box.innerHTML = '<p class="book-label">' + esc(m.title) + '</p>' +
+      '<h1><span class="ch-num">第 ' + c.num + ' 話</span>' + esc(c.title) + '</h1>' +
+      '<p class="plot">' + esc(c.plot || '這一話的劇情還在查證，先不提供摘要。') + '</p>' +
+      '<p class="disclaimer">本頁為劇情介紹，非漫畫原文，支持正版。</p>';
   }
 
   // 站內分頁亮起目前所在分頁（靜態 aria-current 為主，此為詳情/章節頁的補強）

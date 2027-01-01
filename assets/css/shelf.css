@@ -95,6 +95,8 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
 [data-case="desk"] .shelf-row.r3 { background-image: url("../shelf/desk-row3.webp"); }
 [data-case="desk"] .crown-side { padding: calc(var(--u) * 34) calc(var(--u) * 90) calc(var(--u) * 24); }
 [data-case="desk"] .crown-side:first-child { flex-direction: row; gap: calc(var(--u) * 26); }
+[data-case="desk"] .crown-side.title { flex-direction: column; gap: 0; }
+.crown-side.title .rank-note { max-width: 30em; }
 [data-case="desk"] .sign { margin: 0; flex: none; }
 .shelf-row ol { list-style: none; margin: 0; padding: 0; }
 .case-foot { height: calc(var(--u) * 26); background: linear-gradient(#5b3a22, #2e1b0e); border-top: 2px solid #a67f47; }
@@ -158,6 +160,28 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
 .shelf-tag small { margin-left: 8px; font-family: var(--font); font-size: max(11px, .8em); font-weight: 500; letter-spacing: 0; color: var(--paper-muted); }
 .shelf-tag small::after { content: " →"; }
 
+/* 空的一層書架，中間放一張紙條；高度跟著紙條長，木紋靠下對齊 */
+.shelf-note {
+  position: relative; min-height: calc(var(--u) * 242.62); display: grid; place-items: center; padding: 16px 20px calc(var(--u) * 34);
+  background: var(--wood) url("../shelf/phone-row2.webp") calc(var(--u) * -10.5) 100% / calc(var(--u) * 476) calc(var(--u) * 243) repeat;
+}
+[data-case="desk"] .shelf-note { background-image: url("../shelf/desk-row2.webp"); background-size: calc(var(--u) * 720) calc(var(--u) * 243); background-position-x: calc(var(--u) * -17); }
+
+/* ---------- 書庫的篩選 ---------- */
+.filter-bar {
+  position: relative; z-index: 3; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 16px; padding: 10px 24px;
+  background: linear-gradient(#4a301d, #35210f); border: solid #a67f47; border-width: 2px 0; box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#libChips { grid-column: 1 / -1; }
+.chip {
+  flex: none; min-width: 52px; height: 44px; padding: 0 14px; font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer;
+  background: #24150b; color: var(--ink); border: 1px solid #a67f47; border-radius: 4px;
+}
+.chip:hover { background: #4f331e; }
+.chip[aria-pressed="true"] { background: #f0dcae; color: var(--paper-ink); font-weight: 700; }
+.lib-count { margin: 0; font-size: 15px; line-height: 1.35; color: #fff3d6; font-variant-numeric: tabular-nums; }
+
 /* ---------- 說明卡 ---------- */
 #bookCard {
   position: absolute; z-index: 30; width: 270px; visibility: hidden; opacity: 0; pointer-events: none;
@@ -203,11 +227,78 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
 .g-syn.pending { color: var(--paper-muted); }
 .global-empty { grid-column: 1 / -1; }
 
-.error { margin: 24px auto; max-width: 30em; padding: 22px 26px; background: var(--paper-2); color: var(--paper-ink); border: 1px solid #b08d57; border-radius: 4px; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); }
-.btn { display: inline-block; min-height: 44px; padding: 0 22px; line-height: 44px; border-radius: 4px; background: #6b3f20; color: #fff3d6; text-decoration: none; font-weight: 700; }
+.error { max-width: 30em; padding: 20px 26px 22px; background: var(--paper-2); color: var(--paper-ink); border: 1px solid #b08d57; border-radius: 4px; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); overflow-wrap: anywhere; }
+.error p { margin: 0; text-wrap: pretty; }
+.error p + p { margin-top: 14px; }
+.btn { display: inline-block; min-height: 44px; padding: 0 22px; border: 0; border-radius: 4px; background: #6b3f20; color: #fff3d6; font: inherit; line-height: 44px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #82502c; }
+.btn.ghost { background: none; box-shadow: inset 0 0 0 1px #a67f47; color: var(--ink); }
+.btn.ghost:hover { background: #4f331e; }
+.btn.off { background: none; box-shadow: inset 0 0 0 1px #5c4330; color: #a98f6b; cursor: default; }
+
+/* ---------- 詳情頁、章節頁 ---------- */
+[data-page="library"] main { min-height: calc(100vh + 200px); } /* 搜到只剩一層時頁面變矮，捲動位置才不會被往上拉 */
+[data-page="manga"] main, [data-page="chapter"] main { position: relative; display: flex; flex-direction: column; }
+main > .site-search { position: absolute; top: 6px; right: 24px; width: 280px; }
+main > .site-search input { height: 36px; }
+.crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 48px; padding: 0 24px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.crumb a { padding: 11px 0; color: var(--ink); text-underline-offset: 3px; }
+/* 一格書櫃當場景：書站在左邊，右邊一張紙。紙比一層高時往上露出上一層的層板 */
+#detail {
+  --u: calc(100vw / 720); position: relative; display: grid; align-items: center; min-height: calc(var(--u) * 242.62);
+  padding: 20px calc(var(--u) * 40) 28px calc(var(--u) * 345);
+  background: var(--wood) url("../shelf/desk-row2.webp") calc(var(--u) * -17) 100% / calc(var(--u) * 720) calc(var(--u) * 243);
+  border: solid #a67f47; border-width: 2px 0;
+}
+.stage { position: absolute; left: calc(var(--u) * 28); bottom: 0; width: calc(var(--u) * 306); height: calc(var(--u) * 242.62); }
+.stage > * { position: absolute; }
+.stage img { filter: drop-shadow(calc(var(--u) * 4) calc(var(--u) * 3) calc(var(--u) * 5) rgba(0, 0, 0, .5)); }
+.stand.plain img { width: 100%; height: 100%; }
+.book-sheet { max-width: 800px; padding: 22px 28px 24px; background: var(--paper-2); color: var(--paper-ink); border: 1px solid #b08d57; border-radius: 4px; box-shadow: 0 10px 28px rgba(0, 0, 0, .55); }
+.book-sheet h1 { margin: 0 0 4px; font-family: var(--kai-any); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.3; text-wrap: balance; }
+.meta { margin: 0; font-size: 15px; line-height: 1.7; color: var(--paper-muted); }
+.rankline { color: var(--red); font-weight: 700; text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+.synopsis { margin: 12px 0 0; max-width: 42em; line-height: 1.8; }
+.synopsis.status { padding-top: 12px; border-top: 1px solid #cdb584; }
+.synopsis.status b { display: block; color: var(--red); }
+
+/* 章節列表：書的目錄頁 */
+.toc { width: min(1120px, 100% - 48px); margin: 28px auto 8px; padding: 24px 36px 28px; background: var(--paper-2); color: var(--paper-ink); border-radius: 4px; box-shadow: 0 2px 0 #cdb584, 0 4px 0 #a98c58, 0 10px 18px rgba(0, 0, 0, .4); }
+.toc h2 { margin: 0 0 10px; padding-bottom: 8px; font-size: 24px; line-height: 1.3; text-align: center; border-bottom: 3px double #b9503a; }
+.ch-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 48px; }
+.ch-list li { break-inside: avoid; }
+.ch-list a { display: flex; align-items: baseline; gap: 12px; min-height: 48px; padding: 10px 6px; text-decoration: none; border-bottom: 1px dotted #a98c58; }
+.ch-list a:hover { background: #efdfb8; }
+.ch-num { flex: none; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--red); }
+.ch-list .ch-num { min-width: 5.6em; }
+.ch-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ch-todo { flex: none; padding: 0 8px; font-size: 13px; color: var(--paper-muted); border: 1px solid #a98c58; border-radius: 3px; }
+.ch-gap { padding: 11px 6px; font-size: 14px; text-align: center; color: var(--paper-muted); }
+
+/* 閱讀頁：背景只有一個底色，一張紙，一行 35 個字以內 */
+#chapter {
+  width: min(100% - 32px, 35em + 96px); margin: 8px auto 0; padding: 36px 48px 32px; font-size: 18px;
+  background: var(--paper-2); color: var(--paper-ink); border-radius: 4px; box-shadow: 0 2px 0 #cdb584, 0 4px 0 #a98c58, 0 10px 18px rgba(0, 0, 0, .4);
+}
+.book-label { margin: 0; font-size: 15px; color: var(--paper-muted); }
+#chapter h1 { margin: 0 0 18px; padding-bottom: 14px; font-family: var(--kai-any); font-size: 28px; line-height: 1.4; border-bottom: 1px solid #cdb584; }
+#chapter h1 .ch-num { display: block; font-size: 18px; }
+.plot { margin: 0; line-height: 2; white-space: pre-line; }
+.disclaimer { margin: 28px 0 0; padding-top: 12px; font-size: 14px; color: var(--paper-muted); border-top: 1px solid #cdb584; }
+.no-plot .plot { text-wrap: balance; padding: 26px 20px; text-align: center; line-height: 1.8; background: #efdfb8; border: 1px dashed #a98c58; border-radius: 4px; }
+.ch-nav { display: flex; justify-content: center; gap: 12px; padding: 24px 16px 20px; }
+/* 找不到、載入失敗：整塊換成一層空書架 */
+[data-state="error"] #detail, [data-state="error"] #chapter { display: block; width: 100%; min-height: 0; margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; font-size: 16px; }
+[data-state="error"] .toc, [data-state="error"] .filter-bar { display: none; }
 .site-footer { padding: 20px 24px 36px; font-size: 13px; color: var(--muted); text-align: center; background: #2a1a10; }
 
+/* 程式還沒量好寬度之前，電腦版先照這個大小排 */
+@media (min-width: 1100px) { :root { --u: calc(100vw / 1440); } }
+@media (min-width: 1600px) { #detail { --u: calc(50vw / 720); padding-left: calc(50vw + var(--u) * 24); } .stage { left: calc(25vw - var(--u) * 153); } }
 @media (max-width: 1099px) {
+  main > .site-search { position: static; order: 9; width: min(100% - 32px, 420px); margin: 8px auto 12px; }
+  main > .site-search input { height: 44px; }
   .brand, .date-badge { display: none; }
   .site-header { justify-content: center; }
   .global-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -224,6 +315,24 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
   .crown h1 { margin: calc(var(--u) * 8) 0 1px; font-size: clamp(16px, 4.9vw, 24px); white-space: nowrap; }
   .sign { width: calc(var(--u) * 150); margin-bottom: 3px; }
   .rank-note { line-height: 1.4; }
+  .crown-side.title { padding: 0 calc(var(--u) * 84) calc(var(--u) * 8); }
+  /* 手機：書架在上，紙接在下面 */
+  .crumb { padding: 0 16px; }
+  #detail { --u: calc(100vw / 476); display: block; padding: calc(var(--u) * 243) 0 0; background-image: url("../shelf/phone-row2.webp"); background-position: calc(var(--u) * -10.5) 0; background-size: calc(var(--u) * 476) calc(var(--u) * 243); background-repeat: repeat-x; border-width: 2px 0 0; }
+  .stage { left: calc(50% - var(--u) * 153); top: 0; bottom: auto; }
+  .book-sheet { margin: 0 12px; padding: 18px 20px 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
+  .toc { width: calc(100% - 24px); margin-top: 16px; padding: 18px 16px 20px; }
+  .ch-list { columns: 1; }
+  .ch-list .ch-num { min-width: 4.9em; }
+  #chapter { width: calc(100% - 24px); padding: 22px 20px 20px; font-size: 17px; }
+  #chapter h1 { font-size: 24px; }
+  .ch-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px 12px 12px; }
+  .ch-nav .btn { padding: 0 8px; }
+  .ch-nav .ghost { grid-column: 1 / -1; order: 3; }
+  /* 類型有十幾個，手機排成一列左右滑，第一層書才不會被擠出畫面 */
+  .filter-bar { padding: 8px 12px; gap: 8px 12px; }
+  .lib-count { text-align: right; font-size: 14px; }
+  #libChips { flex-wrap: nowrap; margin: 0 -12px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
