@@ -16,6 +16,14 @@ def catalog():
     for f in ("manga", "essentials", "classics"):
         for b in json.load(open(os.path.join(ROOT, "data", f + ".json"), encoding="utf-8")):
             yield b
+    # 條漫照資料檔順序排在一起，又多半是奇幻：花紋從自己的類型裡挑，避開前兩本、優先挑用得少的。
+    # 只看前面的書，所以新書加在檔案最後面，舊書的花紋不會變
+    last, used = ["", ""], {}
+    for b in json.load(open(os.path.join(ROOT, "data", "webtoons.json"), encoding="utf-8")):
+        g = b["motif"] = min(b["genre"], key=lambda x: (x == last[1], x == last[0], used.get(x, 0)))
+        used[g] = used.get(g, 0) + 1
+        last = [last[1], g]
+        yield b
 
 
 k.reset()

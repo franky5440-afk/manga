@@ -1,6 +1,6 @@
 # 秘卷書閣的顏色、材質、燈光。字體路徑由環境變數 SHELF_FONTS 指到放字體的資料夾。
 import os
-FONT = os.path.join(os.environ.get("SHELF_FONTS", ""), "LXGWWenKaiTC-Bold.ttf")
+FONT = os.path.join(os.environ.get("SHELF_FONTS", ""), "ShelfKai-Bold.ttf")
 
 P = 2.45          # 一層的高度（板頂到板頂，鏡頭看到的是 P × 100 CSS px）
 WOOD = ("#24150c", "#4d301c", "#7a5032")

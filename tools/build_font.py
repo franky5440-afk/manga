@@ -1,7 +1,7 @@
 """把霞鶩文楷 TC 縮成只含網站介面用字的網頁字體 assets/fonts/shelf-kai.woff2。
 
 介面文字（HTML、app.js 裡的字串）改過才要重跑。需要 fonttools 與 brotli；字體來源見 assets/fonts/README.md。
-用法：python3 tools/build_font.py <LXGWWenKaiTC-Bold.ttf>
+用法：python3 tools/build_font.py <ShelfKai-Bold.ttf>（由 tools/patch_font.py 做出來）
 """
 import pathlib
 import re

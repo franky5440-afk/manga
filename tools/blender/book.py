@@ -87,6 +87,31 @@ def motif(genre, w, h, key):
             a.append([(cx + r * math.cos(t), cy + r * math.sin(t)), (cx + (r + .024) * math.cos(t), cy + (r + .024) * math.sin(t)),
                       (cx + (r2 + .024) * math.cos(t2), cy + (r2 + .024) * math.sin(t2)), (cx + r2 * math.cos(t2), cy + r2 * math.sin(t2))])
         b += [k.disc(w * R(f"o{i}", .1, .9), h * R(f"p{i}", .05, .7), w * .028) for i in range(6)]
+    elif genre == "武俠":                                      # 竹林與月
+        b.append(k.disc(cx, h * .58, w * .17))
+        for i in range(6):
+            u, t, y = w * (.06 + .165 * i), w * (.028 + .012 * (i % 3)), -h * R(f"n{i}", 0, .2)
+            while y < h:
+                a.append(k.rect(u, y, u + t, y + h * .2)); y += h * .212
+            for q in range(2):
+                v = h * R(f"l{i}{q}", .1, .7); s = 1 if (i + q) % 2 else -1
+                leaf = [(u, v), (u + s * w * .07, v - .005), (u + s * w * .15, v - h * .05), (u + s * w * .06, v - h * .035)]
+                a.append(leaf[::-1] if s > 0 else leaf)
+    elif genre == "校園":                                      # 教室窗格與時鐘
+        for i in range(5):
+            for j in range(7):
+                u, v, s = w * (.05 + .19 * i), h * (.03 + .14 * j), w * .15
+                if abs(u + s / 2 - w * .42) < w * .25 and abs(v + s / 2 - h * .38) < w * .25:
+                    continue
+                a += k.frame(u, v, u + s, v + s, .014) + [k.rect(u + s / 2 - .005, v, u + s / 2 + .005, v + s), k.rect(u, v + s / 2 - .005, u + s, v + s / 2 + .005)]
+        x, y = w * .42, h * .38
+        b += k.ring(x, y, w * .17, w * .2) + [k.rect(x - .012, y, x + .012, y + w * .13), k.rect(x, y - .012, x + w * .09, y + .012)]
+    elif genre == "恐怖":                                      # 往下滴的痕跡與一隻眼睛
+        for i in range(10):
+            u, t, v = w * (.03 + .1 * i), w * .032, h * R(f"d{i}", .42, .86)
+            a += [k.rect(u, v, u + t * 2, h), k.disc(u + t, v, t, 24)]
+        x, y, r = w * .42, h * .22, w * .2
+        b += k.ring(x, y - r * .6, r * 1.1, r * 1.17, 32, 148) + k.ring(x, y + r * .6, r * 1.1, r * 1.17, 212, 328) + [k.disc(x, y, r * .3)]
     else:                                                      # 直條
         for i in range(9):
             (a if i % 3 else b).append(k.rect(w * (.06 + .1 * i), 0, w * (.085 + .1 * i), h * (.3 + .36 * abs(math.sin(i * 1.7)))))
@@ -166,7 +191,7 @@ def build(b, kind="spine"):
     k.bend(at, R, w / 2, cy)
     # 封面（只有 face、pull 看得到）
     C = CV(d)
-    pa, pb, _ = motif((b.get("genre") or [""])[0], d, h, i)
+    pa, pb, _ = motif(b.get("motif") or (b.get("genre") or [""])[0], d, h, i)
     m0 = .07
     region = (m0, m0, d - m0 - .06, h - m0)
     k.flat(pa, C, acc_m, region, .003)
