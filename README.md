@@ -1,63 +1,37 @@
-# manga — 台灣前 10 大熱門漫畫榜
+# 台漫榜
 
-每日自動刷新排序的靜態漫畫介紹網站。點任一漫畫可看章節文字劇情。
+靜態漫畫介紹網站：看台灣書店最近熱賣什麼漫畫，點進去讀各話的劇情摘要。
 
-## 功能
+線上：<https://franky5440-afk.github.io/manga/>
 
-- 首頁 Top 10 榜單，每日（台灣時區）自動換序
-- 有生之年分頁（`timeless.html`）：網友票選最可能等不到結局的 18 部作品，
-  每本附「作品現況」說明停更原因與能否完結，並收錄最新 10 話大綱
-- 必讀經典分頁（`essentials.html`）：已有完整結局的名作，
-  每本收錄開場 5 話與結局前 5 話大綱
-- 漫畫詳情頁：簡介、作者、類型、章節列表
-- 章節頁：文字劇情 + 上一章 / 下一章導航
-- 無後端，離線可開，手機優先 RWD
+## 頁面
 
-## 快速開始
+| 頁面 | 內容 |
+|---|---|
+| `index.html` | 金石堂漫畫月排行前 10 部、書庫精選、AniList 全球榜 |
+| `library.html` | 全部的書，可搜尋、依類型與完結狀態篩選 |
+| `essentials.html` | 必讀經典：有完整結局的名作 |
+| `timeless.html` | 有生之年：長期停更或未完的作品，附作品現況 |
+| `manga.html?id=xxx` | 一本書的簡介與章節列表 |
+| `chapter.html?id=xxx&ch=N` | 一話的劇情摘要 |
+
+## 在本機開
 
 ```bash
-cd /home/lintzuyang/freebuff_project/manga
 python3 -m http.server 8000
 # 瀏覽器開 http://localhost:8000/
 ```
 
-> 直接雙擊 `index.html` 也能開，但建議用上面的 http.server，避免 fetch JSON 被瀏覽器擋掉。
+不需要安裝套件，也沒有建置步驟。直接雙擊 HTML 會讀不到資料，要用上面的方式開。
 
-## 目錄
+## 排行怎麼來的
 
-```
-index.html          首頁榜單
-timeless.html       有生之年（未完之作，固定排序）
-essentials.html     必讀經典（已完結名作，固定排序）
-manga.html          詳情頁 (?id=xxx，&src=classics|essentials 讀固定收藏)
-chapter.html        章節頁 (?id=xxx&ch=N，&src=classics|essentials 讀固定收藏)
-assets/css/style.css
-assets/js/app.js
-assets/js/ranking.js  每日排序邏輯
-data/manga.json       全部漫畫資料（唯一真相來源）
-data/classics.json    有生之年 18 本固定收藏（真相來源之二，fixedRank 排序）
-data/essentials.json  必讀經典固定收藏（真相來源之三，fixedRank 排序）
-```
+`tools/fetch_ranking.py` 每天由 GitHub Actions 跑一次，讀金石堂的公開月排行，合併同系列、排除限制級，
+寫進 `data/ranking.json`。名次是金石堂的，本站不自己排。完整規則見 `AGENTS.md` §5。
 
-## 每日排序怎麼算
+## 開發
 
-見 `spec.md §4`。簡單說：
-
-```
-今日分數 = baseScore + hash(id + YYYY-MM-DD) % 20 - 10
-```
-
-同一天內所有人看到的順序一致，換日自動變化，無需手動更新。
-
-## 資料維護
-
-- 加漫畫 / 加章節：只改 `data/manga.json`，照 `AGENTS.md §4` 格式
-- `id` 一旦上線不可改（URL 依賴）
-- 章節 `plot` 寫劇情摘要即可，不可貼漫畫原文，結尾加正版聲明
-
-## 開發規範
-
-詳見 `AGENTS.md` 與 `spec.md`。內容補完的進度看 `handoff/` 裡最新日期那一份。重點：
-
-- 不用框架、不引 CDN、不加搜尋留言會員
-- 繁體中文內容，2 空格縮排
+- 改過 `assets/` 底下的檔，跑 `python3 tools/stamp_assets.py` 更新版本參數
+- 檢查：`tools/check_*.mjs`、`tools/test_*`（清單見 `AGENTS.md` §8）
+- 程式、資料格式與內容規範：`AGENTS.md`；頁面規格：`spec.md`
+- `master` 一 push 就上線

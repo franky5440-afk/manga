@@ -1,12 +1,12 @@
 # AGENTS.md — manga 熱門漫畫網站
 
-> 工作目錄：`/home/lintzuyang/freebuff_project/manga`
+> 本檔的指令一律在本 repo 根目錄執行。
 > 回覆語言：一律繁體中文。程式碼、檔名、變數維持英文。
 
 ## 1. 專案目標
 
 建立一個靜態網站，展示台灣前 10 大熱門漫畫：
-- 首頁列出 10 本漫畫，每日刷新排序
+- 首頁列出金石堂漫畫月排行前 10 部，每天更新一次
 - 每本漫畫有獨立詳情頁，可瀏覽各章節文字劇情
 - 無後端，純前端 + JSON 資料檔即可跑
 
@@ -24,8 +24,8 @@
 ├── AGENTS.md
 ├── README.md
 ├── spec.md
-├── handoff/            # 交接文件，一天一檔：HANDOFF-YYYY-MM-DD.md（見 §3.1）
-├── index.html          # 首頁：Top 10 榜單（每日刷新）
+├── handoff/            # 交接文件：HANDOFF.md（只在本機，見 §3.1）；舊的 HANDOFF-日期.md 是歷史
+├── index.html          # 首頁：Top 10 榜單、書庫精選、全球榜
 ├── library.html        # 書庫：全部書＋搜尋／類型／完結篩選（spec.md §11）
 ├── timeless.html       # 有生之年分頁：長期停更／未完之作，固定 18 本
 ├── essentials.html     # 必讀經典分頁：已完結名作，固定收藏
@@ -46,14 +46,11 @@
 
 新增檔案時必須放在上述位置，不可自創目錄（除非更新本檔與 spec.md）。
 
-### 3.1 🔴 交接文件的檔名規則（一天一檔，不可無限加長）
+### 3.1 交接文件
 
-- 交接文件放 `handoff/`，檔名一律 **`HANDOFF-YYYY-MM-DD.md`**（日期為台灣時區）。
-- **不可持續在同一個檔案上追加**。要寫交接內容時先看今天日期：
-  - 當天已有檔 → 改那一份。
-  - **跨日了 → 複製成新日期的檔名再改，不要動舊檔**。舊檔保留當成歷史快照。
-- 接手時**讀 `handoff/` 裡日期最新的那一份**（`ls handoff/ | sort | tail -1`）。
-- 交接文件**只寫狀態、歷史、待辦**。規則一律寫進本檔或 `CLAUDE.md`，
+- 只寫 **`handoff/HANDOFF.md`** 這一份，隨時改寫成現況（做完的刪掉，不一直往下加）。它只在本機，已列入 `.gitignore`。
+- 舊的 `handoff/HANDOFF-YYYY-MM-DD.md` 是歷史紀錄，不再新增、也不要改。
+- 交接文件**只寫狀態與待辦**。規則一律寫進本檔或 `CLAUDE.md`，
   **同一條規則不可在兩處各有一套說法**；發現交接文件裡混進規則，就搬進來並在原處刪掉。
 
 ## 4. 資料規範
@@ -79,11 +76,13 @@
 
 - `id` 全小寫英文 + 連字號，不可重複，不可改（URL 依賴）
 - 每本至少 3 個章節，每章節 `plot` 為純文字，不放圖片
-- `wiki`（可選）：中文維基的正式條目名。只有在自動解析對不上時才需要手動指定
+- `aliases`（可選，三個書檔都能用）：這本書在金石堂的其他寫法，字串陣列。只有書名統一全半形、去掉空白標點後
+  仍對不上榜單時才加
+- `wiki`（舊欄位）：以前的維基瀏覽量榜在用，現在沒有程式讀它，新書不用填
 - `ended`（僅 `manga.json`，**必填布林**）：作品已完結＝`true`。完結的書會同時出現在必讀經典（spec.md §11.4）。
   新增書時必須查證後填寫，不可省略或用猜的
-- `baseScore` 0~100，僅作為 `ranking.json` 讀不到時的離線 fallback 基準分（僅 `manga.json` 用；
-  `classics.json` 與 `essentials.json` 改用 `fixedRank` 固定排序，不參與每日刷新）
+- `baseScore`（舊欄位，僅 `manga.json`）：以前亂數排序的基準分，現在沒有程式讀它，新書不用填。
+  `classics.json` 與 `essentials.json` 用 `fixedRank` 固定排序
 - `status`（僅 `classics.json`）：作品現況與停更原因，顯示為詳情頁簡介的第二段。
   內容須經查證，原因類敘述要標明是普遍說法或官方說明，不可寫成既定事實
 - **章節編排慣例**：`manga.json` 與 `essentials.json` 的每本固定 10 話，
@@ -91,16 +90,19 @@
   `classics.json` 因作品尚未完結，收錄的是連續的最新 10 話
 - 封面圖若缺檔，必須用 CSS 佔位色 + 書名首字，不可破圖
 
-## 5. 每日排行規則（2026-09-05 起改用真實資料）
+## 5. 排行規則（2027-01-01 起主榜改用金石堂）
 
-首頁有兩個榜，資料都來自官方公開 API，由 `tools/fetch_ranking.py` 產生 `data/ranking.json`：
+首頁有兩個榜，都由 `tools/fetch_ranking.py` 每天產生一次，寫進 `data/ranking.json`：
 
-**華文圈熱門**（本站書池內，取前 10）
-- 依據：中文維基百科**單日條目瀏覽量**（Wikimedia REST API，免金鑰）
-- 書名對照由 MediaWiki 的 `redirects=1` 自動解（航海王 → ONE PIECE），查不到會再用去空格版重試；
-  仍解不到的可在 `manga.json` 補 `wiki` 欄位手動指定條目名
-- 升降箭頭比對 `ranking.json` 上一次的名次，不是重算昨日排序
-- Wikimedia 資料延遲 1~2 天，畫面顯示的是**資料日期**而非今天，不可謊稱即時
+**主榜：金石堂漫畫月排行**（`tw`，取前 10 部）
+- 來源：`https://www.kingstone.com.tw/bestseller/best/book/rank/m/category/hhhh/`。
+  路徑順序是 `rank/m/category/hhhh`，反過來會拿到別的榜
+- 從第 1 名往下讀：同一部漫畫的不同集數與版本只留最前面那筆；商品頁「分級」是限制級、或沒標分級的都不收；
+  湊滿 10 部就停
+- 名次是金石堂的，**本站不自己排、不加權**。`rank` 是排除後的名次，`chartRank` 是原榜名次
+- 站內有的書（三個書檔都比對）連詳情頁；沒有的連金石堂商品頁，標「本站未收錄」
+- 升降用作品名跟上一份榜比；同一天重抓會保留原本的 `prevRank`
+- 首頁第一排書架放榜上站內有的書，不足 10 本用書池補，補的不標名次
 
 **全球熱門**（不限書池，純展示）
 - 依據：AniList `TRENDING_DESC`（GraphQL，免金鑰）
@@ -116,11 +118,11 @@
 - 🔴 `synopsis` 同樣受 §7 版權紅線約束：必須自行撰寫，**不可翻譯或複製原作官方簡介**
 
 **共同要求**
-- 排序邏輯集中在 `assets/js/ranking.js`，不可散落各頁（有生之年固定按 `fixedRank`，不經過它）
-- `ranking.json` 讀不到時必須退回本機 hash 排序（`baseScore + xfnv1a(id + seed) % 20 - 10`，
-  seed 為台灣時區當日 `YYYY-MM-DD`），確保離線直接開檔仍可運作，
-  且畫面要明講「非真實熱度」，不可讓使用者誤以為是真排行
-- **畫面上必須寫明排名依據與資料日期**（`#rankNote`），這是誠實性要求，不是可選裝飾
+- 任一來源抓不到、讀不出書或湊不滿 10 部：沿用上一份**連同舊日期**，並印 `::warning::`
+- 讀榜的邏輯集中在 `assets/js/ranking.js`，不可散落各頁
+- 🔴 `ranking.json` 讀不到時，畫面寫「榜單暫時讀不到」，書架照常放書但不顯示名次、升降。
+  **不可用程式排出一份假名次代替**
+- **畫面上必須寫明排名依據與資料日期**（`#rankNote`、`#globalNote`），這是誠實性要求，不是可選裝飾；不可自稱「即時」
 - 🔴 `data/ranking.json` 由腳本產生，**不可手動編輯**
 
 ## 6. 程式碼準則
@@ -128,6 +130,7 @@
 - KISS：只寫 spec.md 定的功能，不加留言、會員、後台（站內搜尋與書庫已於 2026-09-16 由 Frank 核定納入，見 spec.md §11）
 - 外科手術式修改：只碰必要的檔案，沿用既有命名與縮排（2 空格）
 - 註解只寫「為什麼」，不寫流水帳
+- 改過 `assets/` 底下的 JS／CSS，要跑 `python3 tools/stamp_assets.py` 更新 HTML 裡的 `?v=`，否則剛上線時瀏覽器會拿新 HTML 配舊 JS
 - 不引入外部 CDN（字體、框架皆不引入），離線可開。標題楷體只用系統字體堆疊，不可為了好看改接 Google Fonts 或自帶字型檔
 - 網站固定深色（spec.md §11.1），不要加回 `prefers-color-scheme` 亮色版
 - 所有文字內容為繁體中文
@@ -136,22 +139,23 @@
 
 - 章節 `plot` 必須是自行撰寫的劇情摘要/介紹文字，不可整篇複製漫畫原文或翻譯
 - 每章節結尾加一行：「本頁為劇情介紹，非漫畫原文，支持正版。」
-- 不爬蟲、不盜連官方或盜版站圖片，封面可用佔位色或自行繪製 SVG
-- 「不爬蟲」指的是不抓取網頁 HTML。**呼叫官方公開 API（Wikimedia、AniList）取得數據不在此限**，
-  但必須：① 帶可辨識的 User-Agent；② 在畫面上標明來源；③ 不轉存對方的圖片或全文
+- 不盜連官方或盜版站圖片，封面可用佔位色或自行繪製 SVG
+- **能讀的外部資料只有**：金石堂的公開榜單頁與商品頁的「分級」欄、AniList 公開 API。
+  🔴 不存對方的圖片與文案，不抓其他頁面、其他網站
+- 讀取時必須：① 帶可辨識的 User-Agent，不偽裝成瀏覽器；② 每次間隔至少 1 秒，只抓湊滿 10 部需要的商品頁；
+  ③ 在畫面上標明來源
 
 ## 8. 驗證標準（完工前必跑）
 
 1. `python3 -m http.server 8000` 能開首頁
-2. 首頁顯示 10 本，順序符合當日 `ranking.js` 計算結果
+2. 首頁顯示 10 本，榜單順序等於 `ranking.json` 的 `tw.list`
 3. 點任一本進 `manga.html?id=xxx` 章節列表正常
 4. 點任一章節進 `chapter.html?id=xxx&ch=N` 文字正常顯示
 5. 不存在的 id / ch 顯示友善錯誤頁，不白屏
 6. 手機寬度 360px 無橫向捲軸
-7. `python3 tools/fetch_ranking.py` 可跑完且不出現「維基查無條目」警告
-8. 把 `data/ranking.json` 暫時移走後重整首頁，仍顯示 10 本、不白屏，
-   且依據說明會切換成「離線模式…非真實熱度」
-9. 首頁華文圈榜的順序等於 `ranking.json` 的 `cjk.list` 順序
+7. `python3 tools/fetch_ranking.py` 可跑完，金石堂那段不出現 `::warning::`（全球榜在本機會 403，見 §13）
+8. 把 `data/ranking.json` 暫時移走後重整首頁，書架仍有書、不白屏，說明顯示「榜單暫時讀不到」，沒有任何名次
+9. `python3 tools/stamp_assets.py --check` 通過
 10. 契約測試全綠：`node tools/check_pages.mjs`、`node tools/check_ui.mjs`、`node tools/test_library.mjs`、`python3 tools/test_data_status.py`
     🔴 **測試檔是規格，不可為了讓它變綠而修改測試**；認為測試本身有矛盾就停下來回報
 
@@ -168,38 +172,10 @@
 
 本節是章節內容的**唯一規則來源**。工作包只需引用本節，不要另抄一份。
 
-### 10.1 選書：先驗維基條目，再談其他
+### 10.1 選書
 
-華文圈榜的名次 ＝ 該書**中文維基條目的單日瀏覽量**，條目對不上就永遠抓到 0。
-**派工前一律實測，不可憑書名猜**：
-
-```bash
-python3 - <<'PY'
-import sys, datetime
-sys.path.insert(0, 'tools')
-from fetch_ranking import resolve_wiki_titles, fetch_pageviews
-cands = ["候選書名1", "候選書名2"]
-r = resolve_wiki_titles(cands)
-end = datetime.date.today() - datetime.timedelta(days=1)
-start = end - datetime.timedelta(days=7)
-f = "%Y%m%d"
-for t in cands:
-    a = r.get(t)
-    if not a:
-        print("✗ 無條目", t); continue
-    s = fetch_pageviews(a, start.strftime(f), end.strftime(f))
-    print(("✓" if s else "✗"), (s[-1][1] if s else 0), t, "→", a)
-PY
-rm -rf tools/__pycache__
-```
-
-已知陷阱：
-- **半形／全形驚嘆號**：`孤獨搖滾!` 查無條目、`孤獨搖滾！` 才過；`排球少年!!` 要寫 `排球少年！！`
-- **顯示名 ≠ 條目名**：`死神 (漫畫)` 無條目，實際是 `BLEACH`
-- **部分中文維基條目名是簡體**（灌篮高手、七龙珠、银魂、蜡笔小新、死亡笔记、浪客剑心、
-  城市猎人、寄生兽）→ `title` 寫繁體給網站顯示，另加 `wiki` 欄位填簡體條目名給腳本查
-  （`fetch_ranking.py` 取 `b.get("wiki")` 優先，見 §4）
-- **同名陷阱**：`排球` 抓到運動條目、`浦澤直樹` 抓到作者條目、`藍色時期` 抓到畢卡索
+排行來自金石堂（§5），收不收錄不影響榜單，只影響榜上那一列能不能點進詳情頁 ⇒ 榜上「本站未收錄」的書優先補。
+`title` 用台灣正式譯名；跟金石堂的寫法對不上時加 `aliases`（§4）。
 
 **不適合收錄的類型**（先排除，不要浪費查證額度）：
 - 1970 年代以前的老作品：逐話網路資料往往不存在，且連載版／文庫版／復刻版分話方式不同
@@ -217,7 +193,7 @@ rm -rf tools/__pycache__
 3. **嚴禁評論句**：讀者感受／作品地位／銷量人氣／氣氛／留白／餘韻／經典／津津樂道。
    查不到就標 `UNVERIFIED`，**不可用評論句填字數**。
 4. **標點一律全形**（`，；：`），合併腳本會自動轉，但工作包仍須寫明。
-5. **全篇繁體中文**，不可出現簡體字。唯一例外：`wiki` 欄位與 `global_zh.json` 的 key 是查詢鍵，
+5. **全篇繁體中文**，不可出現簡體字。唯一例外：`wiki` 舊欄位與 `global_zh.json` 的 key
    照抄原文（可能是簡體或外文）。
    ⚠️ **日文新字體也要換成繁體正字**，簡體掃描抓不到（見 §10.6）。已知對照（2026-09-12 擴充）：
    `凛→凜 条→條 寿→壽 単→單 鉄→鐵 竜→龍 沢→澤 桜→櫻 歳→歲 剣→劍 弐→貳 蔵→藏`
@@ -232,7 +208,7 @@ rm -rf tools/__pycache__
    ① 有台灣官方中譯 → 用官方的；
    ② 查不到官方中譯 → **自行意譯成繁體中文**，不可留日文原題；
    ③ **作品本身就沒有逐話副標題（官方只有話號）→ `title` 留空字串 `""`**。
-   🔴 **第 ③ 種情況絕對不可以填「第N話」**——`assets/js/app.js:224` 的章節列表
+   🔴 **第 ③ 種情況絕對不可以填「第N話」**——`assets/js/app.js` 的章節列表
    已經自己渲染「第 N 話」，標題再填一次會顯示成「第 1 話　第1話」。
    ⚠️ 例外：**官方標題本身就是拉丁字母時照用**（`one-piece` 第 1 話「ROMANCE DAWN」是既有前例），
    但**同一本書不可體例混用**（一半中文標題、一半英文佔位字串）。
@@ -330,8 +306,6 @@ rm -rf tools/__pycache__
 ## 12. 資料驗收指令（改動任何資料檔後必跑）
 
 ```bash
-cd /home/lintzuyang/freebuff_project/manga
-
 # 章節資料結構與文體
 python3 -c "
 import json;b=json.load(open('data/manga.json'))
@@ -393,11 +367,11 @@ print('標題異常:',bad or '無')
 # 評論句灌水抽查
 grep -o '讀者\|這部作品\|餘韻\|津津樂道' data/*.json | sort | uniq -c
 
-# 腳本跑得完、無「維基查無條目」
+# 腳本跑得完、金石堂那段沒有 ::warning::
 python3 tools/fetch_ranking.py --dry-run > /dev/null
 ```
 
-⚠️ `--dry-run` 一定要加，否則會污染 `data/ranking.json`（腳本產物，每天 08:00 台灣時間被覆寫）。
+⚠️ `--dry-run` 一定要加，否則會污染 `data/ranking.json`（腳本產物，每天早上由 GitHub Actions 覆寫）。
 本機跑 `--dry-run` 時全球榜那段會回 HTTP 403 並沿用舊資料，**這是預期行為**，原因見 §13。
 
 ## 13. 已知環境限制
@@ -417,6 +391,6 @@ python3 tools/fetch_ranking.py --dry-run > /dev/null
    > anilist50.json
   ```
 
-- **Wikimedia 瀏覽量資料延遲 1~2 天**，畫面顯示資料日期而非今天（§5）。
+- **金石堂偶爾會很慢**（2027-01-01 遇過三個請求共花兩分多鐘）。腳本每個請求 30 秒逾時、失敗重試一次，整支約 1 分鐘。
 - 改 `global_zh.json` 後**本機看不到中文**，要等 GitHub Actions 下次跑完重產 `ranking.json`，
   這是正常的。
