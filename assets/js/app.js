@@ -533,18 +533,6 @@
     });
   }
 
-  // 頁首在黑舞台上是透明的，捲出 hero 後才變成實底，不然榜單區沒有導覽可用
-  if (page === 'index') {
-    var header = document.querySelector('.site-header');
-    var hero = document.querySelector('.hero');
-    var onScroll = function () {
-      var edge = (hero ? hero.offsetHeight : window.innerHeight) - header.offsetHeight;
-      header.classList.toggle('solid', window.scrollY > edge);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   // 站內分頁亮起目前所在分頁（靜態 aria-current 為主，此為詳情/章節頁的補強）
   function markNav(name) {
     var links = document.querySelectorAll('.site-nav a');
