@@ -66,18 +66,12 @@
     "reason": "逐句保留事實並刪除評論子句後為 191 字，低於 200 字；需核對原文補足。"
   },
   "naruto#3": {
-    "kind": "needs-research",
-    "words": [
-      "氣氛"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 198 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "my-hero-academia#2": {
-    "kind": "needs-research",
-    "words": [
-      "本作"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 183 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "slam-dunk#272": {
     "kind": "needs-research",
@@ -751,5 +745,45 @@
   "black-butler#4": {
     "kind": "rewritten",
     "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "haikyu#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "slam-dunk#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dragon-ball#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "black-butler#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "black-butler#1": {
+    "kind": "renamed",
+    "from": "麥林",
+    "to": "梅琳",
+    "reason": "統一成台灣正式譯名"
+  },
+  "quintessential-quintuplets#118": {
+    "kind": "renamed",
+    "from": "來羽",
+    "to": "愛羽",
+    "reason": "統一成台灣正式譯名"
+  },
+  "chainsaw-man#230": {
+    "kind": "renamed",
+    "from": "阿基",
+    "to": "秋",
+    "reason": "統一成台灣正式譯名"
+  },
+  "chainsaw-man#232": {
+    "kind": "renamed",
+    "from": "瑪奇瑪",
+    "to": "真紀真",
+    "reason": "統一成台灣正式譯名"
   }
 }

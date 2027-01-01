@@ -7,6 +7,8 @@
   {"kind": "needs-research", "words": [...], "reason": "..."} 不新增情節就補不回字數，該話必須維持原文，留待查證後重寫
   {"kind": "rewritten", "reason": "..."} 2027-01-01 劇情查證重寫過的話（只有 manga）：標題與內文可以整段換掉，
       但仍要過禁用詞、字數與標點；內文是空字串時 reason 要寫查不到的原因。不在清單上的話照舊擋
+  {"kind": "renamed", "from": "麥林", "to": "梅琳", "reason": "..."} 只改成台灣正式譯名（只有 manga）：先把基準版的舊譯名
+      換掉再比對，其他規則全部照舊，所以除了這個名字以外多改一個字都會被擋
 """
 import copy, difflib, json, os, re, subprocess, sys
 
@@ -61,7 +63,12 @@ def check(name):
             key = f"{ob['id']}#{oc['num']}"
             op, np = oc['plot'], nc['plot']
             e = ex.get(key)
-            if e and e.get('kind') not in ('in-story', 'needs-research') and key not in rewritten:
+            if e and e.get('kind') == 'renamed' and name == 'manga':
+                if e.get('from') and e.get('to') and e['from'] in op and e['from'] not in np:
+                    op = op.replace(e['from'], e['to'])
+                else:
+                    bad.append(f'{key}: renamed 要寫對 from／to，且舊譯名要全部換掉')
+            elif e and e.get('kind') not in ('in-story', 'needs-research') and key not in rewritten:
                 bad.append(f'{key}: 例外 kind 不合法')
             if e and not e.get('reason'):
                 bad.append(f'{key}: 例外缺 reason')
