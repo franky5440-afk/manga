@@ -34,6 +34,7 @@ export async function render(page, search, o = {}) {
   vm.createContext(sandbox);
   vm.runInContext(SCRIPTS.map((f) => (o.source || ((t) => t))(read(f), f)).join('\n'), sandbox);
   await new Promise((r) => setTimeout(r, 50));
+  els.pageTitle = sandbox.document.title;
   return els;
 }
 // 書櫃上的書：[{ id, href, label, html }]，照 HTML 裡的順序

@@ -1,5 +1,5 @@
 // check_pages.mjs — 無瀏覽器渲染冒烟測試（僅本機執行）：各頁 render 得出東西、錯誤與留空有說明。
-import { render } from './render_page.mjs';
+import { read, render } from './render_page.mjs';
 
 async function runCase(name, page, search, check, patch) {
   check(await render(page, search, { patch }));
@@ -25,7 +25,7 @@ await runCase('manga 無 src 讀不到 classics 書', 'manga', '?id=berserk', (e
   if (!els.detail.innerHTML.includes('找不到這本漫畫')) throw new Error('預期友善錯誤');
 });
 await runCase('manga classics 詳情', 'manga', '?id=berserk&src=classics', (els) => {
-  if (!els.detail.innerHTML.includes('固定收藏第 2 名')) throw new Error('缺少固定名次：' + els.detail.innerHTML.slice(0, 120));
+  if (!els.detail.innerHTML.includes('有生之年第 2 名，共 18 本')) throw new Error('缺少固定名次：' + els.detail.innerHTML.slice(0, 120));
   if (!els.chList.innerHTML.includes('src=classics')) throw new Error('章節連結未帶 src');
 });
 await runCase('chapter classics 導覽', 'chapter', '?id=kingdom&src=classics&ch=886', (els) => {
@@ -48,4 +48,19 @@ await runCase('劇情留空時說明還在查證', 'chapter', '?id=one-piece&ch=
 await runCase('有劇情的話不顯示查證說明', 'chapter', '?id=one-piece&ch=2', (els) => {
   if (els.chapter.innerHTML.includes('還在查證')) throw new Error('不該出現查證說明');
 }, blankFirst);
+// 有些作品原作只有話數、沒有標題，列表要改放劇情開頭，不能空著
+const rows = [];
+await Promise.all([['manga', ''], ['essentials', '&src=essentials'], ['classics', '&src=classics']].flatMap(([file, src]) =>
+  JSON.parse(read('data/' + file + '.json')).map(async (b) => {
+    const els = await render('manga', '?id=' + b.id + src);
+    const lis = els.chList.innerHTML.match(/<li><a .*?<\/li>/g) || [];
+    if (lis.length !== b.chapters.length) throw new Error(b.id + ' 列表 ' + lis.length + ' 列，資料 ' + b.chapters.length + ' 話');
+    lis.forEach((li) => rows.push([b.id, li.replace(/<span class="ch-num">.*?<\/span>/, '').replace(/<[^>]*>/g, '').trim(), li]));
+  })));
+const empty = rows.filter((r) => !r[1]);
+if (empty.length) throw new Error('章節列表除了話數沒有字：' + empty.length + ' 列，' + [...new Set(empty.map((r) => r[0]))].join('、'));
+console.log('PASS 詳情頁 ' + rows.length + ' 列除了話數都有字');
+await runCase('沒有標題的話，分頁標題不多一個空格', 'chapter', '?id=spy-family&ch=1', (els) => {
+  if (!els.pageTitle.startsWith('第 1 話｜')) throw new Error('分頁標題：' + els.pageTitle);
+});
 console.log('ALL PASS');

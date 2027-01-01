@@ -18,8 +18,8 @@
   // 兩個固定收藏分頁（有生之年／必讀經典）共用同一套詳情與章節邏輯，
   // 差別只有資料檔與返回路徑，所以集中成一張表，不要在各處散寫 if
   var FIXED = {
-    classics:   { page: 'timeless',   file: 'data/classics.json',   home: 'timeless.html',   text: '有生之年', rankWord: '固定收藏', chapterWord: '收錄最新 10 話大綱' },
-    essentials: { page: 'essentials', file: 'data/essentials.json', home: 'essentials.html', text: '必讀經典', rankWord: '必讀經典', chapterWord: '收錄開場 5 話與結局前 5 話大綱' }
+    classics:   { page: 'timeless',   file: 'data/classics.json',   home: 'timeless.html',   text: '有生之年', chapterWord: '收錄最新 10 話大綱' },
+    essentials: { page: 'essentials', file: 'data/essentials.json', home: 'essentials.html', text: '必讀經典', chapterWord: '收錄開場 5 話與結局前 5 話大綱' }
   };
   // 用 hasOwnProperty 而不是 FIXED[k]，否則 ?src=__proto__ 會沿原型鏈拿到值、
   // 被當成有效分頁而讓整頁掛掉
@@ -86,8 +86,8 @@
     }
     var books = allBooks(sets);
     var chart = getChart(live, books);
-    if (page === 'essentials') setText('dateBadge', FIXED.essentials.rankWord + ' ' + essentialsList(sets.essentials, sets.manga).length + ' 本');
-    else if (page === 'timeless') setText('dateBadge', FIXED.classics.rankWord + ' ' + sets.classics.length + ' 本');
+    if (page === 'essentials') setText('dateBadge', FIXED.essentials.text + ' ' + essentialsList(sets.essentials, sets.manga).length + ' 本');
+    else if (page === 'timeless') setText('dateBadge', FIXED.classics.text + ' ' + sets.classics.length + ' 本');
     else if (page === 'library') setText('dateBadge', '書庫 ' + books.length + ' 本');
     else setText('dateBadge', chart ? chart.date + ' 金石堂月榜' : '榜單暫時讀不到');
 
@@ -610,7 +610,7 @@
     var hit = chart && chart.list.find(function (r) { return r.book && r.book.id === m.id && r.book.src === (from.key || 'manga'); });
     var rankLine = hit ? '金石堂漫畫月排行第 ' + hit.rank + ' 名（' + chart.date + '）' : '';
     if (cfg) {
-      rankLine = cfg.rankWord + '第 ' + m.fixedRank + ' 名，共 ' + dataset.length + ' 本。' + cfg.chapterWord + (rankLine ? '。' + rankLine : '');
+      rankLine = cfg.text + '第 ' + m.fixedRank + ' 名，共 ' + dataset.length + ' 本。' + cfg.chapterWord + (rankLine ? '。' + rankLine : '');
     } else if (!hit) {
       rankLine = chart ? '未進入金石堂漫畫月排行前 ' + chart.list.length + ' 部（' + chart.date + '）' : '榜單暫時讀不到';
     }
@@ -625,11 +625,14 @@
     bindStage(m);
     var chs = m.chapters.slice().sort(function (a, b) { return a.num - b.num; });
     chList.innerHTML = chs.map(function (c, i) {
-      var prev = i ? chs[i - 1].num : c.num - 1;
-      var gap = c.num - prev > 1
-        ? '<li class="ch-gap">中間第 ' + (prev + 1) + (c.num - prev > 2 ? ' 到 ' + (c.num - 1) : '') + ' 話未收錄</li>' : '';
-      return gap + '<li><a href="chapter.html?id=' + esc(m.id) + '&ch=' + c.num + from.suffix + '">' +
-        '<span class="ch-num">第 ' + c.num + ' 話</span><span class="ch-title">' + esc(c.title) + '</span>' +
+      var num = Number(c.num) || 0;
+      var prev = i ? Number(chs[i - 1].num) || 0 : num - 1;
+      var gap = num - prev > 1
+        ? '<li class="ch-gap">中間第 ' + (prev + 1) + (num - prev > 2 ? ' 到 ' + (num - 1) : '') + ' 話未收錄</li>' : '';
+      return gap + '<li><a href="chapter.html?id=' + esc(m.id) + '&ch=' + num + from.suffix + '">' +
+        '<span class="ch-num">第 ' + num + ' 話</span>' +
+        // 有些作品原作只有話數、沒有標題，改放劇情開頭（CSS 收成一行）
+        (c.title ? '<span class="ch-title">' + esc(c.title) + '</span>' : '<span class="ch-title lead">' + esc((c.plot || '').slice(0, 60)) + '</span>') +
         (c.plot ? '' : '<span class="ch-todo">劇情查證中</span>') + '</a></li>';
     }).join('');
   }
@@ -680,7 +683,7 @@
     cb.textContent = m.title;
     cb.href = 'manga.html?id=' + encodeURIComponent(m.id) + suffix;
     document.getElementById('crumbCh').textContent = '第 ' + ch + ' 話';
-    var nums = m.chapters.map(function (x) { return x.num; }).sort(function (a, b) { return a - b; });
+    var nums = m.chapters.map(function (x) { return Number(x.num) || 0; }).sort(function (a, b) { return a - b; });
     var before = nums.filter(function (n) { return n < ch; });
     var prev = before.length ? before[before.length - 1] : null;
     var next = nums.filter(function (n) { return n > ch; })[0] || null;
@@ -691,7 +694,7 @@
       return '<a class="btn" href="chapter.html?id=' + esc(m.id) + '&ch=' + num + suffix + '">' + text + '</a>';
     }
     var toBook = 'href="manga.html?id=' + esc(m.id) + suffix + '">';
-    var c = m.chapters.find(function (x) { return x.num === ch; });
+    var c = m.chapters.find(function (x) { return Number(x.num) === ch; });
     nav.innerHTML = step(prev, '上一話') + (c ? '<a class="btn ghost" ' + toBook + '章節列表</a>' : '') + step(next, '下一話');
     if (!c) {
       document.title = '第 ' + ch + ' 話未收錄｜' + m.title;
@@ -699,10 +702,10 @@
       document.body.setAttribute('data-state', 'error');
       return;
     }
-    document.title = '第 ' + c.num + ' 話 ' + c.title + '｜' + m.title;
+    document.title = '第 ' + ch + ' 話' + (c.title ? ' ' + c.title : '') + '｜' + m.title;
     if (!c.plot) box.className = 'no-plot';
     box.innerHTML = '<p class="book-label">' + esc(m.title) + '</p>' +
-      '<h1><span class="ch-num">第 ' + c.num + ' 話</span>' + esc(c.title) + '</h1>' +
+      '<h1><span class="ch-num">第 ' + ch + ' 話</span>' + esc(c.title) + '</h1>' +
       '<p class="plot">' + esc(c.plot || '這一話的劇情還在查證，先不提供摘要。') + '</p>' +
       '<p class="disclaimer">本頁為劇情介紹，非漫畫原文，支持正版。</p>';
   }

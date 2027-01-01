@@ -90,6 +90,15 @@ await test('essentials：固定收藏寫「必讀經典第 N 名」，併進來�
     ok(i < n ? b.label.endsWith('必讀經典第 ' + (i + 1) + ' 名') : !/第 \d+ 名/.test(b.label), b.label);
   });
 });
+await test('章節話號放進網頁前一律轉成數字', async () => {
+  const patch = (d, url) => {
+    if (url.includes('manga.json')) d.find((b) => b.id === 'one-piece').chapters[1].num = '<img src=x onerror=alert(1)>';
+    return d;
+  };
+  for (const [page, q] of [['manga', '?id=one-piece'], ['chapter', '?id=one-piece&ch=1'], ['chapter', '?id=one-piece&ch=3']]) {
+    for (const [id, el] of Object.entries(await renderPage(page, q, { patch }))) ok(!(el.innerHTML || '').includes('<img src=x'), page + q + ' 的 #' + id + ' 話號沒有轉數字');
+  }
+});
 await test('資料裡的文字放進網頁前一律跳脫', async () => {
   const evil = '"><img src=x onerror=alert(1)>';
   const patch = (d, url) => {
@@ -99,7 +108,7 @@ await test('資料裡的文字放進網頁前一律跳脫', async () => {
   };
   for (const [page, q] of [['index', ''], ['library', ''], ['library', '?q=' + encodeURIComponent(evil + 'zz')], ['essentials', ''], ['timeless', ''], ['manga', '?id=berserk&src=classics'], ['manga', '?id=one-piece'],
     ['chapter', '?id=one-piece&ch=1'], ['chapter', '?id=one-piece&ch=500']]) {
-    for (const [id, el] of Object.entries(await renderPage(page, q, { patch }))) ok(!el.innerHTML.includes('<img src=x'), page + q + ' 的 #' + id + ' 沒有跳脫');
+    for (const [id, el] of Object.entries(await renderPage(page, q, { patch }))) ok(!(el.innerHTML || '').includes('<img src=x'), page + q + ' 的 #' + id + ' 沒有跳脫');
   }
 });
 
