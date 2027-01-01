@@ -163,7 +163,7 @@
     var len = 0;
     for (var i = 0; i < title.length; i++) len += title.charCodeAt(i) < 256 ? .6 : 1;
     var cols = Math.min(3, Math.ceil(len / 9));
-    return Math.min(23, (h - 34) / Math.ceil(len / cols + .4), (w - 8) / cols / 1.15);
+    return Math.min(23, h * .8 / Math.ceil(len / cols + .2), w * .78 / cols / 1.15);   // 兩側轉進暗處，字只用中間八成
   }
 
   // 一本書。x＝左緣（從這一層最左邊起算），it＝shelf.js 排好的一筆，

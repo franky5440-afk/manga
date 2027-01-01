@@ -118,7 +118,7 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
 .book.pulled.on .bk img:first-child { opacity: 0; }
 /* 素面書：榜上未收錄的、還沒算圖的。書名是網頁文字 */
 .bt {
-  position: absolute; inset: 19% 6% 5%; display: flex; align-items: center; justify-content: center;
+  position: absolute; inset: 12% 12% 9%; display: flex; align-items: center; justify-content: center;
   writing-mode: vertical-rl; overflow: hidden; font-family: var(--kai-any); font-weight: 700;
   font-size: var(--fs); line-height: 1.14; color: #21120a; overflow-wrap: anywhere;
 }
@@ -234,5 +234,6 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
   .sign { width: calc(var(--u) * 122); margin-bottom: 0; }
   .crown-side:first-child { padding-top: calc(var(--u) * 10); }
   .crown h1 { margin-top: 3px; }
+  .slip { top: calc(var(--u) * 1); }
   .site-search input { height: 36px; }
 }

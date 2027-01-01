@@ -376,31 +376,48 @@ def _measure(tok, path):
     return sum({"up": 1.0, "turn": .62, "gap": .35}.get(k) or text_width(s, path) + .12 for k, s in tok)
 
 
-def vtext(s, path, u, v_top, v_bot, maxw, M, m, lift=.004, max_size=.30, two_below=.185, center=False):
-    """直排。單行排不下（字會小於 two_below）就拆兩行，右行先讀。回傳字級。"""
+def _split(tok, path):
+    """拆兩行：挑較長那行最短的地方切，優先切在空格；收尾標點不放行首。"""
+    def cost(i):
+        gap = tok[i][0] == "gap"
+        return max(_measure(tok[:i], path), _measure(tok[i + gap:], path)) - (.8 if gap else 0)
+    i = min((i for i in range(1, len(tok)) if tok[i][1] not in tuple("】」》）！!～ー—")), key=cost)
+    return [tok[:i], tok[i + (tok[i][0] == "gap"):]]
+
+
+def fit(s, path, avail, maxw, lines, max_size=.30):
+    """排成一行或兩行時，字最大可以多大。"""
+    tok = _tokens(s)
+    if lines == 1:
+        return min(max_size, maxw * .86, avail / _measure(tok, path))
+    return min(max_size, maxw * .47, avail / max(_measure(c, path) for c in _split(tok, path))) if len(tok) > 1 else 0
+
+
+def vtext(s, path, u, v_top, v_bot, maxw, M, m, lift=.004, max_size=.30, two_below=.185, center=False, fill=0):
+    """直排。單行排不下（字會小於 two_below）就拆兩行，右行先讀。fill：字距最多拉開幾個字級來用滿高度。回傳字級。"""
     avail, tok = v_top - v_bot, _tokens(s)
     size = min(max_size, maxw * .86, avail / _measure(tok, path))
     cols = [tok]
     if size < two_below:
-        cut = next((i for i, t in enumerate(tok) if t[0] == "gap"), None)
-        cols = [tok[:cut], tok[cut + 1:]] if cut else [tok[:(len(tok) + 1) // 2], tok[(len(tok) + 1) // 2:]]
+        cols = _split(tok, path)
         size = min(max_size, maxw * .47, avail / max(_measure(c, path) for c in cols))
     f, k = font(path)
+    sp = min([fill * size] + [(avail - _measure(c, path) * size) / max(1, len(c) - 1) for c in cols]) if fill else 0
     for ci, col in enumerate(cols):
         cu = u if len(cols) == 1 else u + (.52 if ci == 0 else -.52) * size
-        v = v_top - ((avail - _measure(col, path) * size) / 2 if center and len(cols) == 1 else 0)
+        v = v_top - ((avail - _measure(col, path) * size - sp * (len(col) - 1)) / 2 if center and len(cols) == 1 else 0)
         for kind, t in col:
             if kind == "gap":
-                v -= .35 * size
+                v -= .35 * size + sp
             elif kind == "up":
                 fit = 1 if len(t) == 1 else min(1, .95 / text_width(t, path))
                 _text(t, f, size * k * fit, M @ Matrix.Translation((cu, v - (.5 + .37 * fit) * size, lift)), m, "CENTER")
-                v -= size
+                v -= size + sp
             else:                                 # 英文與括號順時針轉 90 度
                 L = text_width(t, path) if kind == "run" else .62
                 T = Matrix.Translation((cu - .36 * size, v - (.06 if kind == "run" else -.19) * size, lift)) @ Matrix.Rotation(-math.pi / 2, 4, "Z")
                 _text(t, f, size * k, M @ T, m, "LEFT")
-                v -= (L + (.12 if kind == "run" else 0)) * size
+                v -= (L + (.12 if kind == "run" else 0)) * size + sp
     return size
 
 
