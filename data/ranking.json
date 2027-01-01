@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T11:15:33+08:00",
+  "generatedAt": "2027-01-01T13:45:51+08:00",
   "tw": {
     "source": "金石堂漫畫月排行",
     "sourceUrl": "https://www.kingstone.com.tw/bestseller/best/book/rank/m/category/hhhh/",
@@ -108,10 +108,28 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 1,
+        "anilistId": 201009,
+        "title": "악당들의 후원자가 되었다",
+        "romaji": "Akdangdeurui Huwonjaga Doeeotda",
+        "trending": 83,
+        "popularity": 19907,
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "country": "KR",
+        "siteUrl": "https://anilist.co/manga/201009"
+      },
+      {
+        "titleZh": "",
+        "authorZh": "",
+        "synopsisZh": "",
+        "genreZh": [],
+        "rank": 2,
         "anilistId": 128067,
         "title": "SSS급 죽어야 사는 헌터",
         "romaji": "SSS-geup Jugeoya Saneun Hunter",
-        "trending": 107,
+        "trending": 83,
         "popularity": 73854,
         "genres": [
           "Action",
@@ -120,24 +138,6 @@
         ],
         "country": "KR",
         "siteUrl": "https://anilist.co/manga/128067"
-      },
-      {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
-        "rank": 2,
-        "anilistId": 201009,
-        "title": "악당들의 후원자가 되었다",
-        "romaji": "Akdangdeurui Huwonjaga Doeeotda",
-        "trending": 77,
-        "popularity": 19907,
-        "genres": [
-          "Action",
-          "Fantasy"
-        ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/201009"
       },
       {
         "titleZh": "魔皇大管家",
@@ -151,7 +151,7 @@
         "anilistId": 116353,
         "title": "魔皇大管家",
         "romaji": "Mo Huang Da Guanjia",
-        "trending": 74,
+        "trending": 68,
         "popularity": 29288,
         "genres": [
           "Action",
@@ -169,7 +169,7 @@
         "anilistId": 203154,
         "title": "뱀파이어 로드로 사는 법",
         "romaji": "Vampire Lord-ro Saneun Beop",
-        "trending": 62,
+        "trending": 48,
         "popularity": 5980,
         "genres": [
           "Action",
@@ -187,7 +187,7 @@
         "anilistId": 138380,
         "title": "オタクに優しいギャルはいない!?",
         "romaji": "Otaku ni Yasashii Gal wa Inai!?",
-        "trending": 47,
+        "trending": 38,
         "popularity": 14840,
         "genres": [
           "Comedy",
@@ -208,7 +208,7 @@
         "anilistId": 159441,
         "title": "픽 미 업!",
         "romaji": "Pick Me Up!",
-        "trending": 34,
+        "trending": 36,
         "popularity": 49528,
         "genres": [
           "Action",
@@ -219,23 +219,27 @@
         "siteUrl": "https://anilist.co/manga/159441"
       },
       {
-        "titleZh": "",
-        "authorZh": "",
-        "synopsisZh": "",
-        "genreZh": [],
+        "titleZh": "航海王",
+        "authorZh": "尾田榮一郎",
+        "synopsisZh": "少年魯夫吃下橡膠果實後踏上大海，立志成為海賊王。他一路收攏各懷夢想的夥伴，駕船闖進被稱為偉大航道的險惡海域，在各方勢力的碰撞中追尋傳說中的大秘寶。",
+        "genreZh": [
+          "冒險",
+          "熱血"
+        ],
         "rank": 7,
-        "anilistId": 180166,
-        "title": "천재 궁수의 스트리밍",
-        "romaji": "Cheonjae Gungsuui Streaming",
-        "trending": 33,
-        "popularity": 7987,
+        "anilistId": 30013,
+        "title": "ONE PIECE",
+        "romaji": "ONE PIECE",
+        "trending": 31,
+        "popularity": 240463,
         "genres": [
           "Action",
           "Adventure",
-          "Sports"
+          "Comedy",
+          "Fantasy"
         ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/180166"
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/30013"
       },
       {
         "titleZh": "",
@@ -243,41 +247,40 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 8,
-        "anilistId": 160693,
-        "title": "천화서고 대공자",
-        "romaji": "Cheonhwaseogo Daegongja",
-        "trending": 32,
-        "popularity": 9999,
+        "anilistId": 218058,
+        "title": "深淵の主～蔑まれた天才の帰還～",
+        "romaji": "Shinen no Shu: Sagesumareta Tensai no Kikan",
+        "trending": 28,
+        "popularity": 1296,
         "genres": [
           "Action",
-          "Adventure",
           "Fantasy"
         ],
-        "country": "KR",
-        "siteUrl": "https://anilist.co/manga/160693"
+        "country": "JP",
+        "siteUrl": "https://anilist.co/manga/218058"
       },
       {
-        "titleZh": "裝備至上",
-        "authorZh": "박새날／Team Argo",
-        "synopsisZh": "申英友白天打零工餬口，晚上靠虛擬實境遊戲紓壓，操控的角色格里德升級緩慢又不起眼。一次完成頂級任務，讓他獲得傳說中的帕格瑪祕笈，就此踏上逆襲成為傳奇職業的道路。",
+        "titleZh": "全知讀者視角",
+        "authorZh": "싱숑／슬리피-C",
+        "synopsisZh": "上班族金獨子，唯一的興趣是閱讀一部連載十年的小說，某天故事內容竟全數化為現實。眾人陷入恐慌之際，只有他知道這個世界最終將走向何種結局，藏著什麼祕密。",
         "genreZh": [
-          "科幻",
-          "競技"
+          "奇幻",
+          "冒險",
+          "戰鬥"
         ],
         "rank": 9,
-        "anilistId": 117460,
-        "title": "템빨",
-        "romaji": "Temppal",
-        "trending": 28,
-        "popularity": 44727,
+        "anilistId": 119257,
+        "title": "전지적 독자 시점",
+        "romaji": "Jeonjijeok Dokja Sijeom",
+        "trending": 26,
+        "popularity": 139196,
         "genres": [
           "Action",
           "Adventure",
-          "Comedy",
           "Fantasy"
         ],
         "country": "KR",
-        "siteUrl": "https://anilist.co/manga/117460"
+        "siteUrl": "https://anilist.co/manga/119257"
       },
       {
         "titleZh": "",
@@ -285,19 +288,17 @@
         "synopsisZh": "",
         "genreZh": [],
         "rank": 10,
-        "anilistId": 161120,
-        "title": "時森さんが無防備です!!",
-        "romaji": "Tokimori-san ga Muboubi desu!!",
-        "trending": 26,
-        "popularity": 6986,
+        "anilistId": 191203,
+        "title": "おそらくカノジョは俺の兄貴を狙ってる",
+        "romaji": "Osoraku Kanojo wa Ore no Aniki wo Neratteru",
+        "trending": 25,
+        "popularity": 17619,
         "genres": [
           "Comedy",
-          "Ecchi",
-          "Romance",
-          "Slice of Life"
+          "Romance"
         ],
         "country": "JP",
-        "siteUrl": "https://anilist.co/manga/161120"
+        "siteUrl": "https://anilist.co/manga/191203"
       }
     ]
   }
