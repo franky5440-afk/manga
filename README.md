@@ -8,7 +8,7 @@
 
 | 頁面 | 內容 |
 |---|---|
-| `index.html` | 金石堂漫畫月排行前 10 部、書庫精選、AniList 全球榜 |
+| `index.html` | 金石堂漫畫月排行前 10 部、書庫精選、條漫推薦 |
 | `library.html` | 全部的書，可搜尋、依類型與完結狀態篩選 |
 | `essentials.html` | 必讀經典：有完整結局的名作 |
 | `timeless.html` | 有生之年：長期停更或未完的作品，附作品現況 |
@@ -36,11 +36,15 @@ python3 -m http.server 8000
 - 程式、資料格式與內容規範：`AGENTS.md`；頁面規格：`spec.md`
 - `master` 一 push 就上線
 
+## 條漫推薦
+
+`data/webtoons.json` 放全部的書，各有 `releaseDate`，到了那天（台灣日期）網頁自己會顯示，不用排程。欄位與規則見 `AGENTS.md` §11。
+
 ## 加一本新書怎麼算圖
 
 新書寫進 `data/*.json` 就會出現在書架上，還沒算圖時是一本素面書加文字書名。要換成正式的書：
 
-1. 準備：Blender 5.3、`cwebp`（`brew install webp`），以及放了 `LXGWWenKaiTC-Bold.ttf` 的字體資料夾（來源見 `assets/fonts/README.md`）。
+1. 準備：Blender 5.3、`cwebp`（`brew install webp`），以及放了 `ShelfKai-Bold.ttf` 的字體資料夾（來源與做法見 `assets/fonts/README.md`）。
 2. 算圖，書 id 可以用逗號接好幾本：
    ```bash
    SHELF_FONTS=<字體資料夾> blender -b --factory-startup -P tools/blender/render.py -- <輸出資料夾> books <書 id>
@@ -48,5 +52,5 @@ python3 -m http.server 8000
 3. 壓成 WebP 放進 `assets/shelf/books/`，尺寸寫進 `assets/js/shelf-data.js`：`python3 tools/blender/pack.py <輸出資料夾>`
 4. 更新版本號：`python3 tools/stamp_assets.py`
 
-書的顏色取自 `color`、封面花紋取自第一個 `genre`、大小由 `id` 決定，不用另外設計。
+書的顏色取自 `color`、封面花紋取自第一個 `genre`（條漫從自己的類型裡挑，避開前兩本，所以新書要加在檔案最後面）、大小由 `id` 決定，不用另外設計。
 整座書櫃重算把 `books` 換成 `case`（木頭）或 `props`（擺設、招牌、素面書）。`assets/shelf/vault.webp` 是主站背景圖裁一段調亮，不經過 Blender。

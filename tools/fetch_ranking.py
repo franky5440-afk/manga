@@ -1,4 +1,4 @@
-"""產生 data/ranking.json：主榜（金石堂漫畫月排行）+ 全球榜（AniList trending）。
+"""產生 data/ranking.json：金石堂漫畫月排行。
 
 金石堂只讀公開榜單頁與商品頁的分級欄，不存圖片與文案，規則見 AGENTS.md §7。
 只用標準庫，GitHub Actions 不必安裝任何套件。
@@ -22,7 +22,6 @@ MANGA = ROOT / "data" / "manga.json"
 CLASSICS = ROOT / "data" / "classics.json"
 ESSENTIALS = ROOT / "data" / "essentials.json"
 OUT = ROOT / "data" / "ranking.json"
-ZH = ROOT / "data" / "global_zh.json"
 
 TOP_N = 10
 SITE = "https://www.kingstone.com.tw"
@@ -31,12 +30,6 @@ CHART_URL = SITE + "/bestseller/best/book/rank/m/category/hhhh/"
 # 帶可辨識的 UA，不偽裝成瀏覽器（AGENTS.md §7）
 UA = "manga-rank/1.0 (https://github.com/franky5440-afk/manga)"
 TZ8 = timezone(timedelta(hours=8))
-
-
-def fetch(url, data=None, headers=None):
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
 
 
 def fetch_html(url):
@@ -147,77 +140,6 @@ def build_tw(old):
     return {"source": "金石堂漫畫月排行", "sourceUrl": CHART_URL, "dataDate": today, "list": rows}
 
 
-def load_zh_data():
-    """全球榜外文作品的繁中資料（譯名、作者、類型、簡介）。
-
-    全球榜每天換一批書，這些資料不能寫進 ranking.json（那是腳本產物、隔天會被覆蓋），
-    所以獨立成一張人工維護的表。採累積式：榜上出現過的書逐步補齊，
-    查不到的就只顯示原名，不會擋住當日榜單。
-    """
-    if not ZH.exists():
-        return {}
-    try:
-        d = json.loads(ZH.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {}
-    return {k: v for k, v in d.items()
-            if not k.startswith("_") and isinstance(v, dict)}
-
-
-def build_global():
-    """全球榜：AniList trending 前 10，不限本站書池（純展示，點不進詳情頁）。"""
-    zh = load_zh_data()
-    query = """
-    { Page(page:1, perPage:%d) { media(type:MANGA, sort:TRENDING_DESC, isAdult:false) {
-        id title { native romaji english } trending popularity genres countryOfOrigin siteUrl
-    } } }""" % TOP_N
-    d = fetch(
-        "https://graphql.anilist.co",
-        data=json.dumps({"query": query}).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Accept": "application/json"},
-    )
-    def num(v):
-        # 外部來源的數值會被前端當 HTML 插入，強制轉型擋掉非預期型別
-        try:
-            return int(v)
-        except (TypeError, ValueError):
-            return 0
-
-    def text(v):
-        return v if isinstance(v, str) else ""
-
-    rows = []
-    for i, m in enumerate(d["data"]["Page"]["media"]):
-        t = m["title"] or {}
-        # 原名、羅馬拼音、英文名依序查表，任一命中即用
-        info = {}
-        for key in (t.get("native"), t.get("romaji"), t.get("english")):
-            if key and isinstance(zh.get(key), dict):
-                info = zh[key]
-                break
-        rows.append({
-            "titleZh": text(info.get("titleZh")),
-            "authorZh": text(info.get("author")),
-            "synopsisZh": text(info.get("synopsis")),
-            "genreZh": [text(g) for g in (info.get("genre") or []) if isinstance(g, str)],
-            "rank": i + 1,
-            "anilistId": num(m.get("id")),
-            "title": text(t.get("native") or t.get("romaji") or t.get("english")),
-            "romaji": text(t.get("romaji")),
-            "trending": num(m.get("trending")),
-            "popularity": num(m.get("popularity")),
-            "genres": [text(g) for g in (m.get("genres") or []) if isinstance(g, str)],
-            "country": text(m.get("countryOfOrigin")),
-            "siteUrl": text(m.get("siteUrl")),
-        })
-    return {
-        "source": "AniList trending",
-        "sourceUrl": "https://anilist.co",
-        "fetchedAt": datetime.now(TZ8).strftime("%Y-%m-%d"),
-        "list": rows,
-    }
-
-
 def main():
     dry = "--dry-run" in sys.argv
 
@@ -228,7 +150,7 @@ def main():
         except json.JSONDecodeError:
             pass
 
-    # 任一來源掛掉就沿用上一份（含舊日期），不要讓半份資料覆蓋掉整個檔
+    # 金石堂讀不到就沿用上一份（含舊日期），不要讓半份資料覆蓋掉整個檔
     try:
         tw = build_tw(old.get("tw") or {})
     except Exception as e:
@@ -237,20 +159,9 @@ def main():
         if tw is None:
             raise
 
-    try:
-        glob = build_global()
-    except Exception as e:
-        print(f"::warning::全球榜抓取失敗，沿用舊資料：{e}", file=sys.stderr)
-        glob = old.get("global")
-        if glob is None:
-            raise
-        # 舊檔沒有 fetchedAt；generatedAt 這次會更新，不先記下來日期就會變成假的
-        glob.setdefault("fetchedAt", old.get("generatedAt", "")[:10])
-
     out = {
         "generatedAt": datetime.now(TZ8).isoformat(timespec="seconds"),
         "tw": tw,
-        "global": glob,
     }
 
     if dry:
@@ -268,12 +179,6 @@ def main():
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"已寫入 {OUT.relative_to(ROOT)}")
     print(f"  金石堂（{tw['dataDate']}）：" + "、".join(f"{r['rank']}.{r['title']}" for r in tw["list"]))
-    print("  全球榜：" + "、".join(f"{r['rank']}.{r.get('titleZh') or r['title']}" for r in glob["list"][:5]) + " …")
-    todo = [r["title"] for r in glob["list"] if not r.get("synopsisZh")]
-    if todo:
-        print(f"  ⚠ 尚無中文簡介（{len(todo)} 筆，請補進 data/global_zh.json）：")
-        for t in todo:
-            print(f"      {t}")
 
 
 if __name__ == "__main__":

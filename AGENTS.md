@@ -25,7 +25,7 @@
 ├── README.md
 ├── spec.md
 ├── handoff/            # 交接文件：HANDOFF.md（只在本機，見 §3.1）；舊的 HANDOFF-日期.md 是歷史
-├── index.html          # 首頁：Top 10 榜單、書庫精選、全球榜
+├── index.html          # 首頁：Top 10 榜單、書庫精選、條漫推薦
 ├── library.html        # 書庫：全部書＋搜尋／類型／完結篩選（spec.md §11）
 ├── timeless.html       # 有生之年分頁：長期停更／未完之作，固定 18 本
 ├── essentials.html     # 必讀經典分頁：已完結名作，固定收藏
@@ -43,7 +43,7 @@
 ├── data/classics.json  # 有生之年固定收藏（唯一真相來源之二）
 ├── data/essentials.json # 必讀經典固定收藏（唯一真相來源之三）
 ├── data/ranking.json   # 每日排行結果（由 tools/fetch_ranking.py 產生，勿手改）
-├── data/global_zh.json # 全球榜外文作品的繁中資料：譯名／作者／類型／簡介（人工維護）
+├── data/webtoons.json # 條漫推薦（人工維護，見 §11）
 ├── tools/                # 資料維護與驗證腳本
 └── .github/workflows/daily-ranking.yml  # 每日自動更新 ranking.json
 ```
@@ -96,7 +96,7 @@
 
 ## 5. 排行規則（2027-01-01 起主榜改用金石堂）
 
-首頁有兩個榜，都由 `tools/fetch_ranking.py` 每天產生一次，寫進 `data/ranking.json`：
+首頁只有一個榜，由 `tools/fetch_ranking.py` 每天產生一次，寫進 `data/ranking.json`：
 
 **主榜：金石堂漫畫月排行**（`tw`，取前 10 部）
 - 來源：`https://www.kingstone.com.tw/bestseller/best/book/rank/m/category/hhhh/`。
@@ -108,25 +108,15 @@
 - 升降用作品名跟上一份榜比；同一天重抓會保留原本的 `prevRank`
 - 首頁第一排書架放榜上站內有的書，不足 10 本用書池補，補的不標名次
 
-**全球熱門**（不限書池，純展示）
-- 依據：AniList `TRENDING_DESC`（GraphQL，免金鑰）
-- 這一區的作品多半不在本站書池內，**只顯示不可點**，不做詳情頁連結
-- 外文作品的繁中資料（譯名／作者／類型／**中文簡介**）放在 `data/global_zh.json`：
-  ```json
-  { "原文書名": { "titleZh": "繁中譯名", "author": "作者", "genre": ["類型"], "synopsis": "簡介" } }
-  ```
-- 全球榜每天換一批書，這些資料**不可**寫進 `ranking.json`（那是腳本產物、隔天會被覆蓋）
-- 腳本依 native → romaji → english 順序查表；查不到就只顯示原名並標「中文簡介準備中」，
-  不會擋住當日榜單。跑完會列出尚無中文簡介的書名
-- 採**累積式**：榜上出現過的作品逐步補齊，覆蓋率隨時間提高，不需要（也不可能）事先寫完
-- 🔴 `synopsis` 同樣受 §7 版權紅線約束：必須自行撰寫，**不可翻譯或複製原作官方簡介**
+**條漫推薦不是排行**：首頁下方的固定精選，不掛名次、畫面上要寫明「不是排名」，規則見 §11。
+東販（日本書店暢銷榜）只放一顆連到對方網頁的按鈕 `#tohanLink`，不搬資料，也不直連 PDF（網址每週會變）。
 
 **共同要求**
-- 任一來源抓不到、讀不出書或湊不滿 10 部：沿用上一份**連同舊日期**，並印 `::warning::`
+- 抓不到、讀不出書或湊不滿 10 部：沿用上一份**連同舊日期**，並印 `::warning::`
 - 讀榜的邏輯集中在 `assets/js/ranking.js`，不可散落各頁
 - 🔴 `ranking.json` 讀不到時，畫面寫「榜單暫時讀不到」，書架照常放書但不顯示名次、升降。
   **不可用程式排出一份假名次代替**
-- **畫面上必須寫明排名依據與資料日期**（`#rankNote`、`#globalNote`），這是誠實性要求，不是可選裝飾；不可自稱「即時」
+- **畫面上必須寫明排名依據與資料日期**（`#rankNote`），這是誠實性要求，不是可選裝飾；不可自稱「即時」
 - 🔴 `data/ranking.json` 由腳本產生，**不可手動編輯**
 
 ## 6. 程式碼準則
@@ -144,7 +134,7 @@
 - 章節 `plot` 必須是自行撰寫的劇情摘要/介紹文字，不可整篇複製漫畫原文或翻譯
 - 每章節結尾加一行：「本頁為劇情介紹，非漫畫原文，支持正版。」
 - 不盜連官方或盜版站圖片，封面可用佔位色或自行繪製 SVG
-- **能讀的外部資料只有**：金石堂的公開榜單頁與商品頁的「分級」欄、AniList 公開 API。
+- **能讀的外部資料只有**：金石堂的公開榜單頁與商品頁的「分級」欄。
   🔴 不存對方的圖片與文案，不抓其他頁面、其他網站
 - 讀取時必須：① 帶可辨識的 User-Agent，不偽裝成瀏覽器；② 每次間隔至少 1 秒，只抓湊滿 10 部需要的商品頁；
   ③ 在畫面上標明來源
@@ -157,7 +147,7 @@
 4. 點任一章節進 `chapter.html?id=xxx&ch=N` 文字正常顯示
 5. 不存在的 id / ch 顯示友善錯誤頁，不白屏
 6. 手機寬度 360px 無橫向捲軸
-7. `python3 tools/fetch_ranking.py` 可跑完，金石堂那段不出現 `::warning::`（全球榜在本機會 403，見 §13）
+7. `python3 tools/fetch_ranking.py` 可跑完，不出現 `::warning::`
 8. 把 `data/ranking.json` 暫時移走後重整首頁，書架仍有書、不白屏，說明顯示「榜單暫時讀不到」，沒有任何名次
 9. `python3 tools/stamp_assets.py --check` 通過
 10. 契約測試全綠：`node tools/check_pages.mjs`、`node tools/check_ui.mjs`、`node tools/test_library.mjs`、`python3 tools/test_data_status.py`
@@ -197,8 +187,7 @@
 3. **嚴禁評論句**：讀者感受／作品地位／銷量人氣／氣氛／留白／餘韻／經典／津津樂道。
    查不到就標 `UNVERIFIED`，**不可用評論句填字數**。
 4. **標點一律全形**（`，；：`），合併腳本會自動轉，但工作包仍須寫明。
-5. **全篇繁體中文**，不可出現簡體字。唯一例外：`wiki` 舊欄位與 `global_zh.json` 的 key
-   照抄原文（可能是簡體或外文）。
+5. **全篇繁體中文**，不可出現簡體字。唯一例外：`wiki` 舊欄位照抄原文（可能是簡體或外文）。
    ⚠️ **日文新字體也要換成繁體正字**，簡體掃描抓不到（見 §10.6）。已知對照（2026-09-12 擴充）：
    `凛→凜 条→條 寿→壽 単→單 鉄→鐵 竜→龍 沢→澤 桜→櫻 歳→歲 剣→劍 弐→貳 蔵→藏`
    `届→屆 触→觸 鴎→鷗 缶→罐 弁→辯 売→賣 険→險 駅→驛 広→廣 弾→彈 体→體 発→發`
@@ -206,7 +195,7 @@
    `経→經 続→續 戦→戰 芸→藝 医→醫`
    🔴 **「者」不是新字體，是標準繁體字**（作者／讀者），不可誤列進對照表去擋。
 6. **`genre` 只能用既有詞彙**：冒險／劇情／喜劇／奇幻／懸疑／戀愛／戰鬥／治癒／熱血／科幻／
-   競技／運動／超自然／諜戰／演藝圈。自創新詞會讓首頁篩選標籤碎裂。
+   競技／運動／超自然／諜戰／演藝圈／武俠／校園／恐怖（後三個 2027-01-01 隨條漫加入）。自創新詞會讓首頁篩選標籤碎裂。
 7. **角色譯名採台灣官方譯名**，且前 5 話與後 5 話必須一致（兩段由不同 agent 寫，合併前 grep 主要角色名）。
 8. **章節 `title` 的三段優先序**（2026-09-12 第六批確立）：
    ① 有台灣官方中譯 → 用官方的；
@@ -286,32 +275,26 @@
 - **繁化過頭的錯字簡體掃描抓不到**，要用固定詞表 grep：
   `髮表 髮生 髮現 髮出 髮動 髮言 頭發 后來 之后 然后 干淨 麵對 公裡 曆史`
 
-## 11. `data/global_zh.json`（全球榜繁中對照表）
+## 11. `data/webtoons.json`（條漫推薦）
 
-格式與規則（榜單來源與顯示行為見 §5）：
+固定精選，人工維護，沒有詳情頁也沒有逐話劇情；點書連到官方平台。
 
 ```json
-"전지적 독자 시점": {
-  "titleZh": "全知讀者視角",
-  "author": "싱숑／슬리피-C",
-  "genre": ["奇幻", "冒險"],
-  "synopsis": "自行撰寫的介紹文字。"
+{
+  "id": "omniscient-reader", "title": "全知讀者視角", "aliases": ["…"], "author": "…", "country": "KR",
+  "genre": ["奇幻", "戰鬥"], "state": "連載中", "adaptation": "…", "warning": "…", "synopsis": "…",
+  "link": { "label": "LINE WEBTOON", "url": "https://…" }, "releaseDate": "2027-01-01", "color": "#2b5c9e"
 }
 ```
 
-- 🔴 **key ＝ AniList 的原文書名（優先 native），永遠不可改成中文**。key 是查表比對鍵，
-  改了整筆再也查不到，而且原文書名會就此消失。繁中譯名是「加上去」的欄位 `titleZh`，不是替換。
-- 🔴 **畫面上原文與繁中並存**：`app.js` 的 `main = m.titleZh || m.title` ／
-  `alt = m.titleZh ? m.title : ...`，有譯名時是繁中大標＋原文小標。
-  **不可改成「有繁中就不顯示原文」。**
-- 開頭是底線的 key（如 `_說明`）會被腳本跳過，可放註記。
-- `synopsis` **65~80 字**（比章節 `plot` 短很多），其餘文體規則同 §10.2（自行撰寫、全形標點、
-  繁體、嚴禁評論句、`genre` 限既有詞彙、通常給 2 個）。
-- `author`：日文作品用漢字原名；韓國網漫保留韓文原名；中國網漫用中文。
-  原作／作畫兩人時用**全形斜線 ／** 分隔。**查不到就留空字串 `""`，不可編造。**
-- ⚠️ **譯名政策與 §10.4 刻意不同**（Frank 針對全球榜另訂）：查得到官方繁中／正式代理譯名就用官方的；
-  查不到就**自行翻譯**，畫面上不標「暫譯」，但要在回報中列出哪幾筆是自訂譯名。
-  這條**不適用於書池**，書池仍是「查不到就整本不收」。
+- `id` 規則同 §4，也不可與三個書檔重複。`genre` 用 §10.2 的詞彙。
+- **自動上架**：`releaseDate` 到了（台灣日期）網頁才顯示，不用排程。還沒到的在首頁、書庫、搜尋、本數都不出現，
+  但書圖要先算好。首頁放最新 20 部，其餘在書庫；這個月上架的掛「本月新增」，最早那一批不掛。
+- `state`：`完結`／`連載中`／`休載中`；查不到留空字串，書庫不歸「已完結」也不歸「未完結」。
+- `adaptation`、`warning` 查不到或沒有就留空字串，畫面不顯示那一行，不寫「未知」。
+- `synopsis` 60~125 字，文體規則同 §10.2（自行撰寫、全形標點、繁體、嚴禁評論句）。說明卡會整段顯示，再長手機放不下。
+- `link` 只放官方平台或書店的 `https:` 網址。只有紙本書的 `label` 寫「博客來（單行本）」，按鈕會變成「去博客來看單行本」。
+- `color` 是書皮色。加書後要算圖，做法見 `README.md`。
 
 ## 12. 資料驗收指令（改動任何資料檔後必跑）
 
@@ -332,24 +315,22 @@ print('半形標點:',{c:t.count(c) for c in ',;:' if t.count(c)} or '無')
 print(len(b),'本 ×10話 =',sum(len(x['chapters']) for x in b),'話')
 "
 
-# 全球榜對照表
+# 條漫（§11）
 python3 -c "
-import json
-zh=json.load(open('data/global_zh.json'))
-GEN={'冒險','劇情','喜劇','奇幻','懸疑','戀愛','戰鬥','治癒','熱血','科幻','競技','運動','超自然','諜戰','演藝圈'}
+import json,re
+GEN={'冒險','劇情','喜劇','奇幻','懸疑','戀愛','戰鬥','治癒','熱血','科幻','競技','運動','超自然','諜戰','演藝圈','武俠','校園','恐怖'}
+w=json.load(open('data/webtoons.json'))
+ids=[b['id'] for f in ('manga','classics','essentials') for b in json.load(open(f'data/{f}.json'))]+[b['id'] for b in w]
 bad=[]
-for k,v in zh.items():
-    if k.startswith('_'): continue
-    if not isinstance(v,dict): bad.append((k,'不是物件')); continue
-    for f in ('titleZh','author','genre','synopsis'):
-        if f not in v: bad.append((k,'缺欄位',f))
-    n=len(v.get('synopsis',''))
-    if not 60<=n<=90: bad.append((k,'簡介長度',n))
-    for g in v.get('genre',[]):
-        if g not in GEN: bad.append((k,'genre 越界',g))
-    for c in ',;:':
-        if c in v.get('synopsis',''): bad.append((k,'半形標點',c))
-print('異常:',bad or '無'); print(len([k for k in zh if not k.startswith('_')]),'筆')
+for b in w:
+    if ids.count(b['id'])>1: bad.append((b['id'],'id 重複'))
+    if not 60<=len(b['synopsis'])<=125: bad.append((b['id'],'簡介長度',len(b['synopsis'])))
+    if b['state'] not in ('','完結','連載中','休載中'): bad.append((b['id'],'state',b['state']))
+    if not re.fullmatch(r'\d{4}-\d\d-\d\d',b['releaseDate']): bad.append((b['id'],'releaseDate',b['releaseDate']))
+    if not b['link']['url'].startswith('https://'): bad.append((b['id'],'連結',b['link']['url']))
+    bad+=[(b['id'],'genre 越界',g) for g in b['genre'] if g not in GEN]
+    bad+=[(b['id'],'半形標點',c) for c in ',;:' if c in b['synopsis']]
+print('異常:',bad or '無'); print(len(w),'部')
 "
 
 # 章節標題（§10.2 第 8 條）：不可含假名或日文中點、不可填「第N話」、同書不可體例混用
@@ -378,30 +359,12 @@ print('標題異常:',bad or '無')
 # 評論句灌水抽查
 grep -o '讀者\|這部作品\|餘韻\|津津樂道' data/*.json | sort | uniq -c
 
-# 腳本跑得完、金石堂那段沒有 ::warning::
+# 腳本跑得完、沒有 ::warning::
 python3 tools/fetch_ranking.py --dry-run > /dev/null
 ```
 
 ⚠️ `--dry-run` 一定要加，否則會污染 `data/ranking.json`（腳本產物，每天早上由 GitHub Actions 覆寫）。
-本機跑 `--dry-run` 時全球榜那段會回 HTTP 403 並沿用舊資料，**這是預期行為**，原因見 §13。
 
 ## 13. 已知環境限制
 
-- **本機呼叫 AniList 會 HTTP 403**，原因是 **User-Agent**（不是 IP）。腳本送的
-  `manga-rank/1.0` 被 Cloudflare 擋，換完整瀏覽器 UA ＋ Origin ＋ Referer 就 200。
-  🔴 **不可把瀏覽器 UA 寫進 `tools/fetch_ranking.py`**——§7 明文要求帶可辨識 UA，偽裝成瀏覽器
-  等於違反自己訂的規則；且 GitHub Actions 那邊本來就跑得動，線上沒壞。要改是 Frank 的決定。
-  本機**只在需要撈候選名單時**用這條一次性唯讀指令：
-
-  ```bash
-  curl -s -H 'Content-Type: application/json' -H 'Accept: application/json' \
-   -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36' \
-   -H 'Origin: https://anilist.co' -H 'Referer: https://anilist.co/' \
-   -X POST https://graphql.anilist.co \
-   -d '{"query":"{Page(page:1,perPage:50){media(type:MANGA,sort:TRENDING_DESC,isAdult:false){id title{native romaji english} trending popularity countryOfOrigin}}}"}' \
-   > anilist50.json
-  ```
-
 - **金石堂偶爾會很慢**（2027-01-01 遇過三個請求共花兩分多鐘）。腳本每個請求 30 秒逾時、失敗重試一次，整支約 1 分鐘。
-- 改 `global_zh.json` 後**本機看不到中文**，要等 GitHub Actions 下次跑完重產 `ranking.json`，
-  這是正常的。
