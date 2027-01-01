@@ -15,7 +15,7 @@
 - 純 HTML + CSS + Vanilla JS，不引入框架（React/Vue/Tailwind 皆不用）
 - 資料層：`data/manga.json` 為唯一真相來源
 - 不使用 npm / bundler / SSR，直接用瀏覽器開啟或 `python3 -m http.server` 即可
-- 樣式：單一 `assets/css/style.css`，RWD，手機優先
+- 樣式：單一 `assets/css/shelf.css`，RWD，手機優先
 
 ## 3. 目錄結構（必須遵守）
 
@@ -31,7 +31,7 @@
 ├── essentials.html     # 必讀經典分頁：已完結名作，固定收藏
 ├── manga.html          # 詳情頁：?id=xxx（&src=classics|essentials 讀固定收藏）顯示章節列表
 ├── chapter.html        # 章節頁：?id=xxx&ch=1（&src=classics|essentials 讀固定收藏）顯示文字劇情
-├── assets/css/style.css
+├── assets/css/shelf.css
 ├── assets/js/app.js
 ├── assets/js/ranking.js
 ├── assets/js/library.js # 書庫合併／搜尋／篩選純函式，無 DOM（契約：tools/test_library.mjs）
