@@ -35,3 +35,18 @@ python3 -m http.server 8000
 - 檢查：`tools/check_*.mjs`、`tools/test_*`（清單見 `AGENTS.md` §8）
 - 程式、資料格式與內容規範：`AGENTS.md`；頁面規格：`spec.md`
 - `master` 一 push 就上線
+
+## 加一本新書怎麼算圖
+
+新書寫進 `data/*.json` 就會出現在書架上，還沒算圖時是一本素面書加文字書名。要換成正式的書：
+
+1. 準備：Blender 5.3、`cwebp`（`brew install webp`），以及放了 `LXGWWenKaiTC-Bold.ttf` 的字體資料夾（來源見 `assets/fonts/README.md`）。
+2. 算圖，書 id 可以用逗號接好幾本：
+   ```bash
+   SHELF_FONTS=<字體資料夾> blender -b --factory-startup -P tools/blender/render.py -- <輸出資料夾> books <書 id>
+   ```
+3. 壓成 WebP 放進 `assets/shelf/books/`，尺寸寫進 `assets/js/shelf-data.js`：`python3 tools/blender/pack.py <輸出資料夾>`
+4. 更新版本號：`python3 tools/stamp_assets.py`
+
+書的顏色取自 `color`、封面花紋取自第一個 `genre`、大小由 `id` 決定，不用另外設計。
+整座書櫃重算把 `books` 換成 `case`（木頭）或 `props`（擺設、招牌、素面書）。`assets/shelf/vault.webp` 是主站背景圖裁一段調亮，不經過 Blender。

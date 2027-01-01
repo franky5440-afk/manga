@@ -84,7 +84,7 @@
     if (page === 'manga' || page === 'chapter') return [srcKey() || 'manga'];
     return ['manga', 'essentials', 'classics'];
   }
-  var MAIN_BOX = { index: ['shelf', 'rankList'], library: ['libList'], essentials: ['fixedList'], timeless: ['fixedList'], manga: ['detail'], chapter: ['chapter'] };
+  var MAIN_BOX = { index: ['homeShelf'], library: ['libList'], essentials: ['fixedList'], timeless: ['fixedList'], manga: ['detail'], chapter: ['chapter'] };
   function setText(id, text) {
     var el = document.getElementById(id);
     if (el) el.textContent = text;
@@ -94,7 +94,7 @@
       var el = document.getElementById(id);
       if (el) el.innerHTML = errBox('資料載入失敗，請稍後重新整理。');
     });
-    ['dateBadge', 'heroDate', 'crumbTitle', 'crumbBook'].forEach(function (id) { setText(id, '載入失敗'); });
+    ['dateBadge', 'crumbTitle', 'crumbBook'].forEach(function (id) { setText(id, '載入失敗'); });
   }
 
   Promise.all([loadJSON('data/manga.json'), loadJSON(FIXED.classics.file), loadJSON('data/ranking.json'), loadJSON(FIXED.essentials.file)]).then(function (res) {
@@ -113,7 +113,7 @@
     else if (page === 'library') setText('dateBadge', '書庫 ' + books.length + ' 本');
     else setText('dateBadge', chart ? chart.date + ' 金石堂月榜' : '榜單暫時讀不到');
 
-    if (page === 'index') renderIndex(chart, sets.manga);
+    if (page === 'index') renderIndex(chart, sets);
     else if (page === 'essentials') renderFixed(essentialsList(sets.essentials, sets.manga), 'essentials');
     else if (page === 'timeless') renderFixed(sets.classics, 'classics');
     else if (page === 'library') renderLibrary(books);
@@ -137,60 +137,294 @@
   function chartURL(url) {
     return String(url).indexOf('https://www.kingstone.com.tw/') === 0 ? String(url) : null;
   }
-  function bookLi(m, i, head) {
-    return '<li style="--i:' + i + '" data-genre="' + esc(m.genre.join('|')) + '">' + head + cardHTML(m, bookHref(m), m.src === 'manga' ? 'pool' : m.src) + '</li>';
+  // ---------- 書櫃 ----------
+  // 位置全部由 shelf.js 算好（單位是格 px），這裡只負責變成網頁；實際大小由 CSS 變數 --u 放大
+  var ART = SHELF_ART;
+  var PROPS = ['candle', 'hourglass'].map(function (n) { return { name: n, w: ART.props[n][4] }; });
+  // 排書要用的尺寸：站內的書加上素面書
+  var sizes = {};
+  Object.keys(ART.books).forEach(function (k) { sizes[k] = ART.books[k]; });
+  Object.keys(ART.props).forEach(function (k) { if (k.indexOf('blank-') === 0) sizes[k] = { spine: ART.props[k] }; });
+  var cards = [];           // 說明卡的內容，a.book 的 data-k 指到這裡
+
+  function artURL(name) { return 'assets/shelf/' + name + '.webp?v=' + ART.v; }
+  function px(n) { return 'calc(var(--u)*' + Math.round(n * 10) / 10 + ')'; }
+  function box(x, y, w, h) { return 'left:' + px(x) + ';top:' + px(y) + ';width:' + px(w) + ';height:' + px(h); }
+
+  // 狀態依來源決定：書池看 ended、必讀經典一律完結、有生之年一律未完結
+  function statusOf(m) {
+    if (m.src === 'classics') return '未完結';
+    return m.src === 'essentials' || m.ended === true ? '完結' : '連載中';
+  }
+  // 榜上沒收錄的書與還沒算圖的書共用的素面書：紙色由書名決定，書名是網頁文字
+  function plainURL(key, wide) { return artURL('blank-' + 'abc'.charAt(xfnv1a(key) % 3) + (wide ? 'w' : 'n')); }
+  // 素面書的書名要排幾行、字多大：字多就分行，行數以塞得進書背為準
+  function titleSize(title, w, h) {
+    var len = 0;
+    for (var i = 0; i < title.length; i++) len += title.charCodeAt(i) < 256 ? .6 : 1;
+    var cols = Math.min(3, Math.ceil(len / 9));
+    return Math.min(23, (h - 34) / Math.ceil(len / cols + .4), (w - 8) / cols / 1.15);
   }
 
-  // 首頁：兩排書架 hero + 完整榜單。chart 為 null＝榜單讀不到，書架照常放書但沒有名次
-  function renderIndex(chart, pool) {
+  // 一本書。x＝左緣（從這一層最左邊起算），it＝shelf.js 排好的一筆，
+  // info：{ id, title, href, external, status, label, lines: [說明卡的幾行字], go }
+  function bookHTML(info, it, x) {
+    var plain = !info.id;
+    var size = shelfSize(sizes, it.id, it.kind);
+    var drawn = !plain && ART.books[it.id];
+    var rec = (it.kind === 'face' ? 30 : 14) * .139;          // 書比層板前緣縮進去一點
+    var style = box(x - size.ax, SHELF.floor - rec - size.ay, size.w, size.h) +
+      ';--fs:' + px(titleSize(info.title, size.adv, size.tall)) +
+      (it.rot ? ';transform-origin:' + px(size.ax) + ' ' + px(size.ay) + ';transform:rotate(' + it.rot + 'deg)' : '');
+    var src = drawn ? artURL('books/' + it.id + '-' + it.kind) : plain ? artURL(it.id) : plainURL(info.id, size.adv > 52);
+    cards.push(info);
+    return '<a class="book ' + it.kind + (drawn ? '' : ' plain') + '" data-k="' + (cards.length - 1) + '"' +
+      (info.id ? ' data-id="' + esc(info.id) + '"' : '') + (info.status ? ' data-status="' + esc(info.status) + '"' : '') +
+      (info.href ? ' href="' + esc(info.href) + '"' : '') + (info.external ? ' target="_blank" rel="noopener"' : '') +
+      ' data-x="' + Math.round(x) + '" aria-label="' + esc(info.label) + '" style="' + style + '">' +
+      '<span class="bk"><img alt="" data-src="' + esc(src) + '"><span class="bt" aria-hidden="true">' + esc(info.title) + '</span></span></a>';
+  }
+  function propHTML(p, x) {
+    var a = ART.props[p.name];
+    return '<span class="prop ' + p.name + '" aria-hidden="true" style="' + box(x + p.x - a[2], SHELF.floor - 4 - a[3], a[0], a[1]) + '">' +
+      '<img alt="" data-src="' + esc(artURL(p.name)) + '"></span>';
+  }
+  // 站內一本書的說明卡內容
+  function bookInfo(m, extra) {
+    var status = statusOf(m);
+    var max = Math.max.apply(null, m.chapters.map(function (c) { return c.num; }));
+    return {
+      id: m.id, title: m.title, href: bookHref(m), status: status,
+      label: [m.title, m.author, status].concat(extra || []).join('，'),
+      lines: [m.author, m.genre.join('・') + '｜' + status + '，' + (status === '完結' ? '全 ' : '最新 ') + max + ' 話'].concat(extra || []),
+      text: m.status ? '作品現況：' + m.status : m.synopsis,
+      go: '看章節劇情'
+    };
+  }
+
+  // 首頁整座書櫃。換寬度時格數可能變，所以整個重排；同一天同一寬度排出來一定一樣
+  function renderIndex(chart, sets) {
     var seed = chart ? chart.date : todaySeed();
-    // 書架只放點得進去的書：先放榜上站內有的，不足 10 本用書池補，補的不帶名次
-    var ranked = chart ? chart.list.filter(function (r) { return r.book; }) : [];
-    var ids = ranked.map(function (r) { return r.book.id; });
-    var fill = dailyPicks(pool, ids, seed, 10 - ranked.length);
-    ids = ids.concat(fill.map(function (m) { return m.id; }));
-    var picks = dailyPicks(pool, ids, seed, 10);
+    var ranked = chart ? chart.list : [];
+    var onShelf = ranked.filter(function (r) { return r.book; }).map(function (r) { return r.book.id; });
+    // 一本書在首頁只出現一次：先榜單，再精選，剩下的回到各自的分類
+    function rest(list) { return list.filter(function (m) { return onShelf.indexOf(m.id) === -1; }); }
+    var all = allBooks(sets);
+    var pool = all.filter(function (m) { return m.src === 'manga'; });
+    var ended = pool.filter(function (m) { return m.ended; });
+    var picks = dailyPicks(ended, onShelf, seed, 10);
+    onShelf = onShelf.concat(picks.map(function (m) { return m.id; }));
+    var essentials = all.filter(function (m) { return m.src === 'essentials'; });
+    var classics = all.filter(function (m) { return m.src === 'classics'; });
+    var groups = {
+      picks: { name: '書庫精選', note: '每日更換', href: 'library.html', books: picks },
+      ongoing: { name: '連載中', href: 'library.html?status=ongoing', books: rest(pool.filter(function (m) { return !m.ended; })) },
+      done: { name: '已完結', href: 'library.html?status=ended', books: rest(ended) },
+      essentials: { name: '必讀經典', note: '全部 ' + essentialsList(sets.essentials, sets.manga).length + ' 本', href: 'essentials.html', books: rest(essentials) },
+      classics: { name: '有生之年', note: '全部 ' + classics.length + ' 本', href: 'timeless.html', books: rest(classics) }
+    };
+    var rankInfo = ranked.map(function (r) {
+      var place = '金石堂第 ' + r.rank + ' 名';
+      if (r.book) return bookInfo(r.book, [place]);
+      return {
+        title: r.title, href: chartURL(r.url), external: true, go: '到金石堂看這本書',
+        label: r.title + '，' + place + '，本站未收錄，連到金石堂（開新分頁）', lines: [place, '本站未收錄']
+      };
+    });
+    // 素面書的寬窄看書名長短
+    var rankBooks = ranked.map(function (r) {
+      return r.book ? { id: r.book.id } : { id: 'blank-' + 'abc'.charAt(xfnv1a(r.title) % 3) + (r.title.length > 7 ? 'w' : 'n'), plain: true };
+    });
 
-    var shelf = document.getElementById('shelf');
-    shelf.innerHTML = ranked.map(function (r, i) {
-      return bookLi(r.book, i, '<span class="shelf-rank"><span class="rank">' + r.rank + '</span>' + (chart.hasPrev ? diffHTML(r.diff) : '') + '</span>');
-    }).concat(fill.map(function (m, i) {
-      return bookLi(m, ranked.length + i, '<span class="shelf-rank"><span class="diff flat">書庫精選</span></span>');
-    })).join('');
-    // 第二排「書庫精選」：不在第一排的 10 本，不顯示名次與升降
-    var shelf2 = document.getElementById('shelf2');
-    shelf2.innerHTML = picks.map(function (m, i) { return bookLi(m, i, ''); }).join('');
-
-    document.getElementById('rankList').innerHTML = chart ? chart.list.map(function (r) { return rankLi(r, chart.hasPrev); }).join('') : '';
-    initShelfMotion(shelf, 'shelfViewport', 1);
-    initShelfMotion(shelf2, 'shelfViewport2', -1);
-    renderChips(ranked.map(function (r) { return r.book; }).concat(fill, picks), shelf, shelf2);
-    setText('heroDate', chart ? chart.date : '暫時讀不到');
+    function paint(fit) {
+      cards = [];
+      var sections = [{ key: 'rank', rank: true, books: rankBooks, bays: 2 }].concat(Object.keys(groups).map(function (k) {
+        return { key: k, books: groups[k].books, bays: k === 'picks' || k === 'ongoing' ? 1 : 2 };
+      }));
+      var bayW = SHELF[fit.kind].bay, inset = SHELF[fit.kind].post / 2 + 3;
+      var rankRows = [], otherRows = [];
+      shelfHome(sections, fit, sizes, PROPS, seed).forEach(function (row, n) {
+        var isRank = row[0].key === 'rank';
+        // 榜單跨格也是同一個清單，報讀與 Tab 的順序才會是 1 到 10
+        var books = '', rest = '';
+        row.forEach(function (bay, b) {
+          var left = b * bayW + inset;
+          var props = bay.props.map(function (p) { return propHTML(p, left); }).join('');
+          if (bay.key === 'rank') {
+            books += bay.items.map(function (it) { return rankLi(ranked[bay.offset + it.index], rankInfo[bay.offset + it.index], it, left + it.x, chart.hasPrev); }).join('');
+            rest += props;
+            return;
+          }
+          var g = groups[bay.key];
+          var lis = bay.items.map(function (it) { return '<li>' + bookHTML(bookInfo(g.books[bay.offset + it.index]), it, left + it.x) + '</li>'; }).join('');
+          rest += (bay.first ? '<h2 class="shelf-tag" style="left:' + px(left) + ';top:' + px(SHELF.floor) + '"><a href="' + esc(g.href) + '">' + esc(g.name) +
+            '<small>' + esc(g.note || '全部') + '</small></a></h2>' : '') + '<ol aria-label="' + esc(g.name) + '">' + lis + '</ol>' + props;
+        });
+        var html = '<div class="shelf-row r' + (n ? 2 + n % 2 : 1) + '">' +
+          (isRank ? '<ol start="' + (row[0].offset + 1) + '" aria-label="金石堂漫畫月排行">' + books + '</ol>' : '') + rest + '</div>';
+        (isRank ? rankRows : otherRows).push(html);
+      });
+      document.getElementById('rankList').innerHTML = rankRows.join('');
+      document.getElementById('homeShelf').innerHTML = otherRows.join('');
+    }
+    mountCase(paint);
     renderRankNote(chart);
   }
 
-  // 榜單一列：站內有的進詳情頁，沒有的連到金石堂商品頁
-  function rankLi(r, hasPrev) {
-    var m = r.book;
-    var url = m ? bookHref(m) : chartURL(r.url);
-    var attrs = (url ? ' href="' + esc(url) + '"' : '') + (m ? '' : ' target="_blank" rel="noopener"');
-    return '<li><a class="card"' + attrs + '>' +
-      coverHTML(m || { title: r.title, author: '' }, 'sm') +
-      '<span class="card-body">' +
-      '<span class="card-head"><span class="rank">' + r.rank + '</span>' + (hasPrev ? diffHTML(r.diff) : '') +
-      '<span class="score">原榜第 ' + r.chartRank + ' 名</span></span>' +
-      '<b>' + esc(m ? m.title : r.title) + '</b>' +
-      (m ? '<small>' + esc(m.author) + ' · ' + m.genre.map(esc).join(' / ') + '</small>' +
-        '<span class="syn">' + esc(m.synopsis.slice(0, 40)) + '…</span>'
-        : '<small>本站未收錄</small><span class="syn">到金石堂看這本書</span>') +
-      '</span></a></li>';
+  // 榜單的一本：名次牌掛在層板前緣，升降牌掛在名次牌下面
+  function rankLi(r, info, it, x, hasPrev) {
+    var w = shelfSize(sizes, it.id, it.kind).adv;
+    return '<li>' + bookHTML(info, it, x) +
+      (r.book ? '' : '<span class="slip" style="left:' + px(x + w / 2) + '">本站<br>未收錄</span>') +
+      '<span class="plate" style="left:' + px(x + w / 2) + ';top:' + px(SHELF.floor - 3) + '">第 <b class="rank">' + r.rank + '</b> 名</span>' +
+      (hasPrev ? '<span class="hang" style="left:' + px(x + w / 2) + ';top:' + px(SHELF.floor + 23) + '">' + diffHTML(r.diff) + '</span>' : '') + '</li>';
   }
+
+  // 書櫃放進頁面：量寬度、定放大倍率，格數變了才重排
+  function mountCase(paint) {
+    var root = document.documentElement, shape = '';
+    function fitAll() {
+      if (root.clientWidth < 200) return;      // 瀏覽器拍整頁或縮到最小時會短暫變成 1 px，不要為它重排
+      var fit = shelfFit(root.clientWidth);
+      root.style.setProperty('--u', fit.unit + 'px');
+      root.setAttribute('data-case', fit.kind);
+      if (shape === fit.kind + fit.bays) return;
+      shape = fit.kind + fit.bays;
+      closeCard();
+      paint(fit);
+      watchImages();
+    }
+    fitAll();
+    // 排完書可能多出直向捲軸、寬度變窄，再量一次
+    fitAll();
+    window.addEventListener('resize', function () { closeCard(); fitAll(); });
+  }
+
+  // 圖等那一層快捲到了才載
+  var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      loadImages(e.target);
+    });
+  }, { rootMargin: '250px 0px' }) : null;
+  function watchImages() {
+    Array.prototype.forEach.call(document.querySelectorAll('.shelf-row'), function (row) {
+      if (seen) seen.observe(row); else loadImages(row);
+    });
+  }
+  function loadImages(row) {
+    Array.prototype.forEach.call(row.querySelectorAll('img[data-src]'), function (img) {
+      var a = img.closest('a.book');
+      // 缺圖：換成素面書加文字書名；連素面書都沒有就只剩底色，書還是在
+      if (a) img.onload = function () { a.classList.add('ok'); };
+      if (a) img.onerror = function () {
+        if (a.classList.contains('plain')) { a.classList.add('bare'); img.remove(); return; }
+        a.classList.add('plain');
+        img.src = plainURL(a.getAttribute('data-id'), a.classList.contains('face'));
+      };
+      img.src = img.getAttribute('data-src');
+      img.removeAttribute('data-src');
+    });
+  }
+
+  // ---------- 抽出書與說明卡 ----------
+  var opened = null;        // 目前抽出來的那本
+  var card = document.getElementById('bookCard');
+
+  function openCard(a, touch) {
+    if (opened === a) return;
+    if (opened) opened.classList.remove('on');
+    opened = a;
+    a.classList.add('on');
+    pullOut(a);
+    var info = cards[a.getAttribute('data-k')];
+    card.innerHTML = '<a tabindex="-1"' + (info.href ? ' href="' + esc(info.href) + '"' : '') + (info.external ? ' target="_blank" rel="noopener"' : '') + '>' +
+      '<b>' + esc(info.title) + '</b>' + info.lines.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') +
+      (info.text ? '<span class="bc-text">' + esc(info.text) + '</span>' : '') + '<u>' + esc(info.go) + ' →</u></a>';
+    card.classList.toggle('sheet', !!touch);
+    card.classList.add('show');
+    card.style.left = card.style.top = '';
+    if (touch) {
+      // 說明卡在畫面下方，靠下面的書會被蓋住，往上捲一點讓出來
+      var hidden = a.getBoundingClientRect().bottom + 12 - card.getBoundingClientRect().top;
+      if (hidden > 0) window.scrollBy({ top: hidden, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      return;
+    }
+    // 卡片放在書的右邊，放不下換左邊；不蓋到書，也不超出畫面下緣
+    var r = a.getBoundingClientRect(), root = document.documentElement;
+    var pull = a.classList.contains('spine') && a.pullBox ? a.pullBox : { left: r.left, right: r.right };
+    var w = card.offsetWidth, h = card.offsetHeight;
+    var left = pull.right + 10;
+    if (left + w > root.clientWidth - 8) left = Math.min(pull.left, r.left) - w - 10;
+    var top = Math.max(8, Math.min(r.top + 6, window.innerHeight - h - 12));
+    card.style.left = Math.max(8, left) + window.pageXOffset + 'px';
+    card.style.top = top + window.pageYOffset + 'px';
+  }
+  function closeCard() {
+    if (opened) opened.classList.remove('on');
+    opened = null;
+    if (card) card.classList.remove('show');
+  }
+  // 抽出來的圖用到才載；靠近書櫃左右邊的書往內挪，不超出畫面
+  function pullOut(a) {
+    var kinds = ART.books[a.getAttribute('data-id')];
+    if (!kinds || !kinds.pull || !a.classList.contains('spine') || a.classList.contains('plain')) return;
+    var u = parseFloat(document.documentElement.style.getPropertyValue('--u'));
+    var p = kinds.pull, s = kinds.spine, x = Number(a.getAttribute('data-x'));
+    var room = document.documentElement.clientWidth / u;
+    var left = Math.max(2, Math.min(x - 8 - p[2], room - p[0] - 2));
+    a.pullBox = { left: left * u, right: (left + p[0]) * u };
+    if (a.querySelector('.pull')) return;
+    var img = new Image();
+    img.className = 'pull';
+    img.alt = '';
+    img.style.cssText = box(left - (x - s[2]), s[3] - p[3], p[0], p[1]);
+    img.onload = function () { a.classList.add('pulled'); };
+    img.src = artURL('books/' + a.getAttribute('data-id') + '-pull');
+    a.querySelector('.bk').appendChild(img);
+  }
+
+  // 滑鼠：移上去就抽出，點一下進去。觸控：第一下抽出，第二下或點說明卡才進去。鍵盤：Tab 抽出、Enter 進去、Esc 收回
+  function bindCard() {
+    if (!card) return;
+    var touch = false, wasOpen = false, pressedAt = 0;
+    function bookOf(e) { return e.target.closest ? e.target.closest('a.book') : null; }
+    document.addEventListener('pointerdown', function (e) {
+      touch = e.pointerType === 'touch';
+      pressedAt = Date.now();
+      wasOpen = opened !== null && opened === bookOf(e);
+    }, true);
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType === 'touch') return;
+      var a = bookOf(e);
+      if (a) openCard(a);
+      else if (opened && opened !== document.activeElement) closeCard();
+    });
+    document.addEventListener('focusin', function (e) {
+      if (Date.now() - pressedAt < 600) return;      // 手指或滑鼠按下去帶來的焦點不算
+      var a = bookOf(e);
+      if (a) openCard(a); else closeCard();
+    });
+    document.addEventListener('click', function (e) {
+      var a = bookOf(e);
+      var byTouch = touch && Date.now() - pressedAt < 1500;
+      if (a && byTouch && !wasOpen) {
+        e.preventDefault();
+        openCard(a, true);
+      } else if (!a && !card.contains(e.target)) closeCard();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCard(); });
+    // 從詳情頁按上一頁回來，書要是收好的
+    window.addEventListener('pageshow', closeCard);
+  }
+  bindCard();
 
   // 榜單依據要寫在畫面上，不然使用者無從判斷這個排名是怎麼來的
   function renderRankNote(chart) {
     var el = document.getElementById('rankNote');
     if (!chart) {
-      el.textContent = '榜單暫時讀不到，請稍後再來看。';
+      el.textContent = '金石堂的榜單暫時讀不到，請稍後再來看。下面的書照常可以翻。';
       return;
     }
     var url = chartURL(chart.sourceUrl);
@@ -264,7 +498,7 @@
     var statusEl = document.getElementById('libStatus');
     var countEl = document.getElementById('libCount');
     var listEl = document.getElementById('libList');
-    var state = { q: qs('q') || '', genre: '全部', status: 'all' };
+    var state = { q: qs('q') || '', genre: '全部', status: /^(ended|ongoing)$/.test(qs('status')) ? qs('status') : 'all' };
     if (searchEl) searchEl.value = state.q;
 
     // 狀態依來源：書池看 ended、必讀經典一律完結、有生之年一律未完結
@@ -421,142 +655,6 @@
     nav.innerHTML = step(prev, '上一話') +
       '<a class="btn ghost" href="manga.html?id=' + esc(m.id) + suffix + '">章節列表</a>' +
       step(next, '下一話');
-  }
-
-  // 首頁書列：無縫漂移 + 拖曳慣性。漂移與拖曳只動 <ol> 的 transform，
-  // hover 轉正動 .book-obj、鄰居讓位動 <li>，三層各自獨立才不會互相蓋掉。
-  // 兩排各呼叫一次（第二排方向相反），暫停、拖曳、循環各自獨立。
-  function initShelfMotion(shelf, viewportId, dir) {
-    var viewport = document.getElementById(viewportId || 'shelfViewport');
-    if (!shelf || !viewport) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // 複製一組接在後面做無縫循環；複製的那組不入無障礙樹也不吃 Tab
-    var originals = Array.prototype.slice.call(shelf.children);
-    originals.forEach(function (li) {
-      var c = li.cloneNode(true);
-      c.classList.add('clone');
-      c.style.setProperty('--i', String(originals.length + originals.indexOf(li)));
-      c.setAttribute('aria-hidden', 'true');
-      var a = c.querySelector('a');
-      if (a) a.setAttribute('tabindex', '-1');
-      shelf.appendChild(c);
-    });
-
-    // 一組的寬度用 offsetWidth 量（不含 transform），漂移超過就整組歸位
-    var groupW = 0;
-    function measure() {
-      groupW = originals.reduce(function (sum, li) {
-        return sum + li.offsetWidth + parseFloat(getComputedStyle(li).marginRight || 0);
-      }, 0);
-    }
-    measure();
-    window.addEventListener('resize', measure);
-
-    var x = 0, vel = (dir || 1) < 0 ? 28 : -28, drift = 0, last = 0;
-    var hovering = false, pressed = false, dragging = false, pauseUntil = 0;
-
-    function frame(t) {
-      var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
-      last = t;
-      if (!pressed) {
-        if (Math.abs(drift) > 2) {
-          x += drift * dt;                    // 放手後的慣性，約每秒衰減到 5%
-          drift *= Math.pow(0.046, dt);
-        } else if (!hovering && t > pauseUntil) {
-          x += vel * dt;
-        }
-      }
-      if (groupW > 0) {
-        while (x <= -groupW) x += groupW;
-        while (x > 0) x -= groupW;
-      }
-      shelf.style.transform = 'translate3d(' + x + 'px,0,0)';
-      requestAnimationFrame(frame);
-    }
-    if (!reduce) requestAnimationFrame(frame);
-
-    viewport.addEventListener('mouseenter', function () { hovering = true; });
-    viewport.addEventListener('mouseleave', function () { hovering = false; });
-    viewport.addEventListener('focusin', function () { hovering = true; });
-    viewport.addEventListener('focusout', function () { hovering = false; });
-    // 類型篩選後讓畫面定格一下，看清楚剩哪幾本
-    shelf.pauseDrift = function (ms) { pauseUntil = performance.now() + ms; };
-
-    // 拖曳：移動超過 6px 才算，並在那時才 setPointerCapture。
-    // 一按下就 capture 的話，click 會被導到外框，滑鼠點書就進不去詳情頁
-    var startX = 0, lastX = 0, lastT = 0, dragEndAt = 0;
-    viewport.addEventListener('pointerdown', function (e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      pressed = true; drift = 0;
-      startX = lastX = e.clientX; lastT = performance.now();
-    });
-    viewport.addEventListener('pointermove', function (e) {
-      if (!pressed) return;
-      if (e.buttons === 0) { endDrag(e); return; }   // 還沒 capture 就在框外放開，收不到 pointerup
-      if (!dragging) {
-        if (Math.abs(e.clientX - startX) <= 6) return;
-        dragging = true;
-        viewport.setPointerCapture(e.pointerId);
-        viewport.classList.add('dragging');
-      }
-      var dx = e.clientX - lastX;
-      var now = performance.now();
-      x += dx;
-      if (now > lastT) drift = dx / ((now - lastT) / 1000);
-      lastX = e.clientX; lastT = now;
-    });
-    // 書卡是連結，瀏覽器預設會改成「拖走連結」而中斷書架拖曳
-    viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    function endDrag(e) {
-      pressed = false;
-      if (!dragging) return;
-      dragging = false;
-      // 用時間窗而不是留一個旗標，旗標若沒被下一次 click 清掉會誤擋真正的點擊
-      dragEndAt = performance.now();
-      if (performance.now() - lastT > 120) drift = 0;   // 停手太久就不要甩出去
-      viewport.classList.remove('dragging');
-      if (viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
-    }
-    viewport.addEventListener('pointerup', endDrag);
-    viewport.addEventListener('pointercancel', endDrag);
-    viewport.addEventListener('click', function (e) {
-      if (dragEndAt && performance.now() - dragEndAt < 300) { e.preventDefault(); e.stopPropagation(); }
-    }, true);
-  }
-
-  // 類型 chips：15 種類型全放會排到天邊，只取最常出現的前 6 種（兩排合併統計，同時作用在兩排）
-  function renderChips(list, shelf, shelf2) {
-    var box = document.getElementById('genreChips');
-    var count = {};
-    list.forEach(function (m) {
-      m.genre.forEach(function (g) { count[g] = (count[g] || 0) + 1; });
-    });
-    var top = Object.keys(count).sort(function (a, b) {
-      return count[b] - count[a] || a.localeCompare(b, 'zh-Hant');
-    }).slice(0, 6);
-
-    box.innerHTML = ['全部'].concat(top).map(function (g, i) {
-      return '<button type="button" class="chip" data-g="' + esc(g) + '"' +
-        ' aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(g) + '</button>';
-    }).join('');
-
-    box.addEventListener('click', function (e) {
-      var btn = e.target.closest('.chip');
-      if (!btn) return;
-      var g = btn.getAttribute('data-g');
-      Array.prototype.forEach.call(box.children, function (b) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      // 只改亮暗，不重排也不動 ranking 結果；兩排各自獨立加減 .dim
-      [shelf, shelf2].forEach(function (row) {
-        Array.prototype.forEach.call(row.children, function (li) {
-          var hit = g === '全部' || (li.getAttribute('data-genre') || '').split('|').indexOf(g) > -1;
-          li.classList.toggle('dim', !hit);
-        });
-        if (row.pauseDrift) row.pauseDrift(1200);
-      });
-    });
   }
 
   // 站內分頁亮起目前所在分頁（靜態 aria-current 為主，此為詳情/章節頁的補強）
