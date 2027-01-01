@@ -12,7 +12,10 @@ function ok(cond, msg) { if (!cond) throw new Error(msg); }
 
 const PAGES = ['index.html', 'library.html', 'essentials.html', 'timeless.html', 'manga.html', 'chapter.html'];
 const cards = (html) => booksIn(html).length;
-const TOTAL = ['manga', 'essentials', 'classics'].reduce((n, f) => n + JSON.parse(read('data/' + f + '.json')).length, 0);
+// 條漫到了上架日（台灣日期）才算進書庫
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
+const WEBTOONS = JSON.parse(read('data/webtoons.json')).filter((b) => b.releaseDate <= today).length;
+const TOTAL = ['manga', 'essentials', 'classics'].reduce((n, f) => n + JSON.parse(read('data/' + f + '.json')).length, WEBTOONS);
 const ESS = JSON.parse(read('data/essentials.json')).length + JSON.parse(read('data/manga.json')).filter((b) => b.ended === true).length;
 
 // ── 頁面結構 ──────────────────────────────────────────────
@@ -39,7 +42,7 @@ for (const p of PAGES) {
 }
 
 // ── render ───────────────────────────────────────────────
-await test('library：無查詢時列出三檔全部書（' + TOTAL + ' 本），計數文字含總數', async () => {
+await test('library：無查詢時列出三檔全部書加已上架條漫（' + TOTAL + ' 本），計數文字含總數', async () => {
   const els = await render('library', '');
   ok(cards(els.libList.innerHTML) === TOTAL, '書數=' + cards(els.libList.innerHTML));
   ok(els.libCount.textContent.includes(String(TOTAL)), 'libCount=' + JSON.stringify(els.libCount.textContent));
@@ -73,12 +76,12 @@ await test('library：查無結果顯示友善訊息，且查詢字串經過跳�
   ok((els.libList.innerHTML + els.libCount.textContent).includes('找不到'), '缺少「找不到」訊息');
   ok(!shown.includes('<img src=x'), '查詢字串未跳脫就寫進 innerHTML');
 });
-await test('library：類型按鈕由 genreCounts 產生，第一顆是「全部」；完結狀態三顆', async () => {
+await test('library：類型按鈕由 genreCounts 產生，第一顆是「全部」；完結狀態四顆', async () => {
   const els = await render('library', '');
   const g = [...els.libChips.innerHTML.matchAll(/<button[^>]*data-g="([^"]*)"/g)].map((m) => m[1]);
   ok(g.length >= 2 && g[0] === '全部', '類型按鈕：' + g.join());
   const s = [...els.libStatus.innerHTML.matchAll(/<button[^>]*data-s="([^"]*)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2]]);
-  ok(JSON.stringify(s) === JSON.stringify([['all', '全部'], ['ended', '已完結'], ['ongoing', '未完結']]), '實際 ' + JSON.stringify(s));
+  ok(JSON.stringify(s) === JSON.stringify([['all', '全部'], ['ended', '已完結'], ['ongoing', '未完結'], ['webtoon', '條漫']]), '實際 ' + JSON.stringify(s));
 });
 
 await test('library：右上角 badge 顯示「書庫 N 本」（不是熱度榜日期）', async () => {

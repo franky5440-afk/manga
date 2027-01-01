@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 export const SCRIPTS = ['ranking', 'library', 'shelf-data', 'shelf', 'app'].map((n) => 'assets/js/' + n + '.js');
-const IDS = ['dateBadge', 'rankNote', 'rankList', 'homeShelf', 'globalList', 'globalNote', 'fixedList', 'libList', 'libCount', 'libChips',
+const IDS = ['dateBadge', 'rankNote', 'rankList', 'homeShelf', 'webtoonShelf', 'webtoonNote', 'fixedList', 'libList', 'libCount', 'libChips',
   'libStatus', 'libSearch', 'detail', 'chList', 'chapter', 'chNav', 'crumbTitle', 'crumbCh', 'crumbHome', 'crumbBook'];
 
 // o.width＝視窗寬；o.patch(data, url) 可以改資料；o.source(text, file) 可以改程式，用來確認檢查真的會紅

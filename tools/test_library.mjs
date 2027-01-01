@@ -144,6 +144,33 @@ test('filterBooks：類型與狀態同時生效', () => {
   assert.deepEqual(ids(L.filterBooks(all(), { genre: '冒險', status: 'ongoing' })), ['m1', 'c1']);
 });
 
+// ── 條漫 ──────────────────────────────────────────────────
+const webtoons = [
+  { id: 'w1', title: '甲', aliases: ['別名甲'], genre: ['武俠'], state: '完結', releaseDate: '2027-01-01' },
+  { id: 'w2', title: '乙', genre: ['校園'], state: '', releaseDate: '2027-01-01' },
+  { id: 'w3', title: '丙', genre: ['恐怖'], state: '連載中', releaseDate: '2027-02-01' },
+  { id: 'w4', title: '日期寫壞', genre: [], state: '完結', releaseDate: '2027/01/01' }
+];
+test('releasedWebtoons：到了上架日才出現、新的在前、日期寫壞的不收', () => {
+  assert.deepEqual(ids(L.releasedWebtoons(webtoons, '2026-12-31')), []);
+  assert.deepEqual(ids(L.releasedWebtoons(webtoons, '2027-01-31')), ['w1', 'w2']);
+  assert.deepEqual(ids(L.releasedWebtoons(webtoons, '2027-02-01')), ['w3', 'w1', 'w2']);
+});
+test('releasedWebtoons：「本月新增」只給這個月上架的，第一批不掛', () => {
+  const isNew = (day) => Array.from(L.releasedWebtoons(webtoons, day)).filter((b) => b.isNew).map((b) => b.id);
+  assert.deepEqual(isNew('2027-01-15'), []);
+  assert.deepEqual(isNew('2027-02-15'), ['w3']);
+  assert.deepEqual(isNew('2027-03-01'), []);
+});
+test('條漫的篩選與搜尋：沒有狀態的兩邊都不歸，別名找得到', () => {
+  const list = L.releasedWebtoons(webtoons, '2027-02-01');
+  assert.deepEqual(ids(L.filterBooks(list, { status: 'ended' })), ['w1']);
+  assert.deepEqual(ids(L.filterBooks(list, { status: 'ongoing' })), ['w3']);
+  assert.deepEqual(ids(L.filterBooks(list, { status: 'webtoon' })), ['w3', 'w1', 'w2']);
+  assert.deepEqual(ids(L.filterBooks(all(), { status: 'webtoon' })), []);
+  assert.deepEqual(ids(L.searchBooks(list, '別名甲')), ['w1']);
+});
+
 // ── genreCounts ───────────────────────────────────────────
 test('genreCounts：回傳 {genre, count}，數量遞減', () => {
   const r = arr(L.genreCounts(all()));

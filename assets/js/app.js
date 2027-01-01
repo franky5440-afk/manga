@@ -75,29 +75,31 @@
   // 資料還沒到就先量好書櫃大小，頁首才不會先撐高再縮回去
   if (document.querySelector('.bookcase')) fitCase();
 
-  Promise.all([loadJSON('data/manga.json'), loadJSON(FIXED.classics.file), loadJSON('data/ranking.json'), loadJSON(FIXED.essentials.file)]).then(function (res) {
+  Promise.all([loadJSON('data/manga.json'), loadJSON(FIXED.classics.file), loadJSON('data/ranking.json'), loadJSON(FIXED.essentials.file),
+    page === 'index' || page === 'library' ? loadJSON('data/webtoons.json') : null]).then(function (res) {
     var sets = { manga: res[0], classics: res[1], essentials: res[3] };
     var live = res[2];
-    if (page === 'index') renderGlobal(live);
+    var webtoons = Array.isArray(res[4]) ? releasedWebtoons(res[4], todaySeed()) : null;
     if (!neededSets().every(function (k) { return Array.isArray(sets[k]) && sets[k].length; })) {
       showLoadError();
-      scrollToGlobal();
+      if (page === 'index') mountCase(webtoonPainter(webtoons));
+      scrollToWebtoon();
       return;
     }
     var books = allBooks(sets);
     var chart = getChart(live, books);
     if (page === 'essentials') setText('dateBadge', FIXED.essentials.text + ' ' + essentialsList(sets.essentials, sets.manga).length + ' 本');
     else if (page === 'timeless') setText('dateBadge', FIXED.classics.text + ' ' + sets.classics.length + ' 本');
-    else if (page === 'library') setText('dateBadge', '書庫 ' + books.length + ' 本');
+    else if (page === 'library') setText('dateBadge', '書庫 ' + (books = books.concat(webtoons || [])).length + ' 本');
     else setText('dateBadge', chart ? chart.date + ' 金石堂月榜' : '榜單暫時讀不到');
 
-    if (page === 'index') renderIndex(chart, sets);
+    if (page === 'index') renderIndex(chart, sets, webtoonPainter(webtoons));
     else if (page === 'essentials') renderFixed(essentialsList(sets.essentials, sets.manga), 'essentials');
     else if (page === 'timeless') renderFixed(books.filter(function (b) { return b.src === 'classics'; }), 'classics');
-    else if (page === 'library') renderLibrary(books);
+    else if (page === 'library') renderLibrary(books, !webtoons);
     else if (page === 'manga') renderManga(sets, chart);
     else if (page === 'chapter') renderChapter(sets);
-    scrollToGlobal();
+    scrollToWebtoon();
   }).catch(function (e) {
     console.error(e);
     showLoadError();
@@ -159,7 +161,7 @@
     cards.push(info);
     return '<a class="book ' + it.kind + (drawn ? '' : ' plain') + (loaded[src] ? ' ok' : '') + '" data-k="' + (cards.length - 1) + '"' +
       (info.id ? ' data-id="' + esc(info.id) + '"' : '') + (info.status ? ' data-status="' + esc(info.status) + '"' : '') +
-      (info.href ? ' href="' + esc(info.href) + '"' : '') + (info.external ? ' target="_blank" rel="noopener"' : '') +
+      (info.href ? ' href="' + esc(info.href) + '"' : ' tabindex="0" role="img"') + (info.external ? ' target="_blank" rel="noopener"' : '') +
       ' data-x="' + Math.round(x) + '" aria-label="' + esc(info.label) + '" style="' + style + '">' +
       '<span class="bk"><img alt="" ' + (loaded[src] ? 'src' : 'data-src') + '="' + esc(src) + '"><span class="bt" aria-hidden="true">' + esc(info.title) + '</span></span></a>';
   }
@@ -170,6 +172,7 @@
   }
   // 站內一本書的說明卡內容
   function bookInfo(m, extra) {
+    if (m.src === 'webtoon') return webtoonInfo(m);
     var status = statusOf(m);
     var max = Math.max.apply(null, m.chapters.map(function (c) { return c.num; }));
     return {
@@ -182,7 +185,7 @@
   }
 
   // 首頁整座書櫃。換寬度時格數可能變，所以整個重排；同一天同一寬度排出來一定一樣
-  function renderIndex(chart, sets) {
+  function renderIndex(chart, sets, paintWebtoons) {
     var seed = chart ? chart.date : todaySeed();
     var ranked = chart ? chart.list : [];
     var onShelf = ranked.filter(function (r) { return r.book; }).map(function (r) { return r.book.id; });
@@ -216,7 +219,6 @@
     });
 
     function paint(fit) {
-      cards = [];
       var sections = [{ key: 'rank', rank: true, books: rankBooks, bays: 2 }].concat(Object.keys(groups).map(function (k) {
         return { key: k, books: groups[k].books, bays: k === 'picks' || k === 'ongoing' ? 1 : 2 };
       }));
@@ -245,6 +247,7 @@
       });
       document.getElementById('rankList').innerHTML = rankRows.join('');
       document.getElementById('homeShelf').innerHTML = otherRows.join('');
+      paintWebtoons();
     }
     mountCase(paint);
     renderRankNote(chart);
@@ -274,6 +277,7 @@
     function draw() {
       if (!fit) return;
       closeCard();
+      cards = [];
       paint(fit);
       watchImages();
     }
@@ -292,13 +296,16 @@
 
   // 一整面書櫃的 HTML（書庫、必讀經典、有生之年）。infos＝每本書的說明卡內容，順序就是排書的順序
   function wallHTML(infos, name, seed, minRows) {
-    cards = [];
     var bayW = SHELF[fit.kind].bay, inset = SHELF[fit.kind].post / 2 + 3;
     return shelfWall(infos, fit, sizes, PROPS, seed, minRows).map(function (row, n) {
       var lis = '', props = '';
       row.forEach(function (bay, b) {
         var left = b * bayW + inset;
-        lis += bay.items.map(function (it) { return '<li>' + bookHTML(infos[bay.offset + it.index], it, left + it.x) + '</li>'; }).join('');
+        lis += bay.items.map(function (it) {
+          var info = infos[bay.offset + it.index], x = left + it.x;
+          return '<li>' + bookHTML(info, it, x) +
+            (info.isNew ? '<span class="new-tag" style="left:' + px(x + shelfSize(sizes, it.id, it.kind).adv / 2) + '">本月<br>新增</span>' : '') + '</li>';
+        }).join('');
         props += bay.props.map(function (p) { return propHTML(p, left); }).join('');
       });
       return '<div class="shelf-row r' + (n ? 2 + n % 2 : 1) + '"><ol start="' + (row[0].offset + 1) + '" aria-label="' + esc(name) + '，第 ' + (n + 1) + ' 層">' + lis + '</ol>' + props + '</div>';
@@ -349,14 +356,19 @@
     var info = cards[a.getAttribute('data-k')];
     card.innerHTML = '<a tabindex="-1"' + (info.href ? ' href="' + esc(info.href) + '"' : '') + (info.external ? ' target="_blank" rel="noopener"' : '') + '>' +
       '<b>' + esc(info.title) + '</b>' + info.lines.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') +
-      (info.text ? '<span class="bc-text">' + esc(info.text) + '</span>' : '') + '<u>' + esc(info.go) + ' →</u></a>';
+      (info.warning ? '<em>內容提醒：' + esc(info.warning) + '</em>' : '') +
+      (info.text ? '<span class="bc-text">' + esc(info.text) + '</span>' : '') + (info.href ? '<u>' + esc(info.go) + ' →</u>' : '') + '</a>';
+    card.classList.toggle('full', !!info.full);
+    card.classList.remove('top');
     card.classList.toggle('sheet', !!touch);
     card.classList.add('show');
     card.style.left = card.style.top = '';
     if (touch) {
       // 說明卡在畫面下方，靠下面的書會被蓋住，往上捲一點讓出來
       var hidden = a.getBoundingClientRect().bottom + 12 - card.getBoundingClientRect().top;
-      if (hidden > 0) window.scrollBy({ top: hidden, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      // 已經在頁面最下面、捲不動了，說明卡改放上面
+      if (hidden > document.documentElement.scrollHeight - window.innerHeight - window.pageYOffset) card.classList.add('top');
+      else if (hidden > 0) window.scrollBy({ top: hidden, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       return;
     }
     // 卡片放在書的右邊，放不下換左邊；不蓋到書，也不超出畫面下緣
@@ -440,50 +452,34 @@
       '整理，資料日期 ' + esc(chart.date) + '。同系列合併，取最前面的名次；不含限制級與未標分級的書。';
   }
 
-  // 全球榜：AniList trending 前 10，不限本站書池，所以純展示不可點
-  function renderGlobal(live) {
-    var box = document.getElementById('globalList');
-    var rows = live && live.global && live.global.list;
-    if (!rows || !rows.length) {
-      box.innerHTML = '<li class="global-empty">全球榜資料暫時無法載入。</li>';
-      return;
-    }
-    // 舊檔沒有 fetchedAt，退回整份檔的產生日期
-    var day = live.global.fetchedAt || String(live.generatedAt || '').slice(0, 10);
-    setText('globalNote', 'AniList trending 前 10，資料日期 ' + day + '。涵蓋日本、韓國、中國等各地作品，不限本站收錄範圍，因此僅供對照、不提供劇情頁。');
-    var COUNTRY = { JP: '日本', KR: '韓國', CN: '中國', TW: '台灣' };
-    box.innerHTML = rows.map(function (m) {
-      // 有繁中譯名就當主標，原文退為副標；沒有就照原文顯示，不阻擋當日榜單
-      var main = m.titleZh || m.title;
-      var alt = m.titleZh ? m.title : (m.romaji !== m.title ? m.romaji : '');
-      // 類型優先用人工譯過的繁中，沒有才退回 AniList 的英文分類
-      var tags = (m.genreZh && m.genreZh.length ? m.genreZh : (m.genres || [])).slice(0, 3);
-      var sub = [COUNTRY[m.country] || m.country].concat(tags).filter(Boolean).join(' · ');
-      var body = m.synopsisZh
-        ? '<span class="g-syn">' + esc(m.synopsisZh) + '</span>'
-        : '<span class="g-syn pending">中文簡介準備中</span>';
-      // ranking.json 的內容源自外部 API，數值欄位一律轉數字再輸出，不直接拼進 HTML
-      return '<li><span class="g-head"><span class="g-rank">' + (Number(m.rank) || 0) + '</span>' +
-        '<span class="g-heat">' + (Number(m.trending) || 0) + '</span></span>' +
-        '<span class="g-body"><b>' + esc(main) + '</b>' +
-        (alt ? '<small>' + esc(alt) + '</small>' : '') +
-        '<small class="g-tags">' + esc(sub) + (m.authorZh ? ' · ' + esc(m.authorZh) : '') + '</small>' +
-        body + '</span></li>';
-    }).join('');
+  // ---------- 條漫推薦 ----------
+  // 固定精選，不是排名。點書連到官方平台，本站沒有詳情頁
+  var WEBTOON_HOME = 20;
+  function webtoonInfo(m) {
+    var link = m.link || {};
+    var shop = String(link.label).match(/^(.+)（(.+)）$/);     // 只有紙本書的寫成「博客來（單行本）」
+    var href = /^https:\/\//i.test(link.url) ? String(link.url) : null;     // 資料檔的網址只放行 https
+    return {
+      id: m.id, title: m.title, href: href, external: true, status: m.state, isNew: m.isNew, full: true,
+      label: [m.title, m.author, '條漫', m.state, href && '連到 ' + link.label + '（開新分頁）'].filter(Boolean).join('，'),
+      lines: [m.author, [m.genre.join('・'), m.state].filter(Boolean).join('｜'), m.adaptation && '改編：' + m.adaptation].filter(Boolean),
+      warning: m.warning, text: m.synopsis, go: shop ? '去' + shop[1] + '看' + shop[2] : '去 ' + link.label + ' 看'
+    };
   }
-
-  // 從別頁點「全球榜」進來時，瀏覽器當下找不到內容可停（榜單還沒畫），所以畫完再捲一次。
-  // 停的位置要露出標題與說明，又不能被固定頁首蓋住；頁首在手機會換行變高，只能現場量
-  function scrollToGlobal() {
-    if (page !== 'index') return;
-    var list = document.getElementById('globalList');
-    function setMargin() {
-      var above = list.getBoundingClientRect().top - document.querySelector('.global-section').getBoundingClientRect().top;
-      list.style.scrollMarginTop = above + document.querySelector('.site-header').offsetHeight + 'px';
+  // list＝已上架的條漫，讀不到是 null。回傳畫書架的函式，首頁重排時一起畫
+  function webtoonPainter(list) {
+    var box = document.getElementById('webtoonShelf');
+    if (!list || !list.length) {
+      return function () { box.innerHTML = onShelf('<div class="error"><p>條漫推薦暫時讀不到，請稍後再來看。</p></div>'); };
     }
-    setMargin();
-    window.addEventListener('resize', setMargin);
-    if (location.hash === '#globalList') list.scrollIntoView({ behavior: 'instant' });
+    document.getElementById('webtoonNote').innerHTML = '固定精選，不是排名。每月更新，<span class="nowrap">上次更新 ' + esc(list[0].releaseDate) + '</span>。' +
+      (list.length > WEBTOON_HOME ? '<span class="nowrap">這裡放最新 ' + WEBTOON_HOME + ' 部</span>，<a class="nowrap" href="library.html?status=webtoon">全部 ' + list.length + ' 部在書庫</a>。' : '');
+    var infos = list.slice(0, WEBTOON_HOME).map(webtoonInfo);
+    return function () { box.innerHTML = wallHTML(infos, '條漫推薦', todaySeed(), 2); };
+  }
+  // 從別頁點「條漫」進來時書架還沒畫，瀏覽器找不到位置可停，所以畫完再捲一次
+  function scrollToWebtoon() {
+    if (page === 'index' && location.hash === '#webtoon') document.getElementById('webtoon').scrollIntoView({ behavior: 'instant' });
   }
 
   // 固定收藏分頁：不看排行，照固定名次排成一面書櫃，名次寫在說明卡與 aria-label，不掛名次牌。
@@ -504,18 +500,18 @@
   }
 
   // 書庫頁：三檔合併，搜尋 → 類型／完結篩選。合併與排序全交給 library.js，這裡只做 DOM 與事件
-  function renderLibrary(all) {
+  function renderLibrary(all, noWebtoons) {
     var searchEl = document.getElementById('libSearch');
     var chipsEl = document.getElementById('libChips');
     var statusEl = document.getElementById('libStatus');
     var countEl = document.getElementById('libCount');
     var listEl = document.getElementById('libList');
-    var state = { q: qs('q') || '', genre: '全部', status: /^(ended|ongoing)$/.test(qs('status')) ? qs('status') : 'all' };
+    var state = { q: qs('q') || '', genre: '全部', status: /^(ended|ongoing|webtoon)$/.test(qs('status')) ? qs('status') : 'all' };
     if (searchEl) searchEl.value = state.q;
 
     function chip(attr, value, text) { return '<button type="button" class="chip" ' + attr + '="' + esc(value) + '">' + esc(text) + '</button>'; }
     chipsEl.innerHTML = ['全部'].concat(genreCounts(all).map(function (c) { return c.genre; })).map(function (g) { return chip('data-g', g, g === '全部' ? '全部類型' : g); }).join('');
-    statusEl.innerHTML = [['all', '全部'], ['ended', '已完結'], ['ongoing', '未完結']].map(function (o) { return chip('data-s', o[0], o[1]); }).join('');
+    statusEl.innerHTML = [['all', '全部'], ['ended', '已完結'], ['ongoing', '未完結'], ['webtoon', '條漫']].map(function (o) { return chip('data-s', o[0], o[1]); }).join('');
     // 只改按下的狀態，不重畫按鈕，鍵盤焦點才不會掉
     function markChips() {
       [[chipsEl, 'data-g', state.genre], [statusEl, 'data-s', state.status]].forEach(function (c) {
@@ -531,7 +527,7 @@
         listEl.innerHTML = wallHTML(hit.map(function (b) { return bookInfo(b); }), '書庫', todaySeed());
         return;
       }
-      listEl.innerHTML = onShelf(errBox('找不到' + (state.q ? '與「' + state.q + '」相關的書' : '符合條件的書') + '，換個關鍵字，或把類型與完結條件放寬試試。',
+      listEl.innerHTML = onShelf(errBox(state.status === 'webtoon' && noWebtoons ? '條漫資料暫時讀不到，請稍後再來看。' : '找不到' + (state.q ? '與「' + state.q + '」相關的書' : '符合條件的書') + '，換個關鍵字，或把類型與完結條件放寬試試。',
         '<button type="button" class="btn" id="libClear">看全部 ' + all.length + ' 本</button>'));
     }
     function paintList() {

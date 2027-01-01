@@ -69,7 +69,7 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
   display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0;
   padding: calc(var(--u) * 40) calc(var(--u) * 48) calc(var(--u) * 26); text-align: center;
 }
-.crown h1 { margin: 0 0 4px; font-size: clamp(18px, calc(var(--u) * 25), 40px); line-height: 1.3; color: var(--gold); text-shadow: 0 2px 4px rgba(0, 0, 0, .7); }
+.crown h1, .crown h2 { margin: 0 0 4px; font-size: clamp(18px, calc(var(--u) * 25), 40px); line-height: 1.3; color: var(--gold); text-shadow: 0 2px 4px rgba(0, 0, 0, .7); }
 .sign { margin: 0 0 calc(var(--u) * 12); width: calc(var(--u) * 200); aspect-ratio: 233.5 / 81.5; background: url("../shelf/sign.webp") center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6)); }
 .rank-note { margin: 0; max-width: 42em; font-size: clamp(12px, calc(var(--u) * 13), 18px); line-height: 1.55; color: #fff3d6; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, .7); text-wrap: pretty; }
 .site-search { width: min(100%, calc(var(--u) * 300)); }
@@ -196,6 +196,7 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
   margin-top: 6px; font-size: 13.5px; line-height: 1.6;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
 }
+#bookCard em { display: block; font-style: normal; font-size: 13px; line-height: 1.6; font-weight: 700; color: var(--red); }
 #bookCard u { display: block; margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--red); text-underline-offset: 3px; }
 #bookCard.sheet { /* 觸控：固定在畫面下方，整張可以點 */
   position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-width: 560px; margin: 0 auto; pointer-events: auto;
@@ -203,29 +204,39 @@ h1, h2, .brand, .site-nav { font-family: var(--kai); }
 #bookCard.sheet i { display: inline; }
 #bookCard.sheet i + i::before { content: "｜"; }
 #bookCard.sheet .bc-text { -webkit-line-clamp: 2; }
+#bookCard.sheet.top { top: calc(var(--bar) + 8px); bottom: auto; }
+/* 條漫沒有詳情頁，簡介在這裡就要看得完；上面留空間，點旁邊就能關 */
+#bookCard.full { width: 310px; }
+#bookCard.full.sheet { width: auto; max-height: calc(100vh - var(--bar) - 72px); overflow-y: auto; }
+#bookCard.full.sheet i { display: block; }
+#bookCard.full.sheet i + i::before { content: none; }
+#bookCard.full .bc-text { display: block; }
 
-/* ---------- 全球榜：目錄卡抽屜 ---------- */
-.global-section { padding: 30px max(20px, calc(50vw - 860px)) 44px; background: linear-gradient(#4d301c, #3a2415); }
-.global-section h2 { margin: 0 0 4px; font-size: 26px; line-height: 1.3; color: var(--gold); }
-.global-note { margin: 0 0 20px; max-width: 46em; font-size: 14px; color: var(--muted); }
-.global-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.global-list li {
-  position: relative; padding: 12px 16px 16px; color: var(--paper-ink); border-radius: 3px;
-  background: linear-gradient(transparent 46px, #b9503a 46px 47px, transparent 47px) var(--paper-2);
-  box-shadow: 0 2px 0 #cdb584, 0 4px 0 #a98c58, 0 8px 14px rgba(0, 0, 0, .4);
+/* ---------- 條漫推薦：下面另一座書櫃 ---------- */
+.webtoon-section { border-top: calc(var(--u) * 14) solid #1b0f07; }
+.new-tag {
+  position: absolute; translate: -50% 0; z-index: 3; pointer-events: none; top: calc(var(--u) * 10); padding: 2px 5px; text-align: center; white-space: nowrap;
+  background: #1f5f35; color: #fff3d6; font-size: max(11px, calc(var(--u) * 11.5)); font-weight: 700; line-height: 1.15; box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
 }
-.g-head { display: flex; align-items: baseline; height: 40px; margin-bottom: 6px; }
-.g-rank { font-family: var(--kai); font-size: 26px; font-weight: 700; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
-.g-rank::before { content: "第 "; font-size: 14px; color: var(--paper-muted); }
-.g-rank::after { content: " 名"; font-size: 14px; color: var(--paper-muted); }
-.g-heat { margin-left: auto; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--paper-muted); }
-.g-heat::before { content: "熱度 "; }
-.g-body { overflow-wrap: anywhere; }
-.g-body b { display: block; font-size: 17px; line-height: 1.45; }
-.g-body small { display: block; font-size: 13px; line-height: 1.6; color: var(--paper-muted); }
-.g-syn { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.7; }
-.g-syn.pending { color: var(--paper-muted); }
-.global-empty { grid-column: 1 / -1; }
+
+/* 台灣榜下面的外部榜單：一塊銅牌加一張紙標籤，掛在層板下面。自己不佔高度，只讓下一層的書往下讓一點 */
+.bookcase { --tag: calc(var(--u) * 4); }
+.bookcase:has(.hang) { --tag: calc(var(--u) * 2 + max(17px, var(--u) * 18)); } /* 有升降牌時排在牌子下面 */
+.more-rank { position: relative; z-index: 5; top: var(--tag); height: 0; display: flex; justify-content: center; align-items: flex-start; }
+#tohanLink {
+  position: relative; z-index: 1; flex: none; height: 44px; padding: 0 18px; white-space: nowrap; text-decoration: none;
+  font-family: var(--kai); font-size: 15px; font-weight: 700; line-height: 43px; color: var(--plate-ink);
+}
+#tohanLink::before { /* 看得到的牌子 30px，上下各多 7px 可以點 */
+  content: ""; position: absolute; z-index: -1; inset: 7px 0; border: 0 solid transparent;
+  border-image: url("../shelf/tab.webp") 0 30 fill / 0 15px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .5));
+}
+#tohanLink:hover::before { filter: brightness(1.12) drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); }
+.more-rank p { margin: 11px 0 0 -3px; padding: 0 8px 0 10px; font-size: 12px; line-height: 22px; white-space: nowrap; background: #f0dcae; color: var(--paper-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+#homeShelf > .shelf-row:first-child {
+  --drop: calc(var(--tag) + 24px); box-sizing: content-box; border-top: var(--drop) solid transparent; background-origin: border-box;
+}
+#homeShelf > .shelf-row:first-child::before { top: calc(var(--drop) * -1); }
 
 .error { max-width: 30em; padding: 20px 26px 22px; background: var(--paper-2); color: var(--paper-ink); border: 1px solid #b08d57; border-radius: 4px; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); overflow-wrap: anywhere; }
 .error p { margin: 0; text-wrap: pretty; }
@@ -302,7 +313,6 @@ main > .site-search input { height: 36px; }
   main > .site-search input { height: 44px; }
   .brand, .date-badge { display: none; }
   .site-header { justify-content: center; }
-  .global-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* 放不下左右並排：書架在上，紙接在下面 */
 @media (max-width: 1023px) {
@@ -310,8 +320,10 @@ main > .site-search input { height: 36px; }
   .stage { left: calc(50% - var(--u) * 153); top: 0; bottom: auto; }
   .book-sheet { margin: 0 auto; width: calc(100% - 48px); max-width: none; box-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
 }
+@media (min-width: 700px) and (max-width: 1099px) {
+  #webtoonNote { max-width: 22em; } /* 一行太長會壓到拱門的金線 */
+}
 @media (max-width: 699px) {
-  .global-list { grid-template-columns: minmax(0, 1fr); }
   .site-header { padding: 0 6px; }
   .site-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; }
   .site-nav a { width: auto; height: 44px; font-size: clamp(13px, 3.9vw, 16px); background-size: 100% 34px; background-position: center; background-repeat: no-repeat; }
@@ -342,6 +354,8 @@ main > .site-search input { height: 36px; }
   /* 類型有十幾個，手機排成一列左右滑，第一層書才不會被擠出畫面 */
   .filter-bar { padding: 8px 12px; gap: 8px 12px; }
   .lib-count { text-align: right; font-size: 14px; }
+  .webtoon-section .crown-side { padding: 0 calc(var(--u) * 92); }
+  .webtoon-section .crown-side:first-child { padding-top: calc(var(--u) * 20); }
   #libChips { flex-wrap: nowrap; margin: 0 -12px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -353,6 +367,11 @@ main > .site-search input { height: 36px; }
   .sign { width: calc(var(--u) * 122); margin-bottom: 0; }
   .crown-side:first-child { padding-top: calc(var(--u) * 10); }
   .crown h1 { margin-top: 3px; }
-  .slip { top: calc(var(--u) * 1); }
+  .slip, .new-tag { top: calc(var(--u) * 1); }
   .site-search input { height: 36px; }
+  .filter-bar { gap: 8px; }
+  #tohanLink { padding: 0 11px; font-size: 14px; }
+  .more-rank p { padding: 0 5px 0 7px; font-size: 11px; }
+  #libStatus { gap: 5px; }
+  #libStatus .chip { min-width: 44px; padding: 0 7px; }
 }

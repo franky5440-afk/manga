@@ -51,6 +51,19 @@ function essentialsList(essentials, manga) {
   return fixed;
 }
 
+// 條漫：上架日期（台灣日期）到了才算數，新的在前，同一天照資料檔順序。today＝YYYY-MM-DD
+// isNew＝這個月上架的；最早那一批是首發，不算新增。ended：null＝狀態沒查到，完結與未完結都不歸
+function releasedWebtoons(list, today) {
+  var out = asArray(list).filter(function (b) { return b && b.id && b.title && /^\d{4}-\d\d-\d\d$/.test(b.releaseDate) && b.releaseDate <= today; });
+  var first = out.reduce(function (d, b) { return b.releaseDate < d ? b.releaseDate : d; }, today);
+  return out.map(function (b) {
+    var m = copyBook(b, 'webtoon', b.state ? b.state === '完結' : null);
+    m.genre = asArray(m.genre);
+    m.isNew = b.releaseDate !== first && b.releaseDate.slice(0, 7) === today.slice(0, 7);
+    return m;
+  }).sort(function (a, b) { return a.releaseDate < b.releaseDate ? 1 : a.releaseDate > b.releaseDate ? -1 : 0; });
+}
+
 // 為什麼要先 NFKC：全形英文／全形驚嘆號與半形視為相同；為什麼去空白：書名與查詢的空格都忽略
 function normText(s) {
   return String(s === undefined || s === null ? '' : s).normalize('NFKC').toLowerCase().replace(/\s/g, '');
@@ -65,7 +78,7 @@ function searchBooks(list, query) {
   for (i = 0; i < books.length; i++) {
     var b = books[i];
     var tier = -1;
-    if (normText(b.title).indexOf(nq) !== -1) {
+    if ([b.title].concat(asArray(b.aliases)).some(function (t) { return normText(t).indexOf(nq) !== -1; })) {
       tier = 0;
     } else if (normText(b.author).indexOf(nq) !== -1) {
       tier = 1;
@@ -99,7 +112,9 @@ function filterBooks(list, opts) {
     if (status === 'ended') {
       if (b.ended !== true) return false;
     } else if (status === 'ongoing') {
-      if (b.ended === true) return false;
+      if (b.ended === true || b.ended === null) return false;
+    } else if (status === 'webtoon') {
+      if (b.src !== 'webtoon') return false;
     }
     return true;
   });

@@ -43,7 +43,7 @@ for (const p of PAGES) {
     const nav = (html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/) || [])[0];
     ok(nav, '找不到 <nav class="site-nav">');
     const links = [...nav.matchAll(/<a href="([^"]+)" data-nav="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2], m[3].trim()]);
-    const want = [['index.html', 'index', '熱門榜'], ['library.html', 'library', '書庫'], ['essentials.html', 'essentials', '必讀經典'], ['timeless.html', 'timeless', '有生之年'], ['index.html#globalList', 'global', '全球榜']];
+    const want = [['index.html', 'index', '熱門榜'], ['library.html', 'library', '書庫'], ['essentials.html', 'essentials', '必讀經典'], ['timeless.html', 'timeless', '有生之年'], ['index.html#webtoon', 'webtoon', '條漫']];
     ok(JSON.stringify(links) === JSON.stringify(want), '導覽連結應為 ' + JSON.stringify(want) + '，實際 ' + JSON.stringify(links));
     const form = (html.match(/<form class="site-search"[^>]*>[\s\S]*?<\/form>/) || [])[0];
     ok(form, '找不到 <form class="site-search">');
@@ -64,8 +64,7 @@ const FAKE_RANKING = {
       rank: i + 1, title: id || '站外漫畫' + i, chartRank: i + 1, url: 'https://www.kingstone.com.tw/basic/' + (i + 1) + '/',
       bookId: id, src: id && 'manga', prevRank: null
     }))
-  },
-  global: { fetchedAt: '2027-01-01', list: [] }
+  }
 };
 const render = (page, search) => renderPage(page, search, { patch: (d, url) => (url === 'data/ranking.json' ? FAKE_RANKING : d) });
 const shelf = async (page, box) => booksIn((await render(page, ''))[box].innerHTML);
@@ -103,6 +102,7 @@ await test('資料裡的文字放進網頁前一律跳脫', async () => {
   const evil = '"><img src=x onerror=alert(1)>';
   const patch = (d, url) => {
     if (url === 'data/ranking.json') return d;
+    if (url === 'data/webtoons.json') return d.map((b) => ({ ...b, title: evil, author: evil, genre: [evil], state: evil, synopsis: evil, warning: evil, adaptation: evil, link: { label: evil, url: 'https://x/' + evil }, releaseDate: '2027-01-01' }));
     d.forEach((b) => { ['title', 'author', 'synopsis', 'status'].forEach((k) => { if (b[k]) b[k] = evil; }); b.genre = [evil]; b.chapters.forEach((c) => { c.title = c.plot = evil; }); });
     return d;
   };

@@ -1,6 +1,6 @@
 // check_shelves.mjs — 書櫃一本都不能少：node tools/check_shelves.mjs
 // shelfBay() 放不下會停，排法一改就可能安靜地掉書，所以三個書櫃頁各寬度都要數一遍；
-// 搜尋會剩下任意本數，再用 0～76 本逐一排，確認不掉書、不重疊、不多留空層。
+// 搜尋會剩下任意本數，再用 0 本到全部逐一排，確認不掉書、不重疊、不多留空層。
 // --break＝故意讓每一頁少排一格，這時一定要紅。
 import vm from 'node:vm';
 import { read, render, booksIn, SCRIPTS } from './render_page.mjs';
@@ -18,8 +18,11 @@ function ok(cond, msg) { if (!cond) throw new Error(msg); }
 const load = (f) => JSON.parse(read('data/' + f + '.json'));
 const ids = (list) => list.map((b) => b.id);
 const manga = load('manga'), essentials = load('essentials'), classics = load('classics');
+// 條漫到了上架日（台灣日期）才算進書庫
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
+const webtoons = load('webtoons').filter((b) => b.releaseDate <= today);
 const WANT = {
-  library: ['libList', ids([...manga, ...essentials, ...classics])],
+  library: ['libList', ids([...manga, ...essentials, ...classics, ...webtoons])],
   essentials: ['fixedList', ids([...essentials, ...manga.filter((b) => b.ended)])],
   timeless: ['fixedList', ids(classics)]
 };
