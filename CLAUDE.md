@@ -2,8 +2,8 @@
 
 > 本檔只寫「`AGENTS.md`、`spec.md` 與程式碼裡都沒有的東西」。
 > **內容規範、資料格式、驗收指令一律以 `AGENTS.md` 為唯一來源**，本檔不複述。
-> 進度、批次歷史、候選書單在 `handoff/` 裡**日期最新的那一份**（狀態檔，不是規則檔；
-> 一天一檔的規則見 `AGENTS.md §3.1`）。
+> 進度與待辦在 **`handoff/HANDOFF.md`**（狀態檔，不是規則檔；只在本機，規則見 `AGENTS.md §3.1`）。
+> `handoff/` 裡帶日期的舊檔是歷史紀錄。
 
 ## 1. 這個專案是什麼
 
@@ -92,7 +92,7 @@ Frank 定調：寫錯知名作品的結局會讓整站失去公信力。
   所以**一個 session 大概只能處理 3~4 批**，額度用完只能換 session。
   （必要時 Frank 可調 `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`。）
 - AniList 本機 403 的原因與唯讀繞法見 `AGENTS.md §13`。
-- `python3 -m http.server 8000` 開站目視：首頁書列與華文圈榜、`manga.html?id=xxx` 章節列表、
+- `python3 -m http.server 8000` 開站目視：首頁書架與金石堂月榜、`manga.html?id=xxx` 章節列表、
   章節頁劇情與結尾免責聲明、手機寬度 360px 無橫向捲軸。
 
 ## 7. Push 閘門
