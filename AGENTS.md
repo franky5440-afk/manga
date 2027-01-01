@@ -248,6 +248,11 @@
 反過來，Fandom 章節頁的 `==Summary==` 底下字面寫著 `''To be added''`，
 是**「這一話全網真的沒人寫過」的硬證據**，可以放心整本退掉，不必再往下挖。
 
+**例外：修已經上架的書**（2027-01-01 劇情查證起）。既有的書某一話查不到兩個來源時，不退整本，
+該話的 `plot` 改成空字串，章節頁會顯示「這一話的劇情還在查證，先不提供摘要。」；一樣不可編寫或湊字數。
+**新書不適用**，照上面整本不收。留空的話要登記在 `tools/commentary_exceptions_manga.json`（kind 為 `rewritten`，
+`reason` 寫查不到的原因）。
+
 ### 10.5 合併閘門（腳本必須擋掉的，不靠人工叮嚀）
 
 寫入資料檔一律經合併腳本，腳本必須實作以下閘門（實測同一個 prompt、同一個模型輸出格式仍會飄，
@@ -314,8 +319,9 @@ for x in b:
     n=[c['num'] for c in x['chapters']]
     if len(n)!=10 or n[:5]!=[1,2,3,4,5] or n[5:]!=sorted(n[5:]): bad.append((x['id'],n))
     for c in x['chapters']:
-        if not 200<=len(c['plot'])<=300: bad.append((x['id'],c['num'],len(c['plot'])))
+        if c['plot'] and not 200<=len(c['plot'])<=300: bad.append((x['id'],c['num'],len(c['plot'])))
 print('結構異常:',bad or '無')
+print('留空待查證:',[(x['id'],c['num']) for x in b for c in x['chapters'] if not c['plot']] or '無')
 t=''.join(c['plot'] for x in b for c in x['chapters'])
 print('半形標點:',{c:t.count(c) for c in ',;:' if t.count(c)} or '無')
 print(len(b),'本 ×10話 =',sum(len(x['chapters']) for x in b),'話')

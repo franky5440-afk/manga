@@ -19,7 +19,7 @@ function makeEls() {
   return els;
 }
 
-async function runCase(name, page, search, check) {
+async function runCase(name, page, search, check, patch = (d) => d) {
   const els = makeEls();
   const sandbox = {
     console,
@@ -35,7 +35,7 @@ async function runCase(name, page, search, check) {
     window: { addEventListener: () => {}, scrollY: 0, matchMedia: () => ({ matches: true }) },
     fetch: (url) => {
       const p = path.join(root, url);
-      return Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(fs.readFileSync(p, 'utf8'))) });
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(patch(JSON.parse(fs.readFileSync(p, 'utf8')), url)) });
     },
   };
   vm.createContext(sandbox);
@@ -77,4 +77,14 @@ await runCase('chapter 末話下一話置灰', 'chapter', '?id=nana&src=classics
 await runCase('無效 id/ch 友善錯誤', 'chapter', '?id=nope&ch=999', (els) => {
   if (!els.chapter.innerHTML.includes('找不到')) throw new Error('預期友善錯誤');
 });
+const blankFirst = (d, url) => {
+  if (url.includes('manga.json')) d.find((b) => b.id === 'one-piece').chapters[0].plot = '';
+  return d;
+};
+await runCase('劇情留空時說明還在查證', 'chapter', '?id=one-piece&ch=1', (els) => {
+  if (!els.chapter.innerHTML.includes('<p class="plot">這一話的劇情還在查證，先不提供摘要。</p>')) throw new Error('沒有說明：' + els.chapter.innerHTML);
+}, blankFirst);
+await runCase('有劇情的話不顯示查證說明', 'chapter', '?id=one-piece&ch=2', (els) => {
+  if (els.chapter.innerHTML.includes('還在查證')) throw new Error('不該出現查證說明');
+}, blankFirst);
 console.log('ALL PASS');

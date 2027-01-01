@@ -406,7 +406,7 @@
     document.getElementById('crumbCh').textContent = '第 ' + c.num + ' 話';
     box.innerHTML = '<p class="book-label">' + esc(m.title) + '</p>' +
       '<h1><span class="ch-num">第 ' + c.num + ' 話</span>' + esc(c.title) + '</h1>' +
-      '<p class="plot">' + esc(c.plot) + '</p>' +
+      '<p class="plot">' + esc(c.plot || '這一話的劇情還在查證，先不提供摘要。') + '</p>' +
       '<p class="disclaimer">本頁為劇情介紹，非漫畫原文，支持正版。</p>';
     var nums = m.chapters.map(function (x) { return x.num; }).sort(function (a, b) { return a - b; });
     var i = nums.indexOf(ch);

@@ -5,6 +5,8 @@
 例外清單 tools/commentary_exceptions_<檔名>.json，鍵為 "<id>#<話號>"：
   {"kind": "in-story", "words": ["人氣"], "reason": "..."}   詞本身是劇情事實（角色票選、作中讀者等），可改寫其他句子
   {"kind": "needs-research", "words": [...], "reason": "..."} 不新增情節就補不回字數，該話必須維持原文，留待查證後重寫
+  {"kind": "rewritten", "reason": "..."} 2027-01-01 劇情查證重寫過的話（只有 manga）：標題與內文可以整段換掉，
+      但仍要過禁用詞、字數與標點；內文是空字串時 reason 要寫查不到的原因。不在清單上的話照舊擋
 """
 import copy, difflib, json, os, re, subprocess, sys
 
@@ -29,10 +31,12 @@ def without_hits(text):
     return ''.join(x for x in sentences(text) if not hits(x))
 
 
-def strip_plots(book):
+def strip_plots(book, rewritten):
     b = copy.deepcopy(book)
     for c in b['chapters']:
         c.pop('plot', None)
+        if f"{b['id']}#{c['num']}" in rewritten:
+            c.pop('title', None)
     return b
 
 
@@ -44,19 +48,20 @@ def check(name):
     ex_path = f'tools/commentary_exceptions_{name}.json'
     ex = json.load(open(ex_path, encoding='utf-8')) if os.path.exists(ex_path) else {}
     lo, hi = RANGE[name]
+    rewritten = {k for k, e in ex.items() if e.get('kind') == 'rewritten' and name == 'manga'}
     if [b['id'] for b in old] != [b['id'] for b in new]:
         return [f'{name}: 書目或順序被改動']
     changed = 0
     residual = 0
     for ob, nb in zip(old, new):
-        if strip_plots(ob) != strip_plots(nb):
+        if strip_plots(ob, rewritten) != strip_plots(nb, rewritten):
             bad.append(f"{ob['id']}: plot 以外的欄位被改動")
             continue
         for oc, nc in zip(ob['chapters'], nb['chapters']):
             key = f"{ob['id']}#{oc['num']}"
             op, np = oc['plot'], nc['plot']
             e = ex.get(key)
-            if e and e.get('kind') not in ('in-story', 'needs-research'):
+            if e and e.get('kind') not in ('in-story', 'needs-research') and key not in rewritten:
                 bad.append(f'{key}: 例外 kind 不合法')
             if e and not e.get('reason'):
                 bad.append(f'{key}: 例外缺 reason')
@@ -71,6 +76,14 @@ def check(name):
                     bad.append(f'{key}: 殘留禁用詞 {left}')
                 continue
             changed += 1
+            if key in rewritten:
+                if np and hits(np):
+                    bad.append(f'{key}: 禁用詞 {hits(np)}')
+                if np and not lo <= len(np) <= hi:
+                    bad.append(f'{key}: 長度 {len(np)} 不在 {lo}~{hi}')
+                if re.search('[,;:]', np):
+                    bad.append(f'{key}: 半形標點')
+                continue
             for x in sentences(op):
                 if not hits(x) and x not in np:
                     bad.append(f'{key}: 不含禁用詞的句子不可改動或刪除：{x[:30]}')
