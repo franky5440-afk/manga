@@ -7,26 +7,16 @@
     "reason": "逐句保留事實並刪除評論子句後為 183 字，低於 200 字；需核對原文補足。"
   },
   "frieren#1": {
-    "kind": "needs-research",
-    "words": [
-      "留白"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 155 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "frieren#3": {
-    "kind": "needs-research",
-    "words": [
-      "讀者",
-      "本作"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 158 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "frieren#4": {
-    "kind": "needs-research",
-    "words": [
-      "本作"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 163 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "oshi-no-ko#2": {
     "kind": "needs-research",
@@ -191,5 +181,73 @@
       "氣氛"
     ],
     "reason": "畢業典禮以爵士改編校歌作開場表演，炒熱現場是典禮中的實際安排。"
+  },
+  "one-piece#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#1176": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#1177": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#1178": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#1179": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "one-piece#1180": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "frieren#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "frieren#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "frieren#143": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "frieren#144": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "frieren#145": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "frieren#146": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "frieren#147": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   }
 }
