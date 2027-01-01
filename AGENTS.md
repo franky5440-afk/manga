@@ -35,6 +35,10 @@
 ├── assets/js/app.js
 ├── assets/js/ranking.js
 ├── assets/js/library.js # 書庫合併／搜尋／篩選純函式，無 DOM（契約：tools/test_library.mjs）
+├── assets/js/shelf.js   # 書架排書純函式，無 DOM（契約：tools/check_shelves.mjs）
+├── assets/js/shelf-data.js # 書與擺設的圖片尺寸（由 tools/blender/pack.py 產生，勿手改）
+├── assets/shelf/       # 書架、擺設與每本書的圖（books/）
+├── assets/fonts/       # 介面標題的子集字型與授權檔
 ├── data/manga.json
 ├── data/classics.json  # 有生之年固定收藏（唯一真相來源之二）
 ├── data/essentials.json # 必讀經典固定收藏（唯一真相來源之三）
@@ -131,7 +135,7 @@
 - 外科手術式修改：只碰必要的檔案，沿用既有命名與縮排（2 空格）
 - 註解只寫「為什麼」，不寫流水帳
 - 改過 `assets/` 底下的 JS／CSS，要跑 `python3 tools/stamp_assets.py` 更新 HTML 裡的 `?v=`，否則剛上線時瀏覽器會拿新 HTML 配舊 JS
-- 不引入外部 CDN（字體、框架皆不引入），離線可開。標題楷體只用系統字體堆疊，不可為了好看改接 Google Fonts 或自帶字型檔
+- 不引入外部 CDN（字體、框架皆不引入），離線可開。介面標題用 repo 內的子集字型（授權可公開散布，授權檔放 `assets/fonts/`），書名用系統字體
 - 網站固定深色（spec.md §11.1），不要加回 `prefers-color-scheme` 亮色版
 - 所有文字內容為繁體中文
 

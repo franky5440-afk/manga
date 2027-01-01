@@ -124,7 +124,7 @@ function xfnv1a(str) {
 
 - 新頁 `timeless.html`：固定 18 本經典（不每日更新、不經 `ranking.js`），按 `data/classics.json` 的 `fixedRank` 排序
 - 資料 `data/classics.json`：欄位同 `manga.json`，但以 `fixedRank`（1~18）取代 `baseScore`；每本收錄最新 10 話（`num` 為真實話數，休刊作取最後刊載 10 話），`plot` 為 150~250 字原創大綱
-- 詳情/章節頁共用：`manga.html?id=xxx&src=classics`、`chapter.html?id=xxx&ch=N&src=classics` 讀固定收藏；詳情頁顯示「固定收藏第 N 名 / 共 18 本」，麵包屑首層連回 `timeless.html`
+- 詳情/章節頁共用：`manga.html?id=xxx&src=classics`、`chapter.html?id=xxx&ch=N&src=classics` 讀固定收藏；詳情頁顯示「有生之年第 N 名，共 18 本」，麵包屑首層連回 `timeless.html`
 - 站內導覽：各頁 header 下方 `site-nav`（每日 Top 10 / 有生之年），當前分頁 `aria-current="page"`
 - 18 本名單：獵人、烙印勇士、浪客行、NANA、千面女郎、強殖裝甲、五星物語、骷髏13、名偵探柯南、JOJOLands、王者天下、第一神拳、刃牙道、驅魔少年、X 戰記、七龍珠超、一拳超人、來自深淵
 
@@ -143,6 +143,7 @@ function xfnv1a(str) {
   `--line #3d2f25`（分隔線）、`--accent #86b89a`（玉綠點綴）、`--plank-top #7a5130`／`--plank #4a2f1b`（木頭層板）
 - 字體：內文沿用系統黑體堆疊；標題 `--display` 用**系統楷體堆疊**（`"Kaiti TC", "BiauKai", "DFKai-SB", "AR PL UKai TW", serif`），
   **不載入任何外部或自訂字型**（§8「無 CDN 依賴」仍有效），沒有楷體的裝置退回明體是可接受的
+  （⛔ 已被 §12 取代：介面標題改用 repo 內的子集字型，仍不引入外部 CDN）
 - 書本改為**正面書卡**（`.book-card`）：狀態標籤（完結／連載中／未完結）、話數（完結「全 N 話」、其餘「最新 N 話」，N＝該書最大話號）、
   書名、作者、類型；底色取各書 `color` 欄位。首頁書架、必讀經典、有生之年共用同一個 `cardHTML()`
 - 首頁移除巨大品牌字 hero，改為一行標題＋資料日期；書架下方加木頭層板
