@@ -24,47 +24,28 @@
     "reason": "2027-01-01 依來源查證後重寫"
   },
   "dandadan#3": {
-    "kind": "needs-research",
-    "words": [
-      "本作"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 195 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "dandadan#4": {
-    "kind": "needs-research",
-    "words": [
-      "本作",
-      "氣氛"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 140 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "apocalypse-hotel#1": {
-    "kind": "needs-research",
-    "words": [
-      "氛圍"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 195 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：找不到第1話的逐話詳細摘要（Fandom 章節頁只有角色與地點）；可歸到本話的事件只有時男收到「外面的外面」訊息、彌美姬預感、小丸與貴留子登場，不足 200 字"
   },
   "apocalypse-hotel#3": {
-    "kind": "needs-research",
-    "words": [
-      "讀者"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 184 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：沒有可指到本話的逐話摘要，只有章節頁角色表"
   },
   "apocalypse-hotel#4": {
-    "kind": "needs-research",
-    "words": [
-      "經典"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 167 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "attack-on-titan#2": {
-    "kind": "needs-research",
-    "words": [
-      "讀者"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 195 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "chainsaw-man#3": {
     "kind": "rewritten",
@@ -131,12 +112,8 @@
     "reason": "2027-01-01 依來源查證後重寫"
   },
   "kaguya-sama#5": {
-    "kind": "needs-research",
-    "words": [
-      "讀者",
-      "留白"
-    ],
-    "reason": "逐句保留事實並刪除評論子句後為 191 字，低於 200 字；需核對原文補足。"
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   },
   "saiki-k#275": {
     "kind": "needs-research",
@@ -430,5 +407,349 @@
   "eyeshield21#4": {
     "kind": "rewritten",
     "reason": "查不到兩個來源：第4話的逐話事件只有 fandom 單一詳細來源；ja wikipedia、mangapedia 與部落格只概述恋ヶ浜戰或整卷，無法交叉確認本話內容"
+  },
+  "demon-slayer#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#201": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#202": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#203": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#204": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "demon-slayer#205": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "naruto#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "naruto#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "my-hero-academia#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "my-hero-academia#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "my-hero-academia#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "haikyu#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "haikyu#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "haikyu#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "slam-dunk#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "slam-dunk#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "slam-dunk#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "slam-dunk#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#353": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#354": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#355": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#356": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "blue-lock#357": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#125": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#126": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#127": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#128": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaiju-no8#129": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dandadan#1": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dandadan#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dandadan#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dandadan#241": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dandadan#242": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dandadan#243": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dandadan#244": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dandadan#245": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "apocalypse-hotel#2": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：僅時間線與角色表可指到本話（搜屋時被一群混混包圍），沒有逐話摘要"
+  },
+  "apocalypse-hotel#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "apocalypse-hotel#80": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "apocalypse-hotel#81": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：刪除部落客推論後只剩約 165 字，其餘細節只有單一來源，找不到第二來源"
+  },
+  "apocalypse-hotel#82": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：小奈當誘餌活埋蛭子等主要事件只有一個部落格，找不到第二來源"
+  },
+  "apocalypse-hotel#83": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：只有一篇部落格（小丸、貴留子抵達大和之都並謁見大和）與 Fandom 時間線（大和當年前往九州），兩者講的事件幾乎不重疊，無法交叉驗證"
+  },
+  "apocalypse-hotel#84": {
+    "kind": "rewritten",
+    "reason": "查不到兩個來源：只有一篇部落格有本話內容；Fandom 時間線只有兩行過去事件，無法交叉驗證"
+  },
+  "attack-on-titan#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "attack-on-titan#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "attack-on-titan#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dragon-ball#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dragon-ball#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dragon-ball#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dragon-ball#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "gintama#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "gintama#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "gintama#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "tokyo-ghoul#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "tokyo-ghoul#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "tokyo-ghoul#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "tokyo-ghoul#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "golden-kamuy#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "golden-kamuy#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "golden-kamuy#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaguya-sama#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaguya-sama#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "kaguya-sama#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dr-stone#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dr-stone#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dr-stone#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "dr-stone#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "sailor-moon#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "sailor-moon#5": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "black-butler#2": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "black-butler#3": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
+  },
+  "black-butler#4": {
+    "kind": "rewritten",
+    "reason": "2027-01-01 依來源查證後重寫"
   }
 }
