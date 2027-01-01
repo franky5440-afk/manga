@@ -93,6 +93,7 @@ body[data-page="essentials"] .hero, body[data-page="timeless"] .hero, body[data-
 /* 首頁書架：橫向一列＋漂移，書架下方一條木頭層板 */
 .shelf-viewport {
   overflow: hidden; padding: 28px 4px 0;
+  touch-action: pan-y; /* 橫滑留給書架拖曳，直滑仍捲頁面 */
   background-image: linear-gradient(180deg, var(--wall-top), var(--wall));
 }
 .shelf {

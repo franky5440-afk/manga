@@ -418,12 +418,12 @@
     window.addEventListener('resize', measure);
 
     var x = 0, vel = (dir || 1) < 0 ? 28 : -28, drift = 0, last = 0;
-    var hovering = false, dragging = false, pauseUntil = 0;
+    var hovering = false, pressed = false, dragging = false, pauseUntil = 0;
 
     function frame(t) {
       var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
       last = t;
-      if (!dragging) {
+      if (!pressed) {
         if (Math.abs(drift) > 2) {
           x += drift * dt;                    // 放手後的慣性，約每秒衰減到 5%
           drift *= Math.pow(0.046, dt);
@@ -447,14 +447,13 @@
     // 類型篩選後讓畫面定格一下，看清楚剩哪幾本
     shelf.pauseDrift = function (ms) { pauseUntil = performance.now() + ms; };
 
-    // 拖曳：位移小於 6px 視為點擊，照常進詳情頁；超過就擋掉那一次 click
-    var startX = 0, lastX = 0, lastT = 0, moved = 0, dragEndAt = 0;
+    // 拖曳：移動超過 6px 才算，並在那時才 setPointerCapture。
+    // 一按下就 capture 的話，click 會被導到外框，滑鼠點書就進不去詳情頁
+    var startX = 0, lastX = 0, lastT = 0, dragEndAt = 0;
     viewport.addEventListener('pointerdown', function (e) {
       if (e.button !== undefined && e.button !== 0) return;
-      dragging = true; moved = 0; drift = 0;
+      pressed = true; drift = 0;
       startX = lastX = e.clientX; lastT = performance.now();
-      viewport.setPointerCapture(e.pointerId);
-      viewport.classList.add('dragging');
     });
     viewport.addEventListener('pointermove', function (e) {
       if (!dragging) return;
@@ -466,10 +465,17 @@
       lastX = e.clientX; lastT = now;
     });
     function endDrag(e) {
-      if (!dragging) return;
+      if (!pressed) return;
+      if (e.buttons === 0) { endDrag(e); return; }   // 還沒 capture 就在框外放開，收不到 pointerup
+      if (!dragging) {
+        if (Math.abs(e.clientX - startX) <= 6) return;
+        dragging = true;
+        viewport.setPointerCapture(e.pointerId);
+        viewport.classList.add('dragging');
+      }
       dragging = false;
       // 用時間窗而不是留一個旗標，旗標若沒被下一次 click 清掉會誤擋真正的點擊
-      if (moved > 6) dragEndAt = performance.now();
+      dragEndAt = performance.now();
       if (performance.now() - lastT > 120) drift = 0;   // 停手太久就不要甩出去
       viewport.classList.remove('dragging');
       if (e && e.pointerId !== undefined && viewport.hasPointerCapture(e.pointerId)) {
@@ -479,7 +485,7 @@
     viewport.addEventListener('pointerup', endDrag);
     viewport.addEventListener('pointercancel', endDrag);
     viewport.addEventListener('click', function (e) {
-      if (performance.now() - dragEndAt < 300) { e.preventDefault(); e.stopPropagation(); }
+      if (dragEndAt && performance.now() - dragEndAt < 300) { e.preventDefault(); e.stopPropagation(); }
     }, true);
   }
 
@@ -503,6 +509,7 @@
     box.addEventListener('click', function (e) {
       var btn = e.target.closest('.chip');
       if (!btn) return;
+      pressed = false;
       var g = btn.getAttribute('data-g');
       Array.prototype.forEach.call(box.children, function (b) {
         b.setAttribute('aria-pressed', String(b === btn));
