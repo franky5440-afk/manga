@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T13:45:51+08:00",
+  "generatedAt": "2027-01-02T13:12:36+08:00",
   "tw": {
     "source": "金石堂漫畫月排行",
     "sourceUrl": "https://www.kingstone.com.tw/bestseller/best/book/rank/m/category/hhhh/",
-    "dataDate": "20270101",
+    "dataDate": "20270102",
     "list": [
       {
         "rank": 1,
@@ -12,7 +12,7 @@
         "url": "https://www.kingstone.com.tw/basic/2019462318682/",
         "bookId": "hunter-x-hunter",
         "src": "classics",
-        "prevRank": null
+        "prevRank": 1
       },
       {
         "rank": 2,
@@ -21,7 +21,7 @@
         "url": "https://www.kingstone.com.tw/basic/2019462359562/",
         "bookId": null,
         "src": null,
-        "prevRank": null
+        "prevRank": 2
       },
       {
         "rank": 3,
@@ -30,7 +30,7 @@
         "url": "https://www.kingstone.com.tw/basic/2019462348573/",
         "bookId": null,
         "src": null,
-        "prevRank": null
+        "prevRank": 3
       },
       {
         "rank": 4,
@@ -39,7 +39,7 @@
         "url": "https://www.kingstone.com.tw/basic/2019462328049/",
         "bookId": null,
         "src": null,
-        "prevRank": null
+        "prevRank": 4
       },
       {
         "rank": 5,
@@ -48,7 +48,7 @@
         "url": "https://www.kingstone.com.tw/basic/2019462371830/",
         "bookId": "detective-conan",
         "src": "classics",
-        "prevRank": null
+        "prevRank": 5
       },
       {
         "rank": 6,
@@ -57,7 +57,7 @@
         "url": "https://www.kingstone.com.tw/basic/2019462331162/",
         "bookId": "dandadan",
         "src": "manga",
-        "prevRank": null
+        "prevRank": 6
       },
       {
         "rank": 7,
@@ -66,34 +66,34 @@
         "url": "https://www.kingstone.com.tw/basic/2019462304487/",
         "bookId": null,
         "src": null,
-        "prevRank": null
+        "prevRank": 7
       },
       {
         "rank": 8,
         "title": "鏈鋸人",
-        "chartRank": 20,
+        "chartRank": 19,
         "url": "https://www.kingstone.com.tw/basic/2019462351986/",
         "bookId": "chainsaw-man",
         "src": "manga",
-        "prevRank": null
+        "prevRank": 8
       },
       {
         "rank": 9,
         "title": "劍獅Koxinga",
-        "chartRank": 25,
+        "chartRank": 24,
         "url": "https://www.kingstone.com.tw/basic/2019462358510/",
         "bookId": null,
         "src": null,
-        "prevRank": null
+        "prevRank": 9
       },
       {
         "rank": 10,
         "title": "去參加聯誼，卻發現完全沒有女生在場",
-        "chartRank": 27,
+        "chartRank": 26,
         "url": "https://www.kingstone.com.tw/basic/2019462363187/",
         "bookId": null,
         "src": null,
-        "prevRank": null
+        "prevRank": 10
       }
     ]
   }
